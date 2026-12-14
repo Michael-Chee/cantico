@@ -1,0 +1,15 @@
+{
+  "versionCode": 19,
+  "versionName": "1.17",
+  "notes": "1.17 测试版：更新源迁至 Gitee，国内直连下载；曲目与页面布局不变。",
+  "apkUrl": "",
+  "apkParts": [
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.17/cantico-1.17.part1",
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.17/cantico-1.17.part2",
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.17/cantico-1.17.part3",
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.17/cantico-1.17.part4",
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.17/cantico-1.17.part5"
+  ],
+  "force": false,
+  "apkSize": 383902122
+}
