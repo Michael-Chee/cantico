@@ -1,1 +1,1 @@
-{"versionCode":16,"notes":"1.14 测试版：曲目、目录、页面布局与 1.13 完全一致，用于验证手机端自动更新。","versionName":"1.14","apkUrl":"https://github.com/Michael-Chee/cantico/releases/download/v1.14/cantico-1.14.apk","apkParts":[],"force":false,"apkSize":383902830}
+{"versionCode":17,"notes":"1.15：更新下载改为应用内直连，通知栏显示实时进度，下完自动拉起安装器；含失败重试。曲目与页面布局不变。","versionName":"1.15","apkUrl":"https://github.com/Michael-Chee/cantico/releases/download/v1.15/cantico-1.15.apk","apkParts":[],"force":false,"apkSize":383905818}
