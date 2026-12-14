@@ -1,0 +1,8 @@
+App源代码/local.properties
+App源代码/.gradle/
+App源代码/.idea/
+App源代码/build/
+App源代码/app/build/
+App源代码/app/src/main/assets/scores/
+*.apk
+.DS_Store

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reader_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/reader_bg">
+
+    <LinearLayout android:id="@+id/top_bar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+        android:background="@color/glass_88">
+        <TextView android:id="@+id/back" android:layout_width="40dp" android:layout_height="48dp"
+            android:gravity="center" android:text="‹" android:textSize="30sp" android:textColor="@color/primary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView android:id="@+id/reader_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/reader_book" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="10sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="44dp" android:layout_height="48dp">
+            <TextView android:id="@+id/star" android:layout_width="40dp" android:layout_height="40dp"
+                android:layout_gravity="center" android:gravity="center" android:text="☆" android:textSize="20sp"
+                android:background="@drawable/bg_star_button" android:elevation="1dp"
+                android:foreground="@drawable/ripple_lilac_circle"
+                android:textColor="#C9C6BC" />
+        </FrameLayout>
+        <TextView android:id="@+id/note" android:layout_width="40dp" android:layout_height="48dp"
+            android:gravity="center" android:text="✎" android:textSize="20sp" android:textColor="@color/primary" />
+    </LinearLayout>
+
+    <com.choir.songbook.TransformFrameLayout android:id="@+id/page_holder"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="12dp">
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/page_pager" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.choir.songbook.AnnotationView
+            android:id="@+id/annotation" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone" />
+    </com.choir.songbook.TransformFrameLayout>
+
+    <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_vertical" android:background="@color/glass_88"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="12dp">
+
+        <LinearLayout android:id="@+id/tools_row" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+            android:visibility="gone" android:orientation="horizontal" android:gravity="center">
+            <TextView android:id="@+id/zoom_out" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/zoom_out" android:textSize="12sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/zoom_in" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/zoom_in" android:textSize="12sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/annotate" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/annotate" android:textSize="12sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/undo" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_chip" android:gravity="center" android:visibility="gone"
+                android:text="@string/undo_stroke" android:textSize="12sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/segment" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/segment" android:textSize="12sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/orientation_toggle" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/orientation_landscape" android:textSize="11sp" android:textColor="@color/chip_text" />
+        </LinearLayout>
+
+        <!-- 主操作行：翻页是最高频动作，升为主按钮；页码显示全书进度 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:id="@+id/paging_row">
+            <TextView android:id="@+id/prev" android:layout_width="0dp" android:layout_height="46dp"
+                android:layout_weight="1" android:background="@drawable/bg_page_button"
+                android:elevation="3dp"
+                android:gravity="center" android:text="@string/prev_page"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="@color/deep_blue" />
+            <TextView android:id="@+id/page_count" android:layout_width="wrap_content"
+                android:layout_height="28dp" android:minWidth="86dp" android:gravity="center"
+                android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:background="@drawable/bg_page_pill" android:elevation="2dp"
+                android:textSize="13sp" android:textColor="@color/ink" />
+            <TextView android:id="@+id/next" android:layout_width="0dp" android:layout_height="46dp"
+                android:layout_weight="1" android:background="@drawable/bg_page_button"
+                android:elevation="3dp"
+                android:gravity="center" android:text="@string/next_page"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="@color/deep_blue" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

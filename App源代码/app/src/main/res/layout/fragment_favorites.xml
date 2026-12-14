@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/paper" android:paddingTop="24dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="20dp" android:text="我的歌夹"
+        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ink" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="20dp" android:text="MY COLLECTION"
+        android:textSize="10sp" android:textColor="@color/muted" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/fav_tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="14dp" xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:tabBackground="@drawable/bg_segment_tab" app:tabIndicatorColor="@color/gold_dark"
+        app:tabIndicatorHeight="2dp" app:tabIndicatorFullWidth="false"
+        app:tabRippleColor="@color/lilac_ripple" app:tabTextColor="@color/muted"
+        app:tabSelectedTextColor="@color/ink" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/fav_recycler" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="12dp" android:clipToPadding="false" />
+
+    <TextView android:id="@+id/fav_empty" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:text="@string/fav_empty"
+        android:textSize="12sp" android:textColor="@color/muted" android:visibility="gone" />
+
+</LinearLayout>

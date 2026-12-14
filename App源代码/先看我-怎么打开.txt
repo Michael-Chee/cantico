@@ -1,0 +1,10 @@
+这个文件夹就是 App 的全部源代码。
+用 Android Studio 打开「这个文件夹」（不是上一级），JDK 17，等同步完点运行就行。
+
+谱面图不在仓库里（太大），先去 Releases 下载 cantico-scores.zip，解压到：
+    app\src\main\assets\scores\
+
+工程里已经开了 android.overridePathCheck=true，
+所以文件夹叫中文也能正常编译，不用改名。
+
+想了解代码结构、怎么发版、怎么改歌本目录，看上一级的「说明书」文件夹。

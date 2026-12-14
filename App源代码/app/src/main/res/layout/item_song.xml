@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/song_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_glass_row"
+    android:elevation="2dp"
+    android:padding="12dp" android:layout_marginBottom="9dp" android:clickable="true" android:focusable="true"
+    android:foreground="@drawable/ripple_lilac">
+
+    <TextView android:id="@+id/song_no" android:layout_width="30dp" android:layout_height="30dp"
+        android:gravity="center" android:background="@drawable/bg_tag_page" android:textColor="#8B631F"
+        android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="10dp" android:orientation="vertical">
+        <TextView android:id="@+id/song_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink"
+            android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/song_info" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:textSize="11sp" android:textColor="@color/muted" />
+    </LinearLayout>
+
+    <!-- 收藏星：白色 90% 的 40dp 圆形按钮，已收藏为暗金 #B8963E -->
+    <FrameLayout android:layout_width="44dp" android:layout_height="44dp">
+        <TextView android:id="@+id/song_star" android:layout_width="40dp" android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:gravity="center" android:background="@drawable/bg_star_button"
+            android:elevation="1dp"
+            android:foreground="@drawable/ripple_lilac_circle"
+            android:clickable="true" android:focusable="true"
+            android:textSize="20sp" android:textColor="#C9C6BC" android:text="☆" />
+    </FrameLayout>
+
+</LinearLayout>

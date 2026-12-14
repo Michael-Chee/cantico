@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部 Tab 悬浮圆角条：白 90%，左右边距 18、底部 22、高 64 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/glass_90"/>
+    <corners android:radius="32dp"/>
+    <stroke android:width="1dp" android:color="@color/glass_stroke"/>
+</shape>

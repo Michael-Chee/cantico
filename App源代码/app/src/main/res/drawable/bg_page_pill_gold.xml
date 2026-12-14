@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页码胶囊翻页时闪一次的淡金层（代码控制 alpha 渐隐） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/gold_glow"/>
+    <corners android:radius="14dp"/>
+</shape>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab 选中项背后的淡紫胶囊（会平滑移动） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/lilac_soft"/>
+    <corners android:radius="24dp"/>
+</shape>

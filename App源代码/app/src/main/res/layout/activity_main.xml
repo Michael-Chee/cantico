@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/paper">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 底部悬浮 Tab 条：左右边距 18，底部 22，高 64；淡紫胶囊 tab_pill 在图标下方平滑移动 -->
+    <FrameLayout android:id="@+id/tab_bar_wrap"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/bg_tab_bar"
+        android:elevation="6dp"
+        android:layout_marginStart="18dp" android:layout_marginEnd="18dp" android:layout_marginBottom="22dp">
+
+        <View android:id="@+id/tab_pill"
+            android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/bg_tab_pill"
+            android:visibility="invisible" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent" android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            app:itemIconTint="@color/nav_icon" app:itemTextColor="@color/nav_text_color"
+            app:itemIconSize="22dp" app:itemRippleColor="@color/lilac_ripple"
+            app:labelVisibilityMode="labeled" app:itemActiveIndicatorStyle="@null"
+            app:menu="@menu/menu_bottom" />
+
+    </FrameLayout>
+
+</LinearLayout>

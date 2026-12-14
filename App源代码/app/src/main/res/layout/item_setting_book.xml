@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置页单本书状态行：由 SettingsFragment 按书单动态 inflate -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:padding="14dp"
+    android:paddingStart="16dp" android:paddingEnd="16dp"
+    android:clickable="true" android:focusable="true"
+    android:foreground="@drawable/ripple_dark">
+
+    <TextView android:id="@+id/setting_book_label"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textSize="14sp" android:textStyle="bold" android:textColor="@color/ink" />
+    <TextView android:id="@+id/setting_book_status"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="11sp" android:textColor="@color/muted" />
+</LinearLayout>

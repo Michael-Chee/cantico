@@ -1,0 +1,861 @@
+{
+  "book": "b1",
+  "source": "西安北堂青年合唱团歌页.pdf（140 页，2026-07 版）",
+  "note": "歌名、起始页与页数为按最新版 PDF 逐页（含每页下半页）人工核对的结果；编号 001 起按页码顺序排列。",
+  "songs": [
+    {
+      "no": "001",
+      "title": "洒圣水",
+      "page": 1,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "002",
+      "title": "阿肋路亚",
+      "page": 1,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "003",
+      "title": "信德的奥迹",
+      "page": 2,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "004",
+      "title": "阿来路亚",
+      "page": 2,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "005",
+      "title": "上主！我在这里",
+      "page": 3,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "006",
+      "title": "主以真理祝圣他们",
+      "page": 3,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "007",
+      "title": "垂怜曲（方济各弥撒）",
+      "page": 4,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "008",
+      "title": "光荣颂",
+      "page": 4,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "009",
+      "title": "信经",
+      "page": 5,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "010",
+      "title": "欢呼曲",
+      "page": 8,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "011",
+      "title": "羔羊颂",
+      "page": 8,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "012",
+      "title": "法版天主经",
+      "page": 9,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "013",
+      "title": "天主经",
+      "page": 10,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "014",
+      "title": "天主经（五）",
+      "page": 11,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "015",
+      "title": "Pater Noster（VI）",
+      "page": 11,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "016",
+      "title": "圣枝主日进堂咏",
+      "page": 12,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "017",
+      "title": "请求玛利亚",
+      "page": 13,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "018",
+      "title": "当你呼召我的时候",
+      "page": 14,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "019",
+      "title": "全然献上",
+      "page": 15,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "020",
+      "title": "上主庭院",
+      "page": 16,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "021",
+      "title": "我的心只为你而跳动",
+      "page": 17,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "022",
+      "title": "活出基督歌",
+      "page": 18,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "023",
+      "title": "求主洁净我灵",
+      "page": 19,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "024",
+      "title": "基督的灵魂",
+      "page": 20,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "025",
+      "title": "求主洁净我心",
+      "page": 20,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "026",
+      "title": "我愿意",
+      "page": 21,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "027",
+      "title": "充满我",
+      "page": 22,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "028",
+      "title": "教友们来祭献吧",
+      "page": 23,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "029",
+      "title": "活石",
+      "page": 24,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "030",
+      "title": "请你牵起我的手",
+      "page": 25,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "031",
+      "title": "爱的真谛",
+      "page": 26,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "032",
+      "title": "我最爱的你",
+      "page": 27,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "033",
+      "title": "复活这一天",
+      "page": 28,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "034",
+      "title": "星冠之母",
+      "page": 29,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "035",
+      "title": "长留圣体中",
+      "page": 30,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "036",
+      "title": "上主请收纳",
+      "page": 31,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "037",
+      "title": "血染十架",
+      "page": 32,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "038",
+      "title": "十字架之路",
+      "page": 33,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "039",
+      "title": "耶稣我爱你",
+      "page": 33,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "040",
+      "title": "是谁",
+      "page": 34,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "041",
+      "title": "若翰劝世",
+      "page": 35,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "042",
+      "title": "除你以外",
+      "page": 36,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "043",
+      "title": "唯一最爱是你",
+      "page": 37,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "044",
+      "title": "主牵我手",
+      "page": 40,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "045",
+      "title": "祈求",
+      "page": 41,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "046",
+      "title": "上主是我的善牧",
+      "page": 42,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "047",
+      "title": "主，你读我心",
+      "page": 43,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "048",
+      "title": "活祭",
+      "page": 44,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "049",
+      "title": "告诉我",
+      "page": 46,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "050",
+      "title": "爱，我愿意",
+      "page": 47,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "051",
+      "title": "醒吧，夜已消逝",
+      "page": 48,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "052",
+      "title": "请来，救主耶稣",
+      "page": 49,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "053",
+      "title": "有一件礼物",
+      "page": 50,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "054",
+      "title": "触动我",
+      "page": 51,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "055",
+      "title": "你坐着为王",
+      "page": 51,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "056",
+      "title": "加尔瓦略山的爱",
+      "page": 52,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "057",
+      "title": "紫色的袍",
+      "page": 53,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "058",
+      "title": "如羔羊",
+      "page": 54,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "059",
+      "title": "当圣神在我心",
+      "page": 56,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "060",
+      "title": "伏求圣神（一）",
+      "page": 56,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "061",
+      "title": "献上",
+      "page": 57,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "062",
+      "title": "单单依靠你",
+      "page": 57,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "063",
+      "title": "太阳歌",
+      "page": 58,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "064",
+      "title": "医治的爱",
+      "page": 59,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "065",
+      "title": "人人都应当知道",
+      "page": 60,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "066",
+      "title": "爱是全部奉献",
+      "page": 61,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "067",
+      "title": "同声颂主",
+      "page": 62,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "068",
+      "title": "Anima Christi",
+      "page": 63,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "069",
+      "title": "Benedici il Signore",
+      "page": 64,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "070",
+      "title": "扶助我，耶稣",
+      "page": 65,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "071",
+      "title": "祂在这",
+      "page": 65,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "072",
+      "title": "跟随耶稣",
+      "page": 66,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "073",
+      "title": "基督之魂（Anima Christi）",
+      "page": 67,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "074",
+      "title": "凯旋曲",
+      "page": 68,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "075",
+      "title": "给予和参与",
+      "page": 69,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "076",
+      "title": "你爱之歌",
+      "page": 70,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "077",
+      "title": "寻找",
+      "page": 73,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "078",
+      "title": "天主的凝视",
+      "page": 74,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "079",
+      "title": "直到主耶稣再来时候",
+      "page": 75,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "080",
+      "title": "听从祂的声音",
+      "page": 76,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "081",
+      "title": "付出的爱",
+      "page": 77,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "082",
+      "title": "那双看不见的手",
+      "page": 78,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "083",
+      "title": "贫穷的耶稣",
+      "page": 81,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "084",
+      "title": "信仰的恩赐",
+      "page": 82,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "085",
+      "title": "献上感恩的祭",
+      "page": 83,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "086",
+      "title": "去吧！弥撒礼成",
+      "page": 84,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "087",
+      "title": "主祷文",
+      "page": 85,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "088",
+      "title": "主如明亮晨星",
+      "page": 86,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "089",
+      "title": "与你同走过",
+      "page": 87,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "090",
+      "title": "爱是不保留",
+      "page": 89,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "091",
+      "title": "渔人的渔夫",
+      "page": 90,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "092",
+      "title": "当祢为王",
+      "page": 91,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "093",
+      "title": "爱的誓言",
+      "page": 92,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "094",
+      "title": "你是我的父",
+      "page": 93,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "095",
+      "title": "主活在我心中",
+      "page": 95,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "096",
+      "title": "赞美之泉",
+      "page": 96,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "097",
+      "title": "太阳歌（一）",
+      "page": 97,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "098",
+      "title": "唤醒",
+      "page": 98,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "099",
+      "title": "和平工具",
+      "page": 99,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "100",
+      "title": "上主的祝福",
+      "page": 100,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "101",
+      "title": "方济祷词",
+      "page": 100,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "102",
+      "title": "祝福祷词",
+      "page": 101,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "103",
+      "title": "请你悦纳",
+      "page": 102,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "104",
+      "title": "奉献我所有",
+      "page": 103,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "105",
+      "title": "医治的神",
+      "page": 104,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "106",
+      "title": "主我邀请祢",
+      "page": 105,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "107",
+      "title": "交付",
+      "page": 106,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "108",
+      "title": "唯一的爱慕",
+      "page": 107,
+      "pages": 6,
+      "scan": false
+    },
+    {
+      "no": "109",
+      "title": "一粒麦子",
+      "page": 113,
+      "pages": 2,
+      "scan": false
+    },
+    {
+      "no": "110",
+      "title": "你们要默观主的谦卑",
+      "page": 115,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "111",
+      "title": "若",
+      "page": 116,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "112",
+      "title": "你是唯一",
+      "page": 117,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "113",
+      "title": "这一生最美的祝福",
+      "page": 118,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "114",
+      "title": "希望的朝圣者",
+      "page": 121,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "115",
+      "title": "主的圣诞",
+      "page": 124,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "116",
+      "title": "为了我",
+      "page": 125,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "117",
+      "title": "使命",
+      "page": 126,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "118",
+      "title": "最痛的时候",
+      "page": 129,
+      "pages": 3,
+      "scan": false
+    },
+    {
+      "no": "119",
+      "title": "主，你读我心",
+      "page": 132,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "120",
+      "title": "爱，我愿意",
+      "page": 133,
+      "pages": 4,
+      "scan": false
+    },
+    {
+      "no": "121",
+      "title": "圣方济的祷词",
+      "page": 137,
+      "pages": 1,
+      "scan": false
+    },
+    {
+      "no": "122",
+      "title": "牵我的手",
+      "page": 138,
+      "pages": 3,
+      "scan": false
+    }
+  ]
+}
