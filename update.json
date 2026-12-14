@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versionName": "1.11",
-  "notes": "更新源改为本团自己的仓库：打开 App 会自动检查更新，设置里也能手动检查。歌页仍然全部离线。",
+  "versionCode": 14,
+  "versionName": "1.11 测试版",
+  "notes": "这是用于验证下载与安装流程的临时清单，测完会立刻改回 13。",
   "apkUrl": "https://github.com/Michael-Chee/cantico/releases/download/v1.11/cantico-1.11.apk",
   "apkParts": [],
   "force": false
