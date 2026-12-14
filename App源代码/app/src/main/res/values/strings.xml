@@ -60,6 +60,9 @@
     <string name="update_already_downloading">正在下载更新</string>
     <string name="update_install_missing">安装包不在了，请重新检查更新</string>
     <string name="update_notification_title">同声 · Cantico 更新</string>
+    <string name="update_notif_channel">更新下载</string>
+    <string name="update_notif_channel_desc">下载同声 Cantico 更新包时显示进度</string>
+    <string name="update_notif_failed">下载失败，请打开 App 重试</string>
     <string name="settings_about">关于</string>
     <string name="settings_about_sub">同声 · Cantico</string>
     <string name="about_footer">开发：Michael Chee Battista，资源提供：Yh.、Jacob_L</string>
