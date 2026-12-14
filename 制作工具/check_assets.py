@@ -19,7 +19,7 @@ from typing import Any
 
 ROOT: Path = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG: Path = ROOT / "books.json"
-DEFAULT_ASSETS: Path = ROOT / "android/app/src/main/assets"
+DEFAULT_ASSETS: Path = ROOT / "App源代码/app/src/main/assets"
 
 
 def main() -> None:

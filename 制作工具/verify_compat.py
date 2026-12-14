@@ -2,7 +2,7 @@
 """兼容守卫：v1.8 黄金样本 vs 改造后数据源的全字段等价 diff。
 
 对比三条链路，全部与快照一致才算通过：
-  1. tmp/legacy_books_snapshot.json（v1.8 Repository.kt 常量机械提取的黄金样本）
+  1. 歌本数据/legacy_books_snapshot.json（v1.8 Repository.kt 常量机械提取的黄金样本）
   2. books.json（唯一真相源，按 legacyNoRule 现场生成 no）
   3. Books.kt（生成器产出，运行时真正编译的常量）
 
@@ -10,7 +10,7 @@
 diff 为空才返回 0；任何差异都返回 1，作为合入门禁。
 
 用法：
-  python 制作工具/verify_compat.py [--config books.json] [--snapshot tmp/legacy_books_snapshot.json]
+  python 制作工具/verify_compat.py [--config books.json] [--snapshot 歌本数据/legacy_books_snapshot.json]
                               [--books-kt <path>] [--verbose]
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ from book_config import assign_no
 
 ROOT: Path = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG: Path = ROOT / "books.json"
-DEFAULT_SNAPSHOT: Path = ROOT / "tmp/legacy_books_snapshot.json"
+DEFAULT_SNAPSHOT: Path = ROOT / "歌本数据/legacy_books_snapshot.json"
 DEFAULT_BOOKS_KT: Path = ROOT / "App源代码/app/src/main/java/com/choir/songbook/Books.kt"
 FIELDS: tuple[str, ...] = ("no", "title", "page", "pages", "scan")
 
@@ -131,11 +131,11 @@ def main() -> None:
             continue
         old: list[dict[str, Any]] = old_by_id[book_id]
         # b1：目录已按最新版 PDF（140 页）逐页重做，对照人工核对文件，不再对照 v1.8 快照。
-        b1_file = ROOT / "docs/b1-reviewed-directory.json"
+        b1_file = ROOT / "歌本数据/目录校对记录/b1-reviewed-directory.json"
         if book_id == "b1" and b1_file.is_file():
             reviewed_b1 = json.loads(b1_file.read_text(encoding="utf-8"))
             old = [{field: song[field] for field in FIELDS} for song in reviewed_b1["songs"]]
-        correction_file = ROOT / "docs/b2-directory-corrections.json"
+        correction_file = ROOT / "歌本数据/目录校对记录/b2-directory-corrections.json"
         if book_id == "b2" and correction_file.is_file():
             reviewed = json.loads(correction_file.read_text(encoding="utf-8"))
             by_no = {song["no"]: dict(song) for song in old}
