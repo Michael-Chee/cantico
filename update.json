@@ -1,1 +1,1 @@
-{"versionCode":15,"notes":"修复：更新下载完成后不弹安装的问题。打开 App 会自动检查更新，设置里也能手动检查。歌页仍然全部离线。","versionName":"1.13","apkUrl":"https://github.com/Michael-Chee/cantico/releases/download/v1.13/cantico-1.13.apk","apkParts":[],"force":false}
+{"versionCode":16,"notes":"1.14 测试版：曲目、目录、页面布局与 1.13 完全一致，用于验证手机端自动更新。","versionName":"1.14","apkUrl":"https://github.com/Michael-Chee/cantico/releases/download/v1.14/cantico-1.14.apk","apkParts":[],"force":false,"apkSize":383902830}
