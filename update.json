@@ -1,15 +1,15 @@
 {
-  "versionCode": 20,
-  "versionName": "1.18",
-  "notes": "1.18 测试版：验证 Gitee 分段下载与自动安装。",
+  "versionCode": 21,
+  "versionName": "1.19",
+  "notes": "书架新增歌本封面和曲目统计，搜索时为结果留出更多空间。收藏和排练笔记分开展示，阅读工具更容易找到。设置重新分组，开发与致谢移至“关于同声”。",
   "apkUrl": "",
   "apkParts": [
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part1",
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.19/cantico-1.19.part1",
     "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part2",
     "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part3",
     "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part4",
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part5"
+    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.19/cantico-1.19.part5"
   ],
   "force": false,
-  "apkSize": 383902122
+  "apkSize": 383938640
 }
