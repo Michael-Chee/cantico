@@ -448,6 +448,7 @@ class ReaderActivity : AppCompatActivity() {
             if (currentSong.fav) Motion.halo(starBtn)
         }
         findViewById<View>(R.id.note).setOnClickListener { showNoteDialog() }
+        findViewById<View>(R.id.search_page).setOnClickListener { showSearchDialog() }
 
         // 横竖屏重建后视口尺寸可能变化，布局完成后按新尺寸重新钳制并施加变换。
         holder.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyTransform() }
@@ -575,7 +576,7 @@ class ReaderActivity : AppCompatActivity() {
         // 横屏把两行合并，给谱面留出更多高度。
         val screen = resources.configuration
         val compact = screen.screenWidthDp < 360 || (!landscape && screen.fontScale > 1.15f)
-        for (id in listOf(R.id.back, R.id.star, R.id.note, R.id.save_page, R.id.tool_toggle)) {
+        for (id in listOf(R.id.back, R.id.search_page, R.id.star, R.id.note, R.id.save_page, R.id.tool_toggle)) {
             val button = findViewById<View>(id)
             val pad = Motion.dp(button, if (compact) 9f else 12f)
             button.layoutParams = button.layoutParams.apply { width = Motion.dp(button, 24f) + 2 * pad }
@@ -751,6 +752,116 @@ class ReaderActivity : AppCompatActivity() {
         btn.setBackgroundResource(if (active) R.drawable.bg_chip_active else R.drawable.bg_chip)
         btn.setTextColor(ContextCompat.getColor(this,
             if (active) R.color.on_primary else R.color.chip_text))
+    }
+
+    /** 阅读页统一入口：输入纯数字按页码跳转，输入文字按歌名搜索。 */
+    private fun showSearchDialog() {
+        val input = EditText(this).apply {
+            hint = getString(R.string.reader_search_hint)
+            setSingleLine()
+            setTextColor(ContextCompat.getColor(context, R.color.ink))
+            val side = Motion.dp(this, 20f)
+            val vertical = Motion.dp(this, 12f)
+            setPadding(side, vertical, side, vertical)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.reader_search_title)
+            .setView(input)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.search, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val query = input.text.toString().trim()
+                if (query.isEmpty()) {
+                    input.error = getString(R.string.reader_search_empty)
+                    return@setOnClickListener
+                }
+                dialog.dismiss()
+                performSearch(query)
+            }
+        }
+        dialog.show()
+        input.requestFocus()
+        dialog.window?.setSoftInputMode(
+            android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+        )
+    }
+
+    private fun performSearch(query: String) {
+        val page = query.toIntOrNull()
+        if (page != null && page > 0) {
+            jumpToPage(page)
+            return
+        }
+        val queue = order
+        if (queue != null) {
+            val matches = queue.plan.tracks.withIndex()
+                .filter { (_, track) ->
+                    track.title.contains(query, ignoreCase = true) || track.no.contains(query)
+                }
+                .take(30)
+                .toList()
+            if (matches.isEmpty()) {
+                message(getString(R.string.reader_search_no_result))
+                return
+            }
+            val labels = matches.map { (index, track) -> "${index + 1}. ${track.title}" }.toTypedArray()
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.reader_search_result, matches.size))
+                .setItems(labels) { _, which ->
+                    turnTo(queue.first(matches[which].index))
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+            return
+        }
+        val matches = book.songs.searchSongs(query).take(30)
+        if (matches.isEmpty()) {
+            message(getString(R.string.reader_search_no_result))
+            return
+        }
+        val labels = matches.map { "${it.printedNumber()} · ${it.title}" }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.reader_search_result, matches.size))
+            .setItems(labels) { _, which ->
+                val target = positionOf(matches[which].page)
+                if (target >= 0) turnTo(target)
+                else message(getString(R.string.reader_search_out_of_plan))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun jumpToPage(printed: Int) {
+        val queue = order
+        if (queue != null) {
+            val trackIndex = queue.sheets[pager.currentItem].index
+            val target = queue.sheets.indexOfFirst {
+                it.index == trackIndex && book.ui.printedPage(it.page) == printed
+            }
+            if (target >= 0) turnTo(target)
+            else message(getString(R.string.reader_page_out_of_plan))
+            return
+        }
+        val physical = physicalPageForPrinted(printed)
+        if (physical != null) {
+            turnTo(positionOf(physical))
+            return
+        }
+        if (printed in 1..book.pages) {
+            turnTo(positionOf(printed))
+            return
+        }
+        message(getString(R.string.reader_page_out_of_range, book.pages))
+    }
+
+    /** 书上印刷页码 → 物理页；跨页/分卷歌本可能有多页对应同一印刷页，取第一页。 */
+    private fun physicalPageForPrinted(printed: Int): Int? {
+        for (page in 1..book.pages) {
+            if (book.ui.printedPage(page) == printed) return page
+        }
+        return null
     }
 
     private fun showNoteDialog() {
