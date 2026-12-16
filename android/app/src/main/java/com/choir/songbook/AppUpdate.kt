@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -34,6 +35,7 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import java.util.zip.ZipFile
 
 /**
@@ -56,6 +58,8 @@ object AppUpdate {
     private const val KEY_PART_SIZES = "part_sizes"
     private const val KEY_TOTAL_SIZE = "total_size"
     private const val KEY_VERSION = "version_name"
+    private const val KEY_VERSION_CODE = "version_code"
+    private const val KEY_LAST_OFFERED = "last_offered"
     private const val KEY_WAIT_INSTALL = "wait_install"
     private const val APK_FILE = "cantico-update.apk"
 
@@ -87,17 +91,28 @@ object AppUpdate {
     }
 
     fun unbind(activity: FragmentActivity) {
-        if (bound === activity) bound = null
+        if (bound === activity) {
+            bound = null
+            // Activity 销毁时 dialog 可能没有走 dismiss，这里复位，避免以后永远不再提示。
+            offering = false
+        }
     }
 
     /** 每次进程冷启动检查一次。没有网或地址还没配置时安静跳过。 */
     fun checkOnLaunch(activity: FragmentActivity) {
         if (launchChecked || !isConfigured() || !isOnline(activity)) return
         launchChecked = true
+        // 已经装上清单里的版本后，清掉占空间的安装包与分段。
+        cleanupIfInstalled(activity)
         activity.lifecycleScope.launch {
             val remote = load() ?: return@launch
             if (!isAlive(activity)) return@launch
-            if (remote.versionCode > BuildConfig.VERSION_CODE) showOffer(activity, remote)
+            // 同一版本自动提示一次即可，避免每次冷启动都弹；手动检查更新不受此限制。
+            if (remote.versionCode > BuildConfig.VERSION_CODE &&
+                remote.versionCode > prefs(activity).getInt(KEY_LAST_OFFERED, 0)
+            ) {
+                showOffer(activity, remote)
+            }
         }
     }
 
@@ -148,6 +163,7 @@ object AppUpdate {
     private fun showOffer(activity: FragmentActivity, remote: Release) {
         if (offering || !isAlive(activity)) return
         offering = true
+        prefs(activity).edit().putInt(KEY_LAST_OFFERED, remote.versionCode).apply()
         val builder = AlertDialog.Builder(activity)
             .setTitle(activity.getString(R.string.update_found_title, remote.versionName))
             .setOnDismissListener { offering = false }
@@ -173,7 +189,7 @@ object AppUpdate {
             toast(activity, activity.getString(R.string.update_failed))
             return
         }
-        saveJob(activity, remote.parts, remote.versionName, 0, remote.totalSize)
+        saveJob(activity, remote.parts, remote.versionName, remote.versionCode, 0, remote.totalSize)
         requestNotificationPermission(activity)
         if (!canInstall(activity)) {
             prefs(activity).edit().putBoolean(KEY_WAIT_INSTALL, true).apply()
@@ -221,11 +237,33 @@ object AppUpdate {
                 downloading = false
             }
             ui.post {
-                if (ok) {
-                    install(ctx)
-                } else {
+                if (!ok) {
                     notifyFailed(ctx)
                     toast(ctx, ctx.getString(R.string.update_download_failed))
+                    return@post
+                }
+                val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
+                when (val result = verifyApk(ctx, file, loadVersionCode(ctx))) {
+                    is VerifyResult.Ok -> install(ctx)
+                    is VerifyResult.NotNewer -> {
+                        notifyFailed(ctx)
+                        toastLong(ctx, ctx.getString(R.string.update_package_not_newer, result.actual))
+                    }
+                    is VerifyResult.VersionMismatch -> {
+                        notifyFailed(ctx)
+                        toastLong(
+                            ctx,
+                            ctx.getString(R.string.update_package_mismatch, result.expected, result.actual)
+                        )
+                    }
+                    is VerifyResult.SignatureMismatch -> {
+                        notifyFailed(ctx)
+                        notifySignatureMismatch(ctx)
+                    }
+                    is VerifyResult.Missing, is VerifyResult.Error -> {
+                        notifyFailed(ctx)
+                        toast(ctx, ctx.getString(R.string.update_download_failed))
+                    }
                 }
             }
         }
@@ -283,8 +321,13 @@ object AppUpdate {
             notifyMerging(ctx)
             if (!mergeParts(ctx, parts.size)) return false
         }
+        val merged = File(dir, APK_FILE)
+        if (grandTotal > 0 && merged.length() != grandTotal) {
+            // 清单 apkSize 与合并结果不一致时先记录，最终仍由 verifyApk 校验版本与签名。
+            Log.e("AppUpdate", "merged size ${merged.length()} != apkSize $grandTotal")
+        }
         savePartSizes(ctx, emptyList())
-        return isValidApk(File(dir, APK_FILE))
+        return isValidApk(merged)
     }
 
     private fun backoffSeconds(attempt: Int): Long = when (attempt) {
@@ -320,12 +363,19 @@ object AppUpdate {
                 Log.d("AppUpdate", "HTTP $code")
                 return false
             }
+            // Gitee 附件会 302 到 CDN；跟随重定向后必须复核最终协议，避免降级到明文 HTTP。
+            if (conn.url.protocol != "https") {
+                Log.e("AppUpdate", "redirected to insecure url: ${conn.url}")
+                return false
+            }
             val total = conn.contentLengthLong
             var done = 0L
             var lastTick = 0L
-            var lastBytesAt = System.currentTimeMillis()
             var speedWindowBytes = 0L
-            var speedWindowStart = lastBytesAt
+            var speedWindowStart = System.currentTimeMillis()
+            // 卡死检测独立于速度窗口：连续 STALL_LIMIT_MS 内新增字节不足 1KB 才判定停滞。
+            var stallWindowStart = speedWindowStart
+            var stallWindowBytes = 0L
 
             conn.inputStream.use { input ->
                 java.io.FileOutputStream(tmp).use { out ->
@@ -337,10 +387,17 @@ object AppUpdate {
                         done += n
                         val now = System.currentTimeMillis()
                         if (n > 0) {
-                            lastBytesAt = now
                             speedWindowBytes += n
+                            stallWindowBytes += n
                         }
-                        if (now - lastBytesAt > STALL_LIMIT_MS) throw IOException("stalled ${STALL_LIMIT_MS}ms")
+                        // 旧实现先刷新 lastBytesAt 再比较，判断恒为 0，90 秒卡死检测实际从未生效。
+                        if (now - stallWindowStart > STALL_LIMIT_MS) {
+                            if (stallWindowBytes < 1024L) {
+                                throw IOException("stalled ${STALL_LIMIT_MS}ms (${stallWindowBytes} bytes)")
+                            }
+                            stallWindowStart = now
+                            stallWindowBytes = 0L
+                        }
                         if (now - lastTick > 500 || (total > 0 && done >= total)) {
                             val elapsed = now - speedWindowStart
                             val speed = if (elapsed > 0) speedWindowBytes * 1000L / elapsed else 0L
@@ -444,6 +501,110 @@ object AppUpdate {
         }
     }
 
+    /**
+     * 下载完成后的安装包校验：版本号必须与清单一致、高于当前版本，签名必须与已安装应用一致。
+     * 覆盖安装失败时系统只会弹“应用未安装”，版本不变，用户会陷入“升级多次仍提示更新”。
+     */
+    private sealed class VerifyResult {
+        object Ok : VerifyResult()
+        object Missing : VerifyResult()
+        data class VersionMismatch(val expected: Int, val actual: Int) : VerifyResult()
+        data class NotNewer(val actual: Int) : VerifyResult()
+        object SignatureMismatch : VerifyResult()
+        data class Error(val message: String) : VerifyResult()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun verifyApk(ctx: Context, file: File, expectedCode: Int): VerifyResult {
+        if (!file.exists()) return VerifyResult.Missing
+        return try {
+            val pm = ctx.packageManager
+            val flags = if (Build.VERSION.SDK_INT >= 28) {
+                PackageManager.GET_SIGNING_CERTIFICATES
+            } else {
+                PackageManager.GET_SIGNATURES
+            }
+            val archive = if (Build.VERSION.SDK_INT >= 33) {
+                pm.getPackageArchiveInfo(file.absolutePath, PackageManager.PackageInfoFlags.of(flags.toLong()))
+            } else {
+                pm.getPackageArchiveInfo(file.absolutePath, flags)
+            } ?: return VerifyResult.Missing
+            val actual = if (Build.VERSION.SDK_INT >= 28) {
+                archive.longVersionCode.toInt()
+            } else {
+                archive.versionCode
+            }
+            if (expectedCode > 0 && actual != expectedCode) {
+                return VerifyResult.VersionMismatch(expectedCode, actual)
+            }
+            if (actual <= BuildConfig.VERSION_CODE) return VerifyResult.NotNewer(actual)
+            val installed = if (Build.VERSION.SDK_INT >= 33) {
+                pm.getPackageInfo(ctx.packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
+            } else {
+                pm.getPackageInfo(ctx.packageName, flags)
+            }
+            if (!sameSigner(installed, archive)) return VerifyResult.SignatureMismatch
+            VerifyResult.Ok
+        } catch (e: Exception) {
+            Log.e("AppUpdate", "verifyApk failed", e)
+            VerifyResult.Error(e.message ?: "verify failed")
+        }
+    }
+
+    private fun sameSigner(installed: PackageInfo, archive: PackageInfo): Boolean {
+        val a = signerDigests(installed)
+        val b = signerDigests(archive)
+        return a.isNotEmpty() && a == b
+    }
+
+    @Suppress("DEPRECATION")
+    private fun signerDigests(info: PackageInfo): Set<String> {
+        val signatures = if (Build.VERSION.SDK_INT >= 28) {
+            // 用当前 APK 的实际签名证书比对；历史证书链会在密钥轮换时产生误判。
+            info.signingInfo?.apkContentsSigners ?: return emptySet()
+        } else {
+            info.signatures ?: return emptySet()
+        }
+        return signatures.map { sig ->
+            MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+        }.toSet()
+    }
+
+    /** 签名不一致时覆盖安装必然失败；明确告知要卸载旧版，而不是让系统安装器反复报错。 */
+    private fun notifySignatureMismatch(ctx: Context) {
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm?.notify(
+            NOTIF_ID,
+            NotificationCompat.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle(ctx.getString(R.string.update_signature_mismatch_title))
+                .setContentText(ctx.getString(R.string.update_signature_mismatch))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(ctx.getString(R.string.update_signature_mismatch))
+                )
+                .setOngoing(false)
+                .setAutoCancel(true)
+                .setContentIntent(openAppPendingIntent(ctx))
+                .build()
+        )
+        val activity = bound ?: return
+        if (!isAlive(activity)) return
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.update_signature_mismatch_title)
+            .setMessage(R.string.update_signature_mismatch)
+            .setPositiveButton(R.string.update_signature_action_uninstall) { _, _ ->
+                activity.startActivity(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.parse("package:${activity.packageName}")
+                    }
+                )
+            }
+            .setNegativeButton(R.string.update_later, null)
+            .show()
+    }
+
     private fun install(ctx: Context) {
         val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
         if (!file.exists()) {
@@ -464,6 +625,28 @@ object AppUpdate {
         } catch (e: Exception) {
             Log.e("AppUpdate", "install failed", e)
             toast(ctx, ctx.getString(R.string.update_download_failed))
+        }
+    }
+
+    /** 已安装版本达到或超过清单版本时，删除下载目录里的 APK 与分段（最大可省 383 MB）。 */
+    private fun cleanupIfInstalled(ctx: Context) {
+        val target = loadVersionCode(ctx)
+        if (target !in 1..BuildConfig.VERSION_CODE) return
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
+        var freed = 0L
+        File(dir, APK_FILE).takeIf { it.exists() }?.let {
+            freed += it.length()
+            it.delete()
+        }
+        dir.listFiles()?.forEach { file ->
+            if (file.name.startsWith("cantico-update.part")) {
+                freed += file.length()
+                file.delete()
+            }
+        }
+        if (freed > 0L) {
+            savePartSizes(ctx, emptyList())
+            Log.d("AppUpdate", "cleaned $freed bytes for installed version $target")
         }
     }
 
@@ -516,8 +699,13 @@ object AppUpdate {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(openAppPendingIntent(ctx))
-        if (total > 0) builder.setProgress(total.toInt(), done.toInt(), false)
-        else builder.setProgress(0, 0, true)
+        if (total > 0) {
+            // 以 MB 为单位，避免 APK 超过 2 GB 时 Long→Int 截断导致进度条错乱。
+            val unit = 1024L * 1024L
+            builder.setProgress((total / unit).toInt().coerceAtLeast(1), (done / unit).toInt(), false)
+        } else {
+            builder.setProgress(0, 0, true)
+        }
         nm.notify(NOTIF_ID, builder.build())
     }
 
@@ -647,6 +835,7 @@ object AppUpdate {
         activity: FragmentActivity,
         parts: List<String>,
         versionName: String,
+        versionCode: Int,
         index: Int,
         totalSize: Long
     ) {
@@ -655,10 +844,13 @@ object AppUpdate {
             .putString(KEY_PART_SIZES, "")
             .putLong(KEY_TOTAL_SIZE, totalSize)
             .putString(KEY_VERSION, versionName)
+            .putInt(KEY_VERSION_CODE, versionCode)
             .putInt(KEY_PART_INDEX, index)
             .putBoolean(KEY_WAIT_INSTALL, false)
             .apply()
     }
+
+    private fun loadVersionCode(ctx: Context): Int = prefs(ctx).getInt(KEY_VERSION_CODE, 0)
 
     private fun loadTotalSize(ctx: Context): Long =
         prefs(ctx).getLong(KEY_TOTAL_SIZE, 0L)
@@ -682,6 +874,10 @@ object AppUpdate {
 
     private fun toast(ctx: Context, text: String) {
         Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun toastLong(ctx: Context, text: String) {
+        Toast.makeText(ctx, text, Toast.LENGTH_LONG).show()
     }
 
     private data class Release(

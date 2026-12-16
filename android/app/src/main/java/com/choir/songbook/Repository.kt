@@ -44,7 +44,13 @@ data class Book(
     val pdfKey: String,
     val songs: List<Song>,
     val ui: BookUiMeta = BookUiMeta()
-)
+) {
+    /**
+     * no → 曲目下标。printedNumber() 原来用 songs.indexOfFirst 全表扫描，
+     * 列表滚动和按页码搜索会退化成 O(n²)；这里一次建表，查询降到 O(1)。
+     */
+    val songIndex: Map<String, Int> = songs.mapIndexed { index, song -> song.no to index }.toMap()
+}
 
 /**
  * 歌本数据来自 [BookCatalog]。收藏与笔记只读取用户本机数据。

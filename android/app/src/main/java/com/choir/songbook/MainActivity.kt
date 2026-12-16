@@ -35,10 +35,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 恢复持久化的收藏状态
+        // 恢复持久化的收藏与笔记；笔记一次性取 Map，避免逐首查 JSON。
         val favs = AnnotationStore.loadFavs(this)
-        SongRepository.allSongs.forEach { it.fav = favs.contains(it.no) }
-        SongRepository.allSongs.forEach { it.note = AnnotationStore.loadNote(this, it.no) }
+        val notes = AnnotationStore.loadNotes(this)
+        SongRepository.allSongs.forEach {
+            it.fav = favs.contains(it.no)
+            it.note = notes[it.no].orEmpty()
+        }
 
         val dock = findViewById<View>(R.id.tab_bar_wrap)
         val stage = findViewById<FrostStage>(R.id.stage)

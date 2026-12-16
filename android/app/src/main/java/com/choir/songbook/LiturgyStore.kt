@@ -112,16 +112,22 @@ object LiturgyStore {
                 throw e
             }
             true
-        } catch (_: Exception) {
-            c.message("歌单未保存，请检查可用空间")
+        } catch (e: Exception) {
+            // 格式校验失败（如名称过长）与磁盘写入失败要区分，避免误导。
+            c.message(
+                if (e is IllegalArgumentException) "歌单内容不合法，请检查名称与曲目"
+                else "歌单未保存，请检查可用空间"
+            )
             false
         }
     }
 
-    fun delete(c: Context, id: String): Boolean {
+    fun delete(c: Context, id: String): Boolean = try {
         val dest = file(c, id)
         dest.delete()
-        return !dest.baseFile.exists()
+        !dest.baseFile.exists()
+    } catch (e: Exception) {
+        false
     }
 }
 
@@ -129,7 +135,7 @@ fun Context.message(text: String) = Toast.makeText(this, text, Toast.LENGTH_SHOR
 
 fun Song.printedNumber(): Int {
     val book = requireNotNull(SongRepository.bookOf(this))
-    val i = if (book.ui.songPrinted.isEmpty()) -1 else book.songs.indexOfFirst { it.no == no }
+    val i = if (book.ui.songPrinted.isEmpty()) -1 else (book.songIndex[no] ?: -1)
     return book.ui.songPrinted.getOrNull(i) ?: book.ui.printedPage(page)
 }
 

@@ -91,6 +91,28 @@ def validate_pages(config: dict[str, Any]) -> None:
                 )
 
 
+def validate_ui(config: dict[str, Any]) -> None:
+    """生成前阻断：songPrinted 必须与曲目一一对应，leftPages 必须覆盖每一页。
+
+    这两条是 b8/b9/b10 目录页码错位的直接防线：长度不等时 Song.printedNumber()
+    会用错位的下标取值，且不会抛异常，只会在列表里静默显示错误页码。
+    """
+    for book in config["books"]:
+        ui: dict[str, Any] = book.get("ui", {})
+        printed = ui.get("songPrinted") or []
+        if printed and len(printed) != len(book["songs"]):
+            raise ValueError(
+                "%s songPrinted 长度 %d != 曲目数 %d"
+                % (book["id"], len(printed), len(book["songs"]))
+            )
+        left = ui.get("leftPages") or []
+        if left and len(left) != int(book["pages"]):
+            raise ValueError(
+                "%s leftPages 长度 %d != pages %d"
+                % (book["id"], len(left), int(book["pages"]))
+            )
+
+
 def kotlin_string(text: str) -> str:
     """把 Python 字符串转成 Kotlin 字符串字面量（json 转义规则兼容）。"""
     return json.dumps(text, ensure_ascii=False)
@@ -226,9 +248,10 @@ def main() -> None:
     }
     validate_segments(config, assigned)
     validate_pages(config)
+    validate_ui(config)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(build_books_kt(config, assigned), encoding="utf-8")
+    args.out.write_text(build_books_kt(config, assigned), encoding="utf-8", newline="\n")
 
     for book in config["books"]:
         numbers: list[str] = assigned[book["id"]]

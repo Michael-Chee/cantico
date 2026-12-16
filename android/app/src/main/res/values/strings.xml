@@ -59,6 +59,11 @@
     <string name="update_not_configured">还没有配置更新地址</string>
     <string name="update_already_downloading">正在下载更新</string>
     <string name="update_install_missing">安装包不在了，请重新检查更新</string>
+    <string name="update_package_not_newer">安装包版本 %1$d 不高于当前版本，已停止安装</string>
+    <string name="update_package_mismatch">安装包版本与更新清单不一致（清单 %1$d，安装包 %2$d），已停止安装</string>
+    <string name="update_signature_mismatch_title">无法覆盖安装</string>
+    <string name="update_signature_mismatch">安装包签名与当前应用不一致。请卸载旧版后重新安装；卸载会清除本机收藏、笔记和歌单。</string>
+    <string name="update_signature_action_uninstall">去卸载</string>
     <string name="update_notification_title">同声 · Cantico 更新</string>
     <string name="update_notif_channel">更新下载</string>
     <string name="update_notif_channel_desc">下载同声 Cantico 更新包时显示进度</string>

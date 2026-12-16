@@ -57,7 +57,7 @@ python 脚本/gen_books_kt.py --config books.json `
 
 1. 在发布机（含谱面与 JDK17/SDK）运行 `打新包.ps1`，自动递增版本、编译、切 20MB 分段。
 2. 在 Gitee 发行版仓 [`cantico-apk`](https://gitee.com/michael-chee-battista/cantico-apk/releases) 新建 Release（tag `vX.Y.Z`），按 `part1、part2、…` 顺序上传分段（可用 `脚本/publish_gitee_parts.ps1` 断点续传）。
-3. 确认分段可匿名下载后，更新根目录 `update.json`（版本、整包字节数 `apkSize`、按序 `apkParts` 直链、说明），**最后**推送 `master`。
+3. `打新包.ps1` 已自动写回 `apkSize` 与 `apkSha256`；确认分段可匿名下载后，把 `apkParts` 替换为 vX.Y.Z 的直链，**最后**推送 `master`。
 4. App 检查更新时拉取：
 
    ```

@@ -1,6 +1,8 @@
 package com.choir.songbook
 
 import android.content.Context
+import android.util.AtomicFile
+import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -28,6 +30,14 @@ object AnnotationStore {
         val obj = try {
             if (f.exists()) JSONObject(f.readText(Charsets.UTF_8)) else JSONObject()
         } catch (e: Exception) {
+            // 解析失败先保留现场，避免下一次保存把原数据覆盖成空文件。
+            Log.e("AnnotationStore", "annotations.json corrupt, keep a copy", e)
+            runCatching {
+                f.copyTo(
+                    File(context.filesDir, "annotations.corrupt-${System.currentTimeMillis()}.json"),
+                    overwrite = true
+                )
+            }
             JSONObject()
         }
         // 确保三个顶层键存在
@@ -40,7 +50,21 @@ object AnnotationStore {
     }
 
     private fun save(context: Context) {
-        cache?.let { file(context).writeText(it.toString(), Charsets.UTF_8) }
+        val root = cache ?: return
+        val dest = AtomicFile(file(context))
+        try {
+            val out = dest.startWrite()
+            try {
+                out.write(root.toString().toByteArray(Charsets.UTF_8))
+                dest.finishWrite(out)
+            } catch (e: Exception) {
+                // 原子写失败时保留原文件，避免半截 JSON 让下次启动读到空数据。
+                dest.failWrite(out)
+                throw e
+            }
+        } catch (e: Exception) {
+            Log.e("AnnotationStore", "save annotations failed", e)
+        }
     }
 
     // ---------- 手写笔迹 ----------
@@ -82,12 +106,20 @@ object AnnotationStore {
     // ---------- 文字笔记 ----------
     fun saveNote(context: Context, songNo: String, note: String) {
         val notes = load(context).getJSONObject("notes")
-        notes.put(songNo, note)
+        if (note.isBlank()) notes.remove(songNo) else notes.put(songNo, note)
         save(context)
     }
 
     fun loadNote(context: Context, songNo: String): String =
         load(context).getJSONObject("notes").optString(songNo, "")
+
+    /** 一次性取出全部笔记，避免启动时对 4000+ 首逐条查 JSONObject。 */
+    fun loadNotes(context: Context): Map<String, String> {
+        val notes = load(context).getJSONObject("notes")
+        val out = HashMap<String, String>(notes.length())
+        notes.keys().forEach { key -> out[key] = notes.optString(key, "") }
+        return out
+    }
 
     // ---------- 段落标签 ----------
     fun saveSegment(context: Context, songNo: String, seg: Segment) {
@@ -139,8 +171,10 @@ object AnnotationStore {
 
     // ---------- 收藏 ----------
     fun loadFavs(context: Context): Set<String> {
-        val arr = load(context).getJSONArray("favs")
-        return (0 until arr.length()).map { arr.getString(it) }.toSet()
+        val arr = load(context).optJSONArray("favs") ?: return emptySet()
+        return (0 until arr.length())
+            .mapNotNull { arr.optString(it, "").takeIf(String::isNotEmpty) }
+            .toSet()
     }
 
     fun saveFav(context: Context, songNo: String, fav: Boolean) {
@@ -154,7 +188,12 @@ object AnnotationStore {
     }
 
     fun clearAll(context: Context) {
+        // 必须补齐四个顶层键：load() 会直接复用 cache，缺键会在 loadFavs 等处抛 JSONException。
         cache = JSONObject()
+            .put("strokes", JSONObject())
+            .put("notes", JSONObject())
+            .put("segments", JSONObject())
+            .put("favs", JSONArray())
         save(context)
     }
 }

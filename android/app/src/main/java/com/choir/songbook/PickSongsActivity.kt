@@ -45,6 +45,8 @@ class PickSongsActivity : AppCompatActivity() {
         val all = SongRepository.allSongs
         val favorites = AnnotationStore.loadFavs(this)
         val sources = listOf("全部歌本", "我的收藏") + books.map { it.ui.settingsLabel.ifBlank { it.title } }
+        // 恢复的 filter 可能指向已删除的歌本，先钳制再使用。
+        filter = filter.coerceIn(0, sources.lastIndex)
         val byNo = all.associateBy { it.no }
         list.layoutManager = LinearLayoutManager(this)
         search.configureSearch(list)
@@ -74,7 +76,10 @@ class PickSongsActivity : AppCompatActivity() {
         }).apply { this.selected = this@PickSongsActivity.selected }
         list.adapter = adapter
         confirm.setOnClickListener {
-            commit(plan.tracks + selected.map { Selection(byNo.getValue(it)) })
+            val picks = selected.mapNotNull { no -> byNo[no]?.let { Selection(it) } }
+            val missing = selected.size - picks.size
+            if (missing > 0) message("有 $missing 首已不在本机曲库，已跳过")
+            if (picks.isNotEmpty()) commit(plan.tracks + picks)
         }
         fun refresh() {
             val q = search.text.toString().trim()

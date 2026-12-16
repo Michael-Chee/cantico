@@ -201,7 +201,9 @@ class ReaderActivity : AppCompatActivity() {
         alignAnnotations()
         updateStar(currentSong)
         annotation.segmentMode = false
+        annotation.onSegmentAdded = null
         annotation.isEnabled = annotating
+        pager.isUserInputEnabled = scale <= MIN_SCALE
         annotation.bindPage("${currentSong.no}_${currentPage}", currentSong.no)
     }
 
@@ -209,7 +211,14 @@ class ReaderActivity : AppCompatActivity() {
     private fun pageCountText(): String {
         val last = book.ui.leftPages.lastOrNull { it > 0 }?.plus(1)
             ?: (book.pages + (book.ui.printedOffset ?: 0))
-        val printed = book.ui.printedPage(currentPage)
+        // 优先用当前曲目的目录页码推算；跨页歌的续页顺延，避免 printedOffset 与分册目录不一致。
+        val printed = if (::currentSong.isInitialized &&
+            currentPage in currentSong.page until (currentSong.page + currentSong.pages)
+        ) {
+            currentSong.printedNumber() + (currentPage - currentSong.page)
+        } else {
+            book.ui.printedPage(currentPage)
+        }
         return if (printed <= 0) "书前 · $currentPage" else "$printed / $last 页"
     }
 
@@ -297,9 +306,10 @@ class ReaderActivity : AppCompatActivity() {
         songIndex = SongRepository.allSongs.indexOf(song).coerceAtLeast(0)
         book = requireNotNull(SongRepository.bookOf(song))
         val favs = AnnotationStore.loadFavs(this)
+        val notes = AnnotationStore.loadNotes(this)
         SongRepository.allSongs.forEach {
             it.fav = it.no in favs
-            it.note = AnnotationStore.loadNote(this, it.no)
+            it.note = notes[it.no].orEmpty()
         }
         findViewById<View>(R.id.reader_root).keepScreenOn =
             getSharedPreferences("reading", 0).getBoolean("keep_on", true)
@@ -688,9 +698,11 @@ class ReaderActivity : AppCompatActivity() {
                     annotation.visibility = View.VISIBLE
                     annotation.isEnabled = true
                     annotation.segmentMode = true
+                    pager.isUserInputEnabled = false
                     annotation.onSegmentAdded = { x, y ->
                         annotation.segmentMode = false
                         annotation.isEnabled = annotating
+                        pager.isUserInputEnabled = scale <= MIN_SCALE
                         promptSegmentName(x, y, page, owner.no, annotation)
                     }
                     Toast.makeText(this, "点谱面上的位置放段落标记", Toast.LENGTH_SHORT).show()
