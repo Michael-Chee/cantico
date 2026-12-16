@@ -104,3 +104,5 @@ choir-songbook/
 ## 六、签名说明
 
 当前安装包使用 **debug 签名**。覆盖安装要求与已装应用签名一致，否则必须先卸载（会清除本地数据）。多台发布机若要互相覆盖升级，需通过**私下渠道**共享同一 keystore，并在 `build.gradle` 配置签名；**keystore 与密码不得提交到仓库**。
+
+`build.gradle` 已支持从 `android/local.properties` 读取 `RELEASE_STORE_FILE` / `RELEASE_STORE_PASSWORD` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASSWORD`；配置后 debug/release 都使用该签名，未配置则回退 debug。

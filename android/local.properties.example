@@ -6,3 +6,10 @@
 #
 # Windows 写法二（正斜杠，无需转义）：
 sdk.dir=C:/Users/你的用户名/AppData/Local/Android/Sdk
+
+# 可选：固定签名。配置后 debug/release 都用同一签名，避免换机器后无法覆盖安装。
+# 路径建议写绝对路径；keystore 与密码不要提交到仓库。
+# RELEASE_STORE_FILE=C:/keys/cantico.jks
+# RELEASE_STORE_PASSWORD=你的密码
+# RELEASE_KEY_ALIAS=cantico
+# RELEASE_KEY_PASSWORD=你的密码

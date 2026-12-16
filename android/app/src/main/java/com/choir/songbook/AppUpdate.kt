@@ -57,6 +57,7 @@ object AppUpdate {
     private const val KEY_PART_INDEX = "part_index"
     private const val KEY_PART_SIZES = "part_sizes"
     private const val KEY_TOTAL_SIZE = "total_size"
+    private const val KEY_SHA256 = "sha256"
     private const val KEY_VERSION = "version_name"
     private const val KEY_VERSION_CODE = "version_code"
     private const val KEY_LAST_OFFERED = "last_offered"
@@ -189,7 +190,7 @@ object AppUpdate {
             toast(activity, activity.getString(R.string.update_failed))
             return
         }
-        saveJob(activity, remote.parts, remote.versionName, remote.versionCode, 0, remote.totalSize)
+        saveJob(activity, remote.parts, remote.versionName, remote.versionCode, remote.sha256, 0, remote.totalSize)
         requestNotificationPermission(activity)
         if (!canInstall(activity)) {
             prefs(activity).edit().putBoolean(KEY_WAIT_INSTALL, true).apply()
@@ -228,7 +229,7 @@ object AppUpdate {
         acquireWakeLock(ctx)
         scope.launch {
             val ok = try {
-                downloadAll(ctx, parts, dir, totalSize)
+                downloadAll(ctx, parts, dir, totalSize, loadSha256(ctx))
             } catch (e: Exception) {
                 Log.e("AppUpdate", "downloadAll crashed", e)
                 false
@@ -273,7 +274,8 @@ object AppUpdate {
         ctx: Context,
         parts: List<String>,
         dir: File,
-        grandTotal: Long
+        grandTotal: Long,
+        expectedSha: String
     ): Boolean {
         // 每段下载成功后的实际字节数，用于下次整体重试时跳过已完整落盘的分段。
         val sizes = ArrayList(loadPartSizes(ctx))
@@ -326,8 +328,30 @@ object AppUpdate {
             // 清单 apkSize 与合并结果不一致时先记录，最终仍由 verifyApk 校验版本与签名。
             Log.e("AppUpdate", "merged size ${merged.length()} != apkSize $grandTotal")
         }
+        // 清单带 apkSha256 时做完整性校验；旧清单没有该字段则跳过，保持兼容。
+        if (expectedSha.isNotEmpty()) {
+            val actual = sha256(merged)
+            if (!actual.equals(expectedSha, ignoreCase = true)) {
+                Log.e("AppUpdate", "sha256 mismatch: $actual != $expectedSha")
+                return false
+            }
+        }
         savePartSizes(ctx, emptyList())
         return isValidApk(merged)
+    }
+
+    /** 流式计算整包 SHA-256；383 MB 约 1–2 秒，只在 IO 线程调用。 */
+    private fun sha256(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(1024 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun backoffSeconds(attempt: Int): Long = when (attempt) {
@@ -793,13 +817,19 @@ object AppUpdate {
                 if (apkUrl.isNotEmpty()) parts.add(apkUrl)
             }
             if (parts.any { !isHttps(it) }) return null
+            val sha = json.optString("apkSha256", "").trim().lowercase()
+            val validSha = if (sha.matches(Regex("^[0-9a-f]{64}$"))) sha else ""
+            if (sha.isNotEmpty() && validSha.isEmpty()) {
+                Log.w("AppUpdate", "ignore malformed apkSha256: $sha")
+            }
             return Release(
                 versionCode = code,
                 versionName = json.optString("versionName", code.toString()),
                 notes = json.optString("notes", ""),
                 parts = parts,
                 force = json.optBoolean("force", false),
-                totalSize = json.optLong("apkSize", 0L)
+                totalSize = json.optLong("apkSize", 0L),
+                sha256 = validSha
             )
         } finally {
             conn.disconnect()
@@ -836,6 +866,7 @@ object AppUpdate {
         parts: List<String>,
         versionName: String,
         versionCode: Int,
+        sha256: String,
         index: Int,
         totalSize: Long
     ) {
@@ -845,12 +876,15 @@ object AppUpdate {
             .putLong(KEY_TOTAL_SIZE, totalSize)
             .putString(KEY_VERSION, versionName)
             .putInt(KEY_VERSION_CODE, versionCode)
+            .putString(KEY_SHA256, sha256)
             .putInt(KEY_PART_INDEX, index)
             .putBoolean(KEY_WAIT_INSTALL, false)
             .apply()
     }
 
     private fun loadVersionCode(ctx: Context): Int = prefs(ctx).getInt(KEY_VERSION_CODE, 0)
+
+    private fun loadSha256(ctx: Context): String = prefs(ctx).getString(KEY_SHA256, "").orEmpty()
 
     private fun loadTotalSize(ctx: Context): Long =
         prefs(ctx).getLong(KEY_TOTAL_SIZE, 0L)
@@ -886,6 +920,7 @@ object AppUpdate {
         val notes: String,
         val parts: List<String>,
         val force: Boolean,
-        val totalSize: Long
+        val totalSize: Long,
+        val sha256: String = ""
     )
 }

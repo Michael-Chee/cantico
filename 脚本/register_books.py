@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Register songbooks in the app's books.json (re-runnable; replaces a book with the same id).
 Usage: python register_books.py b3 b4 b5
-Song lists come from import_toc\<source>.json (title, page[, pages]) produced by the parsers."""
+Song lists come from import_toc/<source>.json (title, page[, pages]) produced by the parsers."""
 import difflib
 import json
 import shutil

@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.os.Handler
+import android.os.Looper
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -54,6 +56,11 @@ class AnnotationView @JvmOverloads constructor(
         invalidate()
     }
 
+    override fun onDetachedFromWindow() {
+        flush()
+        super.onDetachedFromWindow()
+    }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         updateMapping()
@@ -79,6 +86,7 @@ class AnnotationView @JvmOverloads constructor(
 
     /** 切页时调用：载入该页已存笔迹 */
     fun bindPage(key: String, no: String) {
+        flush()
         current = null
         pageKey = key
         songNo = no
@@ -96,11 +104,26 @@ class AnnotationView @JvmOverloads constructor(
         invalidate()
     }
 
-    /** 保存当前页笔迹到磁盘 */
+    private val persistHandler = Handler(Looper.getMainLooper())
+    private val persistRunnable = Runnable { writeNow() }
+
+    /** 抬笔后延迟合并写盘，避免连续书写时每次抬笔都同步写整个 JSON。 */
     fun persist() {
+        onUndoAvailable?.invoke(strokes.isNotEmpty())
+        persistHandler.removeCallbacks(persistRunnable)
+        persistHandler.postDelayed(persistRunnable, 250)
+    }
+
+    /** 切页/离开前立即落盘，保证延迟窗口内的笔迹不丢。 */
+    fun flush() {
+        persistHandler.removeCallbacks(persistRunnable)
+        writeNow()
+    }
+
+    private fun writeNow() {
+        if (pageKey.isEmpty()) return
         val list = strokes.map { AnnotationStore.StrokeDto(it.color, it.points.toList()) }
         AnnotationStore.saveStrokes(context, pageKey, list)
-        onUndoAvailable?.invoke(strokes.isNotEmpty())
     }
 
     fun undoStroke() {
