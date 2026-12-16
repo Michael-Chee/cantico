@@ -12,7 +12,8 @@ param(
     [string]$VersionName,
     [string]$Notes,
     [string[]]$Parts,
-    [switch]$NoBump
+    [switch]$NoBump,
+    [switch]$ClearParts
 )
 
 $ErrorActionPreference = "Stop"
@@ -91,20 +92,29 @@ $updateBackup = Get-Content -LiteralPath $updateFile -Raw -Encoding UTF8
 
 $gradleText = $gradleText -replace 'versionCode\s+\d+', "versionCode $newCode"
 $gradleText = $gradleText -replace 'versionName\s+"[^"]+"', "versionName `"$newName`""
-[System.IO.File]::WriteAllText($gradleFile, $gradleText.Replace("`r`n", "`n").Replace("`n", "`r`n"))
+[System.IO.File]::WriteAllText($gradleFile, $gradleText.Replace("`r`n", "`n"))
 
 $update = $updateBackup | ConvertFrom-Json
 $update.versionCode = $newCode
 $update.versionName = $newName
 if ($Notes) { $update.notes = $Notes }
 $update.apkUrl = ""
-if ($Parts) { $update.apkParts = @($Parts) } else { $update.apkParts = @() }
-$updateJson = ($update | ConvertTo-Json -Depth 5) + "`r`n"
+if ($Parts) {
+    $update.apkParts = @($Parts)
+} elseif ($ClearParts) {
+    $update.apkParts = @()
+}
+# 默认保留上一版直链：宁可让旧清单继续可用，也不要误推空清单。
+# 但新版本必须替换为 v$newName 的附件；App 端会校验安装包 versionCode，不一致会中止安装。
+if (-not $Parts) {
+    Write-Host "注意：apkParts 仍是上一版直链。发布前必须替换为 v$newName 的分段链接，否则 App 会提示安装包版本不一致。" -ForegroundColor Yellow
+}
+$updateJson = ($update | ConvertTo-Json -Depth 5) + "`n"
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [System.IO.File]::WriteAllText($updateFile, $updateJson, $utf8)
 
 $sdkLine = "sdk.dir=" + $sdk.Replace('\', '\\')
-[System.IO.File]::WriteAllText($propsFile, $sdkLine + "`r`n", $utf8)
+[System.IO.File]::WriteAllText($propsFile, $sdkLine + "`n", $utf8)
 
 Write-Host "版本 $oldName ($oldCode) -> $newName ($newCode)"
 Write-Host "JAVA_HOME=$javaHome"
@@ -127,6 +137,13 @@ try {
 $built = Join-Path $android "app\build\outputs\apk\debug\app-debug.apk"
 if (-not (Test-Path -LiteralPath $built)) { throw "没有找到 $built" }
 
+# 编译后核对 APK 的真实 versionCode/versionName，防止 build.gradle 与产物不一致。
+$checkScript = Join-Path $root "脚本\check_apk_version.py"
+if ((Test-Path -LiteralPath $checkScript) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+    & python $checkScript --apk $built --gradle $gradleFile
+    if ($LASTEXITCODE -ne 0) { throw "APK 版本与 build.gradle 不一致，已中止" }
+}
+
 $outDir = Join-Path $root "安装包"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
@@ -134,7 +151,29 @@ New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $whole = Join-Path $outDir "同声Cantico-$newName.apk"
 Copy-Item -LiteralPath $built -Destination $whole -Force
 
-# 2) 切成 90MB 分段，输出到 安装包/分段-版本号/
+# 清单里的 apkSize / sha256 直接按整包实测值写回，避免手工漏填导致进度条失真。
+$apkSize = (Get-Item -LiteralPath $whole).Length
+$apkSha = (Get-FileHash -LiteralPath $whole -Algorithm SHA256).Hash.ToLower()
+$updateNow = Get-Content -LiteralPath $updateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+$updateNow.apkSize = $apkSize
+$updateNow | Add-Member -NotePropertyName apkSha256 -NotePropertyValue $apkSha -Force
+# 如果分段目录里有 publish_gitee_parts.ps1 生成的 urls.json，直接按 part 序号填入 apkParts。
+$urlsFile = Join-Path $segDir "urls.json"
+if (Test-Path -LiteralPath $urlsFile) {
+    $urlMap = Get-Content -LiteralPath $urlsFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $urls = @($urlMap.PSObject.Properties |
+        Sort-Object { [int]([regex]::Match($_.Name, '(\d+)$').Groups[1].Value) } |
+        ForEach-Object { [string]$_.Value })
+    if ($urls.Count -gt 0) {
+        $updateNow.apkParts = $urls
+        Write-Host "已从 urls.json 填入 $($urls.Count) 条 apkParts"
+    }
+}
+$updateJson = ($updateNow | ConvertTo-Json -Depth 5) + "`n"
+[System.IO.File]::WriteAllText($updateFile, $updateJson, $utf8)
+Write-Host "apkSize=$apkSize  apkSha256=$apkSha"
+
+# 2) 切成 20MB 分段，输出到 安装包/分段-版本号/
 $segDir = Join-Path $outDir "分段-$newName"
 New-Item -ItemType Directory -Force -Path $segDir | Out-Null
 Get-ChildItem -LiteralPath $segDir -Filter "cantico-$newName.part*" | Remove-Item -Force
@@ -169,7 +208,7 @@ for ($i = 0; $i -lt $partFiles.Count; $i++) {
     $manifest += "part$($i + 1)  $name  ($sizeMB MB)  ->  附件直链：（上传后复制）"
 }
 $manifestFile = Join-Path $segDir "分段清单.txt"
-[System.IO.File]::WriteAllText($manifestFile, ($manifest -join "`r`n") + "`r`n", $utf8)
+[System.IO.File]::WriteAllText($manifestFile, ($manifest -join "`r`n") + "`n", $utf8)
 
 Write-Host ""
 Write-Host "整包留档：$whole"

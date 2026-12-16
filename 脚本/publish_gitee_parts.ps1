@@ -1,4 +1,4 @@
-# 上传 APK 分段到 Gitee Release 附件（支持断点续传 / 失败重试）。
+﻿# 上传 APK 分段到 Gitee Release 附件（支持断点续传 / 失败重试）。
 # 令牌来源（优先级）：环境变量 GITEE_TOKEN，或 -TokenFile（默认 %TEMP%\cantico_gitee_tk.txt）。
 # 令牌只通过 URL query 传递，不要写进仓库或本脚本。
 #
@@ -29,8 +29,34 @@ function Get-Token {
 
 function Write-Log([string]$m) {
   $line = "{0} {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m
-  try { Add-Content -LiteralPath $LogFile -Value $line -Encoding utf8 } catch {}
+  if ($LogFile) {
+    try { Add-Content -LiteralPath $LogFile -Value $line -Encoding utf8 } catch {}
+  }
   Write-Output $line
+}
+
+function Upload-File([string]$Uri, [string]$Path) {
+  # Windows PowerShell 5.1 的 Invoke-RestMethod 没有 -Form 参数，这里统一用 .NET HttpClient 发 multipart。
+  Add-Type -AssemblyName System.Net.Http
+  $client = New-Object System.Net.Http.HttpClient
+  $client.Timeout = [TimeSpan]::FromMinutes(30)
+  $content = New-Object System.Net.Http.MultipartFormDataContent
+  $stream = [System.IO.File]::OpenRead($Path)
+  $fileContent = New-Object System.Net.Http.StreamContent($stream)
+  $fileContent.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse("application/octet-stream")
+  [void]$content.Add($fileContent, "file", [System.IO.Path]::GetFileName($Path))
+  try {
+    $resp = $client.PostAsync($Uri, $content).GetAwaiter().GetResult()
+    $body = $resp.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+    if (-not $resp.IsSuccessStatusCode) {
+      throw ("HTTP " + [int]$resp.StatusCode + ": " + $body)
+    }
+    return $body | ConvertFrom-Json
+  } finally {
+    $stream.Dispose()
+    $content.Dispose()
+    $client.Dispose()
+  }
 }
 
 $token = Get-Token
@@ -73,8 +99,7 @@ foreach ($f in $files) {
     $attempt++
     try {
       Write-Log ("UPLOAD {0} ({1} bytes) attempt {2}" -f $name, $f.Length, $attempt)
-      $form = @{ file = $f }
-      $resp = Invoke-RestMethod -Uri $uri -Method Post -Form $form -TimeoutSec 1800
+      $resp = Upload-File -Uri $uri -Path $f.FullName
       $url = $resp.browser_download_url
       if (-not $url) { $url = $resp.url }
       if (-not $url -and $resp.attach) { $url = $resp.attach.browser_download_url }
