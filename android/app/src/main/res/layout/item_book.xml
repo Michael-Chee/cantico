@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/book_card"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_glass_card" android:gravity="center_vertical" android:padding="12dp"
+    android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:clipToOutline="true">
+    <com.choir.songbook.HymnalCover android:id="@+id/cover" android:layout_width="54dp" android:layout_height="70dp"
+        android:gravity="center" android:textColor="#FFF8DE" android:textStyle="bold" android:textSize="13sp"
+        android:lineSpacingExtra="1dp" android:paddingStart="4dp" android:importantForAccessibility="no"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10dp" android:autoSizeMaxTextSize="13dp"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:layout_marginStart="16dp" android:layout_marginEnd="5dp">
+        <TextView android:id="@+id/book_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink"/>
+        <TextView android:id="@+id/book_meta" style="@style/Caption" android:textSize="13sp" android:layout_marginTop="6dp"/>
+    </LinearLayout>
+    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:alpha=".65"
+        android:src="@drawable/ic_forward" android:importantForAccessibility="no"/>
+</LinearLayout>

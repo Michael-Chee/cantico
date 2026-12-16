@@ -1,0 +1,8 @@
+# 复制本文件为 local.properties，并把 sdk.dir 改成本机 Android SDK 路径。
+# Android Studio 正常打开 android/ 目录并同步后，通常会自动生成 local.properties，无需手动复制。
+#
+# Windows 写法一：路径中的反斜杠要写成两个：
+# sdk.dir=C\:\\Users\\你的用户名\\AppData\\Local\\Android\\Sdk
+#
+# Windows 写法二（正斜杠，无需转义）：
+sdk.dir=C:/Users/你的用户名/AppData/Local/Android/Sdk

@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_card" android:clipToOutline="true"
+    android:foreground="?attr/selectableItemBackground" android:focusable="true"
+    android:gravity="center_vertical" android:padding="16dp" android:layout_marginBottom="12dp">
+    <ImageView android:layout_width="48dp" android:layout_height="52dp" android:padding="10dp"
+        android:background="@drawable/bg_tag_page" android:src="@drawable/ic_plan" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:layout_marginStart="12dp" android:layout_marginEnd="12dp">
+        <TextView android:id="@+id/plan_name" style="@style/PageHeading" android:textSize="18sp"
+            android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/plan_preview" style="@style/Caption" android:layout_marginTop="5dp"
+            android:maxLines="2" android:ellipsize="end"/>
+    </LinearLayout>
+    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_forward"
+        android:alpha="0.6" android:importantForAccessibility="no"/>
+</LinearLayout>

@@ -1,0 +1,72 @@
+同声 · Cantico（ChoirSongbook）源码交接说明
+========================================
+更新：2026-12-14    包名：com.choir.songbook    最新安装包：安装包\同声Cantico-歌本05.apk
+
+一、这是什么
+------------
+原生 Android（Kotlin + XML）离线歌本 App，内置 10 本天主教歌本共 4477 页谱面图（WebP），
+支持书架 / 歌选 / 阅读页 / 收藏与标注 / 设置，繁简通用搜索，段落标记，手写标注，横屏阅读。
+歌页不联网、不上传，所有曲谱打包在应用内。
+2026-12-14 起增加版本检查：每次打开自动看一次，设置里也可以手动检查。只有这一步联网。
+
+二、目录结构
+------------
+android\                     Android 工程（用 Android Studio 直接打开这个文件夹）
+  app\src\main\java\com\choir\songbook\
+      MainActivity.kt        书架、我的歌夹、设置三个 Fragment + 书架卡片适配器
+      BookActivity.kt        歌选列表 + SongListAdapter（收藏星动效在这里）
+      ReaderActivity.kt      阅读页：ViewPager2 整本连续翻页、缩放/平移、手势、翻页动效、上下栏隐藏
+      Motion.kt              所有动效的统一入口（时长、曲线、按压、弹跳、光晕、转场）
+      AnnotationStore.kt     收藏 / 笔记 / 段落 / 标注的本地存储（JSON）
+      AnnotationView.kt      谱面上的笔迹与段落标记绘制
+      Chinese.kt             繁简通用匹配（生成文件，勿手改）
+      Books.kt               10 本书的目录数据（由 books.json 生成，勿手改）
+      Repository.kt / BookCatalog.kt / PdfStore.kt
+  app\src\main\res\          layout / drawable / values(colors,strings,themes) / anim / menu
+  app\src\main\assets\scores\<bookId>\*.webp   内置谱面图（约 359 MB，必须有）
+  app\build.gradle           依赖版本见此处（Material 1.12.0、ViewPager2 1.1.0）
+books.json                   10 本书的歌名、页码、显示规则 —— 改目录只改这个文件
+docs\                        架构评审、回滚方案、增量设计等文档
+HANDOFF.md / 交接-粘贴给AI.txt   之前的交接说明
+脚本\
+  gen_books_kt.py            books.json → Books.kt（必跑）
+  check_assets.py            校验每本书的页图是否齐全（必跑）
+  verify_compat.py           校验 Books.kt 与 books.json 一致（必跑）
+  register_books.py          登记新书（自动用 t2s_map.json 把歌名转简体）
+  simplify_titles.py         繁转简工具，重新生成 Chinese.kt
+  build_*.py / parse_*.py / ocr_*.py / render_*.py   各书目录提取、OCR、页图渲染的历史脚本
+  import_toc\                各书目录 JSON、圣乐集跨页页码表、t2s_map.json（7081 对繁简字表）
+PROGRESS.md                  完整进度、残留问题清单、模拟器验证记录
+安装包\同声Cantico-歌本05.apk   当前最新版本（轻玻璃 UI + 动效版）
+
+三、如何构建
+------------
+1. 安装 Android Studio（任意近两年版本），打开 android\ 文件夹，等待 Gradle 同步，Run 即可。
+   JDK 17；若本机没有，Android Studio 自带的 JBR 即可。
+2. 命令行（可选）：在 android\ 目录执行  gradlew assembleDebug
+   产物：android\app\build\outputs\apk\debug\app-debug.apk（约 366 MB，体积主要是谱面图）。
+3. 签名发布：当前只有 debug 包。正式上架需在 app\build.gradle 配置 signingConfigs 后打 release。
+
+四、改目录 / 加新书的流程
+------------------------
+1. 在 books.json 里修改或新增一本书的条目（参考现有 b1–b10 的字段）；
+2. 页图放到 android\app\src\main\assets\scores\<bookId>\，命名 <bookId>_NNNN.webp（NNNN = PDF 页码，4 位）；
+3. 依次运行：python 脚本\gen_books_kt.py → python 脚本\check_assets.py → python 脚本\verify_compat.py
+   （三个脚本里的路径按新位置改一下，或把脚本放回原工程的 tmp\ 目录运行）；
+4. 重新构建安装。
+注意：Books.kt 和 Chinese.kt 都是生成文件，直接改会在下次生成时被覆盖。
+
+五、已知问题（来自 PROGRESS.md，与本次 UI 改造无关）
+----------------------------------------------------
+- 《爱的旋律》扫描件本身缺弥撒经曲第 5–12 套约 20 页（14 条未收）+ 第 13 套 3 条未收；
+- 《姜震圣咏曲集》约 8 条缺号未收 + 附录 4 条；
+- 《天路妙音》672 条只抽查了 40 处；
+- 少数歌名有 OCR 错字（页码不受影响），在 books.json 里直接改正即可。
+
+六、UI 规范（本次「轻玻璃」改造的约定，后续改样式请沿用）
+----------------------------------------------------------
+- 白色 88% / 90% / 94% 三档底色，圆角 12–16dp，1px 浅灰描边，柔和投影（elevation 2dp）；
+- 淡紫 #8E7CC3 用于选中 / 聚焦 / 按压反馈，暗金 #B8963E 用于收藏，深蓝 #2F4A5E 用于翻页文字；
+- 动效时长三档：按压 100ms / 浮现隐藏 200ms / 页面转场 250ms（翻页 180ms），统一 ease-out，
+  全部走 Motion.kt，不要在各页面里另写 Animator；
+- 不做毛玻璃模糊、强高光、大面积渐变，不新增配色。

@@ -1,0 +1,48 @@
+# 本机 SDK 路径
+android/local.properties
+local.properties
+
+# Gradle / IDE / 构建产物
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+build/
+.gradle/
+
+# 谱面大图（约 359MB，走 Gitee Release 资源仓 cantico-scores）
+android/app/src/main/assets/scores/
+
+# 安装包、分段与压缩包（走 Gitee Release 附件）
+*.apk
+*.aab
+*.ap_
+*.part
+*.part[0-9]*
+*.zip
+*.7z
+安装包/
+
+# 本机工具链（JDK / Android SDK / 模拟器 / 便携 Git，约 8GB）
+tools/
+
+# 临时脚本工作目录（发布用脚本已复制到「脚本/」目录入库）
+tmp/
+
+# 日志与校验临时文件
+*.log
+*.ckpt.json
+*.DONE
+*.FAILED
+
+# 签名密钥与令牌（严禁提交）
+*.jks
+*.keystore
+*.p12
+*.key
+gitee_token*.txt
+*token*.txt
+
+# 系统文件
+.DS_Store
+Thumbs.db

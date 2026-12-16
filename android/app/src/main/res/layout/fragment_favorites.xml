@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="22dp" android:layout_marginEnd="16dp" android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/header_top" android:layout_marginBottom="@dimen/header_bottom">
+        <TextView style="@style/PageHeading" android:layout_width="0dp" android:layout_weight="1" android:text="@string/tab_fav"/>
+        <LinearLayout android:id="@+id/plan_actions" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:id="@+id/import_plan" style="@style/PlanAction" android:text="导入"/>
+            <TextView android:id="@+id/create_plan" style="@style/PlanAction.Primary" android:text="＋ 新建歌单" android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginStart="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/fav_tabs"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_segment_track" app:tabBackground="@drawable/bg_segment_tab"
+        app:tabIndicatorHeight="0dp" app:tabRippleColor="@color/lilac_ripple" app:tabTextColor="@color/muted"
+        app:tabSelectedTextColor="@color/primary" app:tabPaddingStart="1dp" app:tabPaddingEnd="1dp" app:tabMode="fixed" app:tabGravity="fill"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/fav_recycler" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:clipToPadding="false" android:paddingTop="2dp" android:paddingBottom="94dp" android:scrollbars="vertical"/>
+        <TextView android:id="@+id/fav_empty" style="@style/Caption"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:paddingBottom="@dimen/empty_bottom"
+            android:gravity="center" android:text="@string/fav_empty" android:visibility="gone"
+            android:lineSpacingExtra="6dp" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+    </FrameLayout>
+</LinearLayout>

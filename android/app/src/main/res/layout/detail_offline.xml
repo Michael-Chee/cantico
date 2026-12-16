@@ -1,0 +1,12 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/ListPanel" android:padding="18dp">
+        <TextView style="@style/PageHeading" android:textSize="17sp" android:text="离线阅读" android:layout_marginTop="0dp"/>
+        <TextView style="@style/Caption" android:textSize="15sp" android:text="歌页随应用一起安装。没有网络时，也能搜索歌曲、打开歌本和翻页。" android:layout_marginTop="7dp" android:lineSpacingExtra="5dp"/>
+    <TextView style="@style/PageHeading" android:textSize="17sp" android:text="收藏与标注" android:layout_marginTop="22dp"/>
+        <TextView style="@style/Caption" android:textSize="15sp" android:text="礼仪歌单、收藏、排练笔记、手写标注和段落标记保存在本机。清除应用数据或卸载可能会丢失这些内容。" android:layout_marginTop="7dp" android:lineSpacingExtra="5dp"/>
+    <TextView style="@style/PageHeading" android:textSize="17sp" android:text="礼仪歌单与歌页" android:layout_marginTop="22dp"/>
+        <TextView style="@style/Caption" android:textSize="15sp" android:text="在「我的」中编排歌单，也可长按曲目加入。分享歌单文件只包含名称、礼仪环节和曲目引用。团员保存文件后，在「我的」中点「导入」。\n\n轻点歌页右上角的下载图标，可保存当前整页原谱，不包含个人标注。" android:layout_marginTop="7dp" android:lineSpacingExtra="5dp"/>
+        <TextView style="@style/PageHeading" android:textSize="17sp" android:text="联网更新" android:layout_marginTop="22dp"/>
+        <TextView style="@style/Caption" android:textSize="15sp" android:text="应用启动时会自动检查版本。手动检查更新和下载新版本也需要网络。" android:layout_marginTop="7dp" android:lineSpacingExtra="5dp"/>
+    </LinearLayout>
+</merge>

@@ -1,0 +1,695 @@
+package com.choir.songbook
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
+import android.provider.Settings
+import android.util.Log
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.NotificationCompat
+import androidx.core.content.FileProvider
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.zip.ZipFile
+
+/**
+ * 冷启动自动检查一次，设置页可手动再查。
+ * 仓库必须公开，手机才能读到 update.json。安装包放在 Gitee 发行版。
+ * 歌页仍在本地；只有这一处会联网。
+ *
+ * 下载在应用内完成（不依赖系统下载管理器）：通知栏常驻进度条，
+ * 单段最多重试 3 次，下完校验 APK 结构后自动拉起系统安装器。
+ */
+object AppUpdate {
+
+    // 更新源由本团自己的仓库托管（发布权在团里，不依赖外部仓库的写权限）。
+    const val MANIFEST_URL =
+        "https://gitee.com/michael-chee-battista/choir-songbook/raw/master/update.json"
+
+    private const val PREF = "app_update"
+    private const val KEY_PARTS = "parts"
+    private const val KEY_PART_INDEX = "part_index"
+    private const val KEY_PART_SIZES = "part_sizes"
+    private const val KEY_TOTAL_SIZE = "total_size"
+    private const val KEY_VERSION = "version_name"
+    private const val KEY_WAIT_INSTALL = "wait_install"
+    private const val APK_FILE = "cantico-update.apk"
+
+    private const val NOTIF_ID = 1001
+    private const val CHANNEL = "cantico_update"
+    private const val REQ_NOTIF = 1002
+
+    // Gitee 附件 CDN 不支持 Range 断点续传，单段中断只能从头下，
+    // 因此超时要足够宽容、重试次数要足够多，避免弱网下反复判死。
+    private const val CONNECT_TIMEOUT_MS = 20_000
+    private const val READ_TIMEOUT_MS = 60_000
+    private const val STALL_LIMIT_MS = 90_000L
+    private const val MAX_ATTEMPTS = 6
+    private const val WAKE_LOCK_TIMEOUT_MS = 40L * 60L * 1000L
+
+    private var launchChecked = false
+    private var offering = false
+    private var bound: FragmentActivity? = null
+    private val ui = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    @Volatile
+    private var downloading = false
+
+    private var wakeLock: PowerManager.WakeLock? = null
+
+    fun bind(activity: FragmentActivity) {
+        bound = activity
+    }
+
+    fun unbind(activity: FragmentActivity) {
+        if (bound === activity) bound = null
+    }
+
+    /** 每次进程冷启动检查一次。没有网或地址还没配置时安静跳过。 */
+    fun checkOnLaunch(activity: FragmentActivity) {
+        if (launchChecked || !isConfigured() || !isOnline(activity)) return
+        launchChecked = true
+        activity.lifecycleScope.launch {
+            val remote = load() ?: return@launch
+            if (!isAlive(activity)) return@launch
+            if (remote.versionCode > BuildConfig.VERSION_CODE) showOffer(activity, remote)
+        }
+    }
+
+    fun checkManual(activity: FragmentActivity, onStatus: (String) -> Unit) {
+        if (!isConfigured()) {
+            val msg = activity.getString(R.string.update_not_configured)
+            onStatus(msg)
+            toast(activity, msg)
+            return
+        }
+        if (!isOnline(activity)) {
+            val msg = activity.getString(R.string.update_failed)
+            onStatus(msg)
+            toast(activity, msg)
+            return
+        }
+        onStatus(activity.getString(R.string.update_checking))
+        activity.lifecycleScope.launch {
+            val remote = load()
+            if (!isAlive(activity)) return@launch
+            when {
+                remote == null -> {
+                    val msg = activity.getString(R.string.update_failed)
+                    onStatus(msg)
+                    toast(activity, msg)
+                }
+                remote.versionCode > BuildConfig.VERSION_CODE -> {
+                    onStatus(activity.getString(R.string.update_found_title, remote.versionName))
+                    showOffer(activity, remote)
+                }
+                else -> {
+                    val msg = activity.getString(R.string.update_latest, remote.versionName)
+                    onStatus(msg)
+                    toast(activity, msg)
+                }
+            }
+        }
+    }
+
+    /** 从「允许安装未知应用」返回后继续下载。 */
+    fun onHostResume(activity: FragmentActivity) {
+        val prefs = prefs(activity)
+        if (!prefs.getBoolean(KEY_WAIT_INSTALL, false) || !canInstall(activity)) return
+        prefs.edit().putBoolean(KEY_WAIT_INSTALL, false).apply()
+        startDownload(activity, 0, fresh = true)
+    }
+
+    private fun showOffer(activity: FragmentActivity, remote: Release) {
+        if (offering || !isAlive(activity)) return
+        offering = true
+        val builder = AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_found_title, remote.versionName))
+            .setOnDismissListener { offering = false }
+        if (remote.parts.isEmpty()) {
+            builder.setMessage(activity.getString(R.string.update_no_apk, remote.versionName))
+            builder.setPositiveButton(android.R.string.ok, null)
+        } else {
+            val notes = remote.notes.ifBlank { activity.getString(R.string.update_notes_empty) }
+            builder.setMessage(notes)
+            builder.setPositiveButton(R.string.update_now) { _, _ -> beginDownload(activity, remote) }
+            if (remote.force) {
+                builder.setCancelable(false)
+                builder.setNegativeButton(R.string.update_exit) { _, _ -> activity.finish() }
+            } else {
+                builder.setNegativeButton(R.string.update_later, null)
+            }
+        }
+        builder.show()
+    }
+
+    private fun beginDownload(activity: FragmentActivity, remote: Release) {
+        if (remote.parts.isEmpty() || remote.parts.any { !isHttps(it) }) {
+            toast(activity, activity.getString(R.string.update_failed))
+            return
+        }
+        saveJob(activity, remote.parts, remote.versionName, 0, remote.totalSize)
+        requestNotificationPermission(activity)
+        if (!canInstall(activity)) {
+            prefs(activity).edit().putBoolean(KEY_WAIT_INSTALL, true).apply()
+            toast(activity, activity.getString(R.string.update_need_permission))
+            activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
+                data = Uri.parse("package:${activity.packageName}")
+            })
+            return
+        }
+        startDownload(activity, 0, fresh = true)
+    }
+
+    private fun startDownload(ctx: Context, index: Int, fresh: Boolean) {
+        val parts = loadParts(ctx)
+        if (index !in parts.indices || !isHttps(parts[index])) return
+        if (downloading) {
+            toast(ctx, ctx.getString(R.string.update_already_downloading))
+            return
+        }
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+        if (dir == null) {
+            toast(ctx, ctx.getString(R.string.update_download_failed))
+            return
+        }
+        dir.mkdirs()
+        if (fresh) {
+            File(dir, APK_FILE).delete()
+            dir.listFiles()?.forEach { file ->
+                if (file.name.startsWith("cantico-update.part")) file.delete()
+            }
+            savePartSizes(ctx, emptyList())
+        }
+        val totalSize = loadTotalSize(ctx)
+        downloading = true
+        ensureChannel(ctx)
+        acquireWakeLock(ctx)
+        scope.launch {
+            val ok = try {
+                downloadAll(ctx, parts, dir, totalSize)
+            } catch (e: Exception) {
+                Log.e("AppUpdate", "downloadAll crashed", e)
+                false
+            } finally {
+                releaseWakeLock()
+                downloading = false
+            }
+            ui.post {
+                if (ok) {
+                    install(ctx)
+                } else {
+                    notifyFailed(ctx)
+                    toast(ctx, ctx.getString(R.string.update_download_failed))
+                }
+            }
+        }
+    }
+
+    private fun downloadAll(
+        ctx: Context,
+        parts: List<String>,
+        dir: File,
+        grandTotal: Long
+    ): Boolean {
+        // 每段下载成功后的实际字节数，用于下次整体重试时跳过已完整落盘的分段。
+        val sizes = ArrayList(loadPartSizes(ctx))
+        while (sizes.size < parts.size) sizes.add(-1L)
+
+        // 已完整落盘分段的字节总和，作为全程进度的基数。
+        var completedBytes = 0L
+
+        for (i in parts.indices) {
+            val target = if (parts.size == 1) File(dir, APK_FILE) else File(dir, partName(i))
+
+            if (parts.size > 1) {
+                val knownSize = sizes.getOrNull(i) ?: -1L
+                if (knownSize > 0 && target.exists() && target.length() == knownSize) {
+                    Log.d("AppUpdate", "part $i already complete (${target.length()} bytes), skip")
+                    completedBytes += knownSize
+                    postProgress(ctx, completedBytes, grandTotal, 0L)
+                    continue
+                }
+            }
+
+            var ok = false
+            for (attempt in 1..MAX_ATTEMPTS) {
+                if (downloadOne(ctx, parts[i], target, completedBytes, grandTotal)) {
+                    ok = true
+                    break
+                }
+                Log.d("AppUpdate", "part $i attempt $attempt/$MAX_ATTEMPTS failed")
+                if (attempt < MAX_ATTEMPTS) {
+                    val waitSec = backoffSeconds(attempt)
+                    notifyRetry(ctx, attempt, waitSec)
+                    Thread.sleep(waitSec * 1000L)
+                }
+            }
+            if (!ok) return false
+
+            if (parts.size > 1) {
+                sizes[i] = target.length()
+                savePartSizes(ctx, sizes)
+            }
+            completedBytes += target.length()
+            postProgress(ctx, completedBytes, grandTotal, 0L)
+        }
+        if (parts.size > 1) {
+            notifyMerging(ctx)
+            if (!mergeParts(ctx, parts.size)) return false
+        }
+        savePartSizes(ctx, emptyList())
+        return isValidApk(File(dir, APK_FILE))
+    }
+
+    private fun backoffSeconds(attempt: Int): Long = when (attempt) {
+        1 -> 2L
+        2 -> 4L
+        3 -> 8L
+        4 -> 15L
+        else -> 30L
+    }
+
+    /** 下载单个分段；写 .tmp 完成后再改名，避免留下半截文件。 */
+    private fun downloadOne(
+        ctx: Context,
+        url: String,
+        target: File,
+        baseBytes: Long,
+        grandTotal: Long
+    ): Boolean {
+        val tmp = File(target.parentFile, target.name + ".tmp")
+        tmp.delete()
+        var conn: HttpURLConnection? = null
+        try {
+            conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                connectTimeout = CONNECT_TIMEOUT_MS
+                readTimeout = READ_TIMEOUT_MS
+                instanceFollowRedirects = true
+                requestMethod = "GET"
+                setRequestProperty("User-Agent", "ChoirSongbook/${BuildConfig.VERSION_CODE}")
+                setRequestProperty("Accept", "application/vnd.android.package-archive,*/*")
+            }
+            val code = conn.responseCode
+            if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
+                Log.d("AppUpdate", "HTTP $code")
+                return false
+            }
+            val total = conn.contentLengthLong
+            var done = 0L
+            var lastTick = 0L
+            var lastBytesAt = System.currentTimeMillis()
+            var speedWindowBytes = 0L
+            var speedWindowStart = lastBytesAt
+
+            conn.inputStream.use { input ->
+                java.io.FileOutputStream(tmp).use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        done += n
+                        val now = System.currentTimeMillis()
+                        if (n > 0) {
+                            lastBytesAt = now
+                            speedWindowBytes += n
+                        }
+                        if (now - lastBytesAt > STALL_LIMIT_MS) throw IOException("stalled ${STALL_LIMIT_MS}ms")
+                        if (now - lastTick > 500 || (total > 0 && done >= total)) {
+                            val elapsed = now - speedWindowStart
+                            val speed = if (elapsed > 0) speedWindowBytes * 1000L / elapsed else 0L
+                            lastTick = now
+                            speedWindowBytes = 0L
+                            speedWindowStart = now
+                            postProgress(ctx, baseBytes + done, grandTotal, speed)
+                        }
+                    }
+                }
+            }
+            if (total > 0 && tmp.length() != total) {
+                Log.d("AppUpdate", "size mismatch: ${tmp.length()} / $total")
+                return false
+            }
+            if (tmp.length() == 0L) return false
+            if (!tmp.renameTo(target)) return false
+            return true
+        } catch (e: Exception) {
+            Log.e("AppUpdate", "downloadOne failed", e)
+            return false
+        } finally {
+            conn?.disconnect()
+            tmp.delete()
+        }
+    }
+
+    private fun postProgress(
+        ctx: Context,
+        done: Long,
+        total: Long,
+        speedBps: Long
+    ) {
+        val speedText = if (speedBps > 100_000L) " · ${mb(speedBps)}/s" else ""
+        val text = if (total > 0) {
+            val pct = (done * 100 / total).toInt().coerceIn(0, 100)
+            "下载中 $pct% · ${mb(done)} / ${mb(total)} MB$speedText"
+        } else {
+            "下载中 ${mb(done)} MB$speedText"
+        }
+        notifyProgress(ctx, total, done, text)
+    }
+
+    private fun notifyRetry(ctx: Context, attempt: Int, waitSec: Long) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val text = ctx.getString(R.string.update_notif_retry, waitSec.toInt(), attempt)
+        val builder = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(text)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setProgress(0, 0, true)
+            .setContentIntent(openAppPendingIntent(ctx))
+        nm.notify(NOTIF_ID, builder.build())
+    }
+
+    private fun notifyMerging(ctx: Context) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val builder = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(ctx.getString(R.string.update_notif_merging))
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setProgress(0, 0, true)
+            .setContentIntent(openAppPendingIntent(ctx))
+        nm.notify(NOTIF_ID, builder.build())
+    }
+
+    private fun mergeParts(ctx: Context, count: Int): Boolean {
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return false
+        val out = File(dir, APK_FILE)
+        return try {
+            java.io.FileOutputStream(out).use { output ->
+                val buf = ByteArray(1024 * 1024)
+                for (i in 0 until count) {
+                    val part = File(dir, partName(i))
+                    if (!part.exists()) return false
+                    part.inputStream().use { input ->
+                        while (true) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            output.write(buf, 0, n)
+                        }
+                    }
+                }
+            }
+            out.length() > 0L
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun isValidApk(f: File): Boolean {
+        if (!f.exists() || f.length() < 1_000_000L) return false
+        return try {
+            ZipFile(f).use { it.getEntry("AndroidManifest.xml") != null }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun install(ctx: Context) {
+        val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
+        if (!file.exists()) {
+            toast(ctx, ctx.getString(R.string.update_install_missing))
+            return
+        }
+        ctx.getSystemService(NotificationManager::class.java)?.cancel(NOTIF_ID)
+        val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+        Log.d("AppUpdate", "install uri=$uri size=${file.length()}")
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(uri, "application/vnd.android.package-archive")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            ctx.startActivity(intent)
+            Log.d("AppUpdate", "install launched")
+        } catch (e: Exception) {
+            Log.e("AppUpdate", "install failed", e)
+            toast(ctx, ctx.getString(R.string.update_download_failed))
+        }
+    }
+
+    // ---------- 下载期间保活 ----------
+
+    private fun acquireWakeLock(ctx: Context) {
+        try {
+            if (wakeLock?.isHeld == true) return
+            val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "cantico:update-download").apply {
+                setReferenceCounted(false)
+                acquire(WAKE_LOCK_TIMEOUT_MS)
+            }
+        } catch (e: Exception) {
+            Log.w("AppUpdate", "acquireWakeLock failed", e)
+        }
+    }
+
+    private fun releaseWakeLock() {
+        try {
+            wakeLock?.takeIf { it.isHeld }?.release()
+        } catch (_: Exception) {
+        }
+        wakeLock = null
+    }
+
+    // ---------- 通知 ----------
+
+    private fun ensureChannel(ctx: Context) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+            val channel = NotificationChannel(
+                CHANNEL,
+                ctx.getString(R.string.update_notif_channel),
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description = ctx.getString(R.string.update_notif_channel_desc)
+                setShowBadge(false)
+            }
+            nm.createNotificationChannel(channel)
+        }
+    }
+
+    private fun notifyProgress(ctx: Context, total: Long, done: Long, text: String) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val builder = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(text)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(openAppPendingIntent(ctx))
+        if (total > 0) builder.setProgress(total.toInt(), done.toInt(), false)
+        else builder.setProgress(0, 0, true)
+        nm.notify(NOTIF_ID, builder.build())
+    }
+
+    private fun notifyFailed(ctx: Context) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val builder = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(ctx.getString(R.string.update_notif_failed))
+            .setOngoing(false)
+            .setAutoCancel(true)
+            .setContentIntent(openAppPendingIntent(ctx))
+        nm.notify(NOTIF_ID, builder.build())
+    }
+
+    private fun openAppPendingIntent(ctx: Context): PendingIntent {
+        val intent = Intent(ctx, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        return PendingIntent.getActivity(
+            ctx, 0, intent,
+            PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun requestNotificationPermission(activity: FragmentActivity) {
+        if (Build.VERSION.SDK_INT < 33) return
+        val granted = activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            activity.requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF
+            )
+        }
+    }
+
+    // ---------- 清单 ----------
+
+    private suspend fun load(): Release? = withContext(Dispatchers.IO) {
+        try {
+            fetch()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun fetch(): Release? {
+        val joiner = if (MANIFEST_URL.contains("?")) "&" else "?"
+        val conn = (URL(MANIFEST_URL + joiner + "t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 8000
+            readTimeout = 8000
+            instanceFollowRedirects = true
+            requestMethod = "GET"
+            setRequestProperty("Accept", "application/json,text/plain,*/*")
+            setRequestProperty("User-Agent", "ChoirSongbook/${BuildConfig.VERSION_CODE}")
+        }
+        try {
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
+            if (conn.url.protocol != "https") return null
+            val text = conn.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
+                val buf = CharArray(4096)
+                val out = StringBuilder()
+                while (out.length < 65536) {
+                    val n = reader.read(buf)
+                    if (n < 0) break
+                    out.append(buf, 0, n)
+                }
+                out.toString()
+            }
+            if (text.trimStart().startsWith("<")) return null
+            val json = JSONObject(text)
+            val code = json.optInt("versionCode", -1)
+            if (code < 0) return null
+            val parts = ArrayList<String>()
+            val array = json.optJSONArray("apkParts")
+            if (array != null) {
+                for (i in 0 until array.length()) {
+                    val part = array.optString(i).trim()
+                    if (part.isNotEmpty()) parts.add(part)
+                }
+            }
+            if (parts.isEmpty()) {
+                val apkUrl = json.optString("apkUrl", "").trim()
+                if (apkUrl.isNotEmpty()) parts.add(apkUrl)
+            }
+            if (parts.any { !isHttps(it) }) return null
+            return Release(
+                versionCode = code,
+                versionName = json.optString("versionName", code.toString()),
+                notes = json.optString("notes", ""),
+                parts = parts,
+                force = json.optBoolean("force", false),
+                totalSize = json.optLong("apkSize", 0L)
+            )
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun isConfigured(): Boolean = MANIFEST_URL.startsWith("https://")
+
+    private fun isHttps(raw: String): Boolean {
+        val uri = Uri.parse(raw)
+        return uri.scheme == "https" && !uri.host.isNullOrBlank() && uri.userInfo == null
+    }
+
+    private fun isOnline(activity: FragmentActivity): Boolean {
+        val cm = activity.getSystemService(ConnectivityManager::class.java) ?: return false
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
+
+    private fun canInstall(activity: FragmentActivity): Boolean {
+        if (Build.VERSION.SDK_INT < 26) return true
+        return activity.packageManager.canRequestPackageInstalls()
+    }
+
+    private fun isAlive(activity: FragmentActivity) = !activity.isFinishing && !activity.isDestroyed
+
+    private fun partName(index: Int) = "cantico-update.part${index + 1}"
+
+    private fun mb(bytes: Long): String = String.format("%.1f", bytes / 1048576.0)
+
+    private fun saveJob(
+        activity: FragmentActivity,
+        parts: List<String>,
+        versionName: String,
+        index: Int,
+        totalSize: Long
+    ) {
+        prefs(activity).edit()
+            .putString(KEY_PARTS, parts.joinToString("\n"))
+            .putString(KEY_PART_SIZES, "")
+            .putLong(KEY_TOTAL_SIZE, totalSize)
+            .putString(KEY_VERSION, versionName)
+            .putInt(KEY_PART_INDEX, index)
+            .putBoolean(KEY_WAIT_INSTALL, false)
+            .apply()
+    }
+
+    private fun loadTotalSize(ctx: Context): Long =
+        prefs(ctx).getLong(KEY_TOTAL_SIZE, 0L)
+
+    private fun loadParts(ctx: Context): List<String> =
+        prefs(ctx).getString(KEY_PARTS, "").orEmpty()
+            .lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+
+    private fun savePartSizes(ctx: Context, sizes: List<Long>) {
+        prefs(ctx).edit()
+            .putString(KEY_PART_SIZES, sizes.joinToString("\n"))
+            .apply()
+    }
+
+    private fun loadPartSizes(ctx: Context): List<Long> =
+        prefs(ctx).getString(KEY_PART_SIZES, "").orEmpty()
+            .lineSequence().map { it.trim().toLongOrNull() ?: -1L }.toList()
+
+    private fun prefs(ctx: Context) =
+        ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+
+    private fun toast(ctx: Context, text: String) {
+        Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+    }
+
+    private data class Release(
+        val versionCode: Int,
+        val versionName: String,
+        val notes: String,
+        val parts: List<String>,
+        val force: Boolean,
+        val totalSize: Long
+    )
+}

@@ -1,0 +1,25 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.choir.songbook.Daylight android:id="@+id/sky" android:tag="music"
+        android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.choir.songbook.FrostStage android:id="@+id/stage" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.fragment.app.FragmentContainerView android:id="@+id/fragment_container"
+            android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </com.choir.songbook.FrostStage>
+    <View android:id="@+id/nav_scrim" android:layout_width="match_parent" android:layout_height="100dp"
+        android:layout_gravity="bottom" android:background="@drawable/bg_scrim"/>
+    <FrameLayout android:id="@+id/tab_bar_wrap" android:layout_gravity="bottom|center_horizontal"
+        android:layout_width="match_parent" android:layout_height="66dp" android:layout_marginBottom="12dp"
+        android:layout_marginStart="18dp" android:layout_marginEnd="18dp" android:background="@drawable/bg_tab_bar"
+        android:clickable="true" android:importantForAccessibility="no" android:elevation="5dp">
+        <View android:id="@+id/tab_pill" android:layout_width="0dp" android:layout_height="54dp"
+            android:layout_gravity="center_vertical" android:background="@drawable/bg_tab_pill" android:visibility="invisible"/>
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@android:color/transparent" app:elevation="0dp"
+            app:itemIconTint="@color/nav_icon" app:itemTextColor="@color/nav_text_color"
+            app:itemIconSize="23dp" app:itemRippleColor="@color/lilac_ripple"
+            app:itemHorizontalTranslationEnabled="false" app:labelVisibilityMode="labeled"
+            app:itemActiveIndicatorStyle="@null" app:menu="@menu/menu_bottom"/>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,6 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView style="@style/Caption" android:text="歌页已内置，可离线阅读。轻点歌本查看目录。"
+        android:layout_marginStart="4dp" android:layout_marginBottom="14dp"/>
+    <LinearLayout style="@style/ListPanel" android:id="@+id/set_import_container"
+        android:showDividers="middle" android:divider="@drawable/list_divider" android:dividerPadding="16dp"/>
+</merge>

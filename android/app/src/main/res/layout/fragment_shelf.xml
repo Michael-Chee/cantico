@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:focusableInTouchMode="true">
+    <LinearLayout android:id="@+id/shelf_heading" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:layout_marginStart="22dp" android:layout_marginEnd="16dp"
+        android:layout_marginTop="@dimen/header_top" android:layout_marginBottom="@dimen/header_bottom">
+        <TextView style="@style/PageHeading" android:text="同声"/>
+        <TextView style="@style/Caption" android:text="Cantico" android:textSize="22sp"
+            android:textStyle="italic" android:fontFamily="serif" android:textColor="@color/primary" android:layout_marginStart="9dp"/>
+    </LinearLayout>
+    <include layout="@layout/search_field"/>
+    <LinearLayout android:id="@+id/shelf_section" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="21dp" android:layout_marginEnd="21dp" android:gravity="center_vertical"
+        android:layout_marginTop="16dp" android:layout_marginBottom="10dp">
+        <TextView android:id="@+id/shelf_label" style="@style/Caption" android:layout_width="0dp"
+            android:layout_weight="1" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink"/>
+        <TextView android:id="@+id/shelf_count" style="@style/Caption" android:textSize="13sp"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/book_recycler" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:clipToPadding="false" android:paddingTop="2dp" android:paddingBottom="94dp" android:scrollbars="vertical"/>
+        <TextView android:id="@+id/search_empty" style="@style/Caption"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:paddingBottom="@dimen/empty_bottom"
+            android:gravity="center" android:text="@string/search_empty" android:visibility="gone"
+            android:lineSpacingExtra="6dp" android:paddingStart="20dp" android:paddingEnd="20dp"/>
+    </FrameLayout>
+</LinearLayout>

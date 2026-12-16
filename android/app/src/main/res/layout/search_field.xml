@@ -1,0 +1,13 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+    android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:background="@drawable/bg_search">
+    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_marginStart="16dp"
+        android:layout_gravity="center_vertical" android:src="@drawable/ic_search" android:importantForAccessibility="no"/>
+    <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:layout_gravity="center_vertical" android:imeOptions="actionSearch"
+        android:hint="@string/search_hint" android:paddingStart="46dp" android:paddingEnd="44dp"
+        android:textSize="15sp" android:textColor="@color/ink" android:textColorHint="@color/muted"
+        android:singleLine="true" android:inputType="text" android:importantForAutofill="no" android:background="@null"/>
+    <ImageButton android:id="@+id/search_clear" style="@style/IconAction" android:src="@drawable/ic_clear"
+        android:layout_gravity="end|center_vertical" android:contentDescription="@string/clear_search" android:visibility="gone"/>
+</FrameLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F1F6F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#112F31</color>
+    <color name="muted">#50696C</color>
+    <color name="line">#1C376463</color>
+    <color name="primary">#006B58</color>
+    <color name="accent">#996006</color>
+    <color name="accent_soft">#FFF1D3</color>
+    <color name="reader_bg">#E5EFED</color>
+    <!-- 交互设计：工具 chip / 翻页主按钮 / 状态提示条 -->
+    <color name="chip_bg">#EEF2F4</color>
+    <color name="chip_text">#15554F</color>
+    <color name="nav_bg">#2F4858</color>
+    <color name="nav_text">#FFFFFF</color>
+    <color name="hint_bg">#FBF3E2</color>
+    <color name="hint_text">#7A5A1E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <!-- 两本书封面配色，便于一眼区分 -->
+    <color name="cover_b1">#2F4858</color>
+    <color name="cover_b2">#7A5A34</color>
+    <color name="cover_text">#F6EFDD</color>
+    <!-- 半透明界面与交互强调色 -->
+    <color name="glass_94">#F0FFFFFF</color>
+    <color name="glass_90">#E6FFFFFF</color>
+    <color name="glass_88">#E0FFFFFF</color>
+    <color name="glass_stroke">#0F000000</color>
+    <color name="lilac">#04735F</color>
+    <color name="lilac_soft">#2E8E7CC3</color>
+    <color name="lilac_ripple">#1F147966</color>
+    <color name="gold_dark">#B96B05</color>
+    <color name="star_idle">#677F82</color>
+    <color name="gold_glow">#4DB8963E</color>
+    <color name="deep_blue">#00634F</color>
+    <color name="nav_icon_idle">#50666A</color>
+    <color name="dot_grey">#66999999</color>
+</resources>

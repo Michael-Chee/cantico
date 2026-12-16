@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/song_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:background="@drawable/bg_glass_row" android:clipToOutline="true"
+    android:paddingStart="12dp" android:paddingEnd="4dp" android:paddingTop="10dp" android:paddingBottom="10dp"
+    android:layout_marginBottom="6dp" android:clickable="true" android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+    <TextView android:id="@+id/song_no" android:layout_width="wrap_content" android:minWidth="42dp"
+        android:layout_height="wrap_content" android:minHeight="40dp" android:padding="4dp"
+        android:gravity="center" android:background="@drawable/bg_tag_page" android:textColor="@color/primary"
+        android:textSize="14sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/song_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" android:textStyle="bold" android:textColor="@color/ink" android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/song_info" style="@style/Caption" android:layout_marginTop="4dp" android:textSize="13sp"/>
+        <TextView android:id="@+id/note_preview" style="@style/Caption" android:layout_marginTop="5dp"
+            android:visibility="gone" android:textColor="@color/primary" android:maxLines="3" android:ellipsize="end"/>
+    </LinearLayout>
+    <ImageButton android:id="@+id/song_star" style="@style/IconAction" android:src="@drawable/ic_fav"/>
+</LinearLayout>

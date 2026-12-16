@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="header_top">3dp</dimen>
+    <dimen name="header_bottom">5dp</dimen>
+    <dimen name="empty_bottom">30dp</dimen>
+</resources>

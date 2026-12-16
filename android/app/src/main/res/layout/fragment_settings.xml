@@ -1,0 +1,85 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/settings_scroll" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="100dp">
+        <TextView style="@style/PageHeading" android:text="@string/tab_settings" android:layout_marginStart="6dp"
+            android:layout_marginTop="@dimen/header_top"/>
+        <TextView style="@style/Caption" android:layout_marginStart="6dp" android:layout_marginTop="22dp"
+            android:layout_marginBottom="9dp" android:text="看谱" android:textStyle="bold" android:textColor="@color/primary"/>
+        <LinearLayout style="@style/ListPanel">
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/keep_on"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="16dp" android:minHeight="64dp" android:text="看谱时屏幕常亮"
+                android:textSize="16sp" android:textColor="@color/ink"/>
+        </LinearLayout>
+        <TextView style="@style/Caption" android:layout_marginStart="6dp" android:layout_marginTop="22dp"
+            android:layout_marginBottom="9dp" android:text="歌本与数据" android:textStyle="bold" android:textColor="@color/primary"/>
+        <LinearLayout style="@style/ListPanel">
+            <LinearLayout android:id="@+id/set_books" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
+                android:padding="14dp" android:focusable="true" android:clickable="true">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_shelf" app:tint="#FFFFFF" android:background="@drawable/bg_tag_page"
+                    android:backgroundTint="#107B68" android:padding="7dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="13dp" android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:text="@string/settings_books" android:textSize="16sp" android:textColor="@color/ink"/>
+                    <TextView style="@style/Caption" android:id="@+id/set_books_status" android:textSize="13sp"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:alpha=".6"
+                android:importantForAccessibility="no" android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="62dp" android:background="@color/line"/>
+            <LinearLayout android:id="@+id/set_offline" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
+                android:padding="14dp" android:focusable="true" android:clickable="true">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_offline" app:tint="#FFFFFF" android:background="@drawable/bg_tag_page"
+                    android:backgroundTint="#4479B2" android:padding="7dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="13dp" android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:text="@string/settings_offline" android:textSize="16sp" android:textColor="@color/ink"/>
+                    <TextView style="@style/Caption" android:id="@+id/set_offline_status" android:textSize="13sp"
+                        android:layout_marginTop="3dp" android:text="歌单、歌页与笔记的保存方式"/>
+                </LinearLayout>
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:alpha=".6"
+                android:importantForAccessibility="no" android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView style="@style/Caption" android:layout_marginStart="6dp" android:layout_marginTop="22dp"
+            android:layout_marginBottom="9dp" android:text="应用" android:textStyle="bold" android:textColor="@color/primary"/>
+        <LinearLayout style="@style/ListPanel">
+            <LinearLayout android:id="@+id/set_update" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
+                android:padding="14dp" android:focusable="true" android:clickable="true">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_update" app:tint="#FFFFFF" android:background="@drawable/bg_tag_page"
+                    android:backgroundTint="#6365A7" android:padding="7dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="13dp" android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:text="@string/settings_update" android:textSize="16sp" android:textColor="@color/ink"/>
+                    <TextView style="@style/Caption" android:id="@+id/set_update_status" android:textSize="13sp"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+                
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="62dp" android:background="@color/line"/>
+            <LinearLayout android:id="@+id/set_about" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
+                android:padding="14dp" android:focusable="true" android:clickable="true">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_info" app:tint="#FFFFFF" android:background="@drawable/bg_tag_page"
+                    android:backgroundTint="#B57831" android:padding="7dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="13dp" android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:text="关于同声" android:textSize="16sp" android:textColor="@color/ink"/>
+                    <TextView style="@style/Caption" android:id="@+id/set_about_status" android:textSize="13sp"
+                        android:layout_marginTop="3dp" android:text="开发与致谢"/>
+                </LinearLayout>
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:alpha=".6"
+                android:importantForAccessibility="no" android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
