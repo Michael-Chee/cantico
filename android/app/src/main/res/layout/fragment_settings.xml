@@ -31,6 +31,22 @@
                 android:importantForAccessibility="no" android:src="@drawable/ic_forward"/>
             </LinearLayout>
             <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="62dp" android:background="@color/line"/>
+            <LinearLayout android:id="@+id/set_books_manager" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
+                android:padding="14dp" android:focusable="true" android:clickable="true">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_tools" app:tint="#FFFFFF" android:background="@drawable/bg_tag_page"
+                    android:backgroundTint="#B0576B" android:padding="7dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="13dp" android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView style="@style/Caption" android:text="@string/book_manager_title" android:textSize="16sp" android:textColor="@color/ink"/>
+                    <TextView style="@style/Caption" android:text="@string/book_manager_summary" android:textSize="13sp"
+                        android:layout_marginTop="3dp"/>
+                </LinearLayout>
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:alpha=".6"
+                    android:importantForAccessibility="no" android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="62dp" android:background="@color/line"/>
             <LinearLayout android:id="@+id/set_offline" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:minHeight="68dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground"
                 android:padding="14dp" android:focusable="true" android:clickable="true">
