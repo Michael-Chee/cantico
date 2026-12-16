@@ -1,15 +1,29 @@
 {
-  "versionCode": 21,
-  "versionName": "1.19",
-  "notes": "书架新增歌本封面和曲目统计，搜索时为结果留出更多空间。收藏和排练笔记分开展示，阅读工具更容易找到。设置重新分组，开发与致谢移至“关于同声”。",
+  "versionCode": 22,
+  "versionName": "1.20",
+  "notes": "1. 修复弱网下更新下载慢、卡住后失败的问题：失败自动重试、下载时锁屏保活、已完成分段不重复下载，并显示实时速度。\n2. 答唱咏目录校正（第十册 391 首）。\n3. 界面主题更新，设置与阅读工具分组更清晰。",
   "apkUrl": "",
   "apkParts": [
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.19/cantico-1.19.part1",
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part2",
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part3",
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.18/cantico-1.18.part4",
-    "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/v1.19/cantico-1.19.part5"
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part1",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part2",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part3",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part4",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part5",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part6",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part7",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part8",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part9",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part10",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part11",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part12",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part13",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part14",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part15",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part16",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part17",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part18",
+    "https://gitee.com/michael-chee-battista/cantico-apk/releases/download/v1.20/cantico-1.20.part19"
   ],
   "force": false,
-  "apkSize": 383938640
+  "apkSize": 383941040
 }
