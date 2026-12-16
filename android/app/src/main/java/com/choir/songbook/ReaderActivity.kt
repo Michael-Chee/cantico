@@ -27,6 +27,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
+import java.io.File
 
 /**
  * 阅读页容器：在 [dispatchTouchEvent] 中把触摸先交给宿主（Activity）的手势检测器观察，
@@ -905,6 +906,14 @@ class PageFragment : Fragment(R.layout.item_page) {
         fun pageBitmap(context: Context, pdfKey: String, pageNo: Int): Bitmap? {
             val key = "%s_%04d".format(java.util.Locale.ROOT, pdfKey, pageNo)
             cache.get(key)?.let { return it }
+            // 优先读取已安装的歌本包（filesDir/books/<bookId>/），缺失或解码失败时回退内置 assets。
+            val installed = File(context.filesDir, "books/$pdfKey/$key.webp")
+            if (installed.isFile) {
+                BitmapFactory.decodeFile(installed.absolutePath)?.let {
+                    cache.put(key, it)
+                    return it
+                }
+            }
             return try {
                 context.assets.open("scores/$pdfKey/$key.webp").use { input ->
                     BitmapFactory.decodeStream(input)?.also { cache.put(key, it) }
