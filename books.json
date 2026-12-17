@@ -37384,7 +37384,7 @@
    ]
   },
   {
-   "title": "新喜年之声",
+   "title": "新禧年之声",
    "desc": "453 首 · 按原书目录检索",
    "pages": 606,
    "noNamespace": {
@@ -37404,12 +37404,12 @@
     "method": 4
    },
    "ui": {
-    "coverText": "新喜\n年之声",
+    "coverText": "新禧\n年之声",
     "coverColor": "#B0576B",
     "badgeMode": "page",
-    "labelTemplate": "新喜年之声 · 第 {page} 页",
+    "labelTemplate": "新禧年之声 · 第 {page} 页",
     "settingsStatus": "songs",
-    "settingsLabel": "新喜年之声",
+    "settingsLabel": "新禧年之声",
     "printedOffset": 22,
     "songPrinted": [
      1,
