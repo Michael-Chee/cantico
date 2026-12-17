@@ -82,6 +82,9 @@ if ($NoBump) {
         $newName = $VersionName
     } elseif ($oldName -match '^(\d+)\.(\d+)$') {
         $newName = "{0}.{1}" -f $Matches[1], ([int]$Matches[2] + 1)
+    } elseif ($oldName -match '^(\d+)\.(\d+)\.(\d+)$') {
+        # 三段版本号递增末位：2.0.0 -> 2.0.1（旧逻辑会拼成 2.0.0.25）
+        $newName = "{0}.{1}.{2}" -f $Matches[1], $Matches[2], ([int]$Matches[3] + 1)
     } else {
         $newName = "$oldName.$newCode"
     }
