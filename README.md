@@ -3,7 +3,7 @@
 合唱团离线歌本 Android 应用（Kotlin）。10 本歌本随安装包内置，其余歌本在应用内商店按需安装/卸载，支持曲目搜索、分册目录、阅读翻页、收藏、曲目计划、礼仪年，以及应用内分段下载更新。
 
 - 应用包名：`com.choir.songbook`
-- 当前版本：**2.1.0（versionCode 25）**
+- 当前版本：**2.0.0（versionCode 24）**；本次出包为 2.1.0（versionCode 25），由 `打新包.ps1 -VersionName 2.1.0` 自动递增
 - 最低系统：Android 7.0（minSdk 24）；目标 / 编译 SDK 34
 - 技术栈：Kotlin 1.9.24、Android Gradle Plugin 8.5.2、Gradle 8.7、JDK 17、ViewBinding
 
