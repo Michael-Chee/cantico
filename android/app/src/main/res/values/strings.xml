@@ -31,7 +31,7 @@
     <string name="book_manager_loading">正在读取歌本索引…</string>
     <string name="book_manager_index_failed">暂时读不到歌本索引，请检查网络</string>
     <string name="book_manager_index_empty">索引里还没有歌本</string>
-    <string name="book_manager_index_ready">共 %1$d 本可安装</string>
+    <string name="book_manager_index_ready">另有 %1$d 本可下载安装</string>
     <string name="book_manager_built_in">内置 · 随 App 安装</string>
     <string name="book_manager_built_in_tag">内置</string>
     <string name="book_manager_installed">已安装 · v%1$d · %2$s</string>
@@ -42,6 +42,10 @@
     <string name="book_manager_install_confirm">下载并安装约 %1$s？建议在 WiFi 下进行。</string>
     <string name="book_manager_downloading">下载中 %1$d%% · 共 %2$s</string>
     <string name="book_manager_install_ok">歌本已安装</string>
+    <string name="book_manager_installing">安装中…</string>
+    <string name="book_not_installed_hint">这本歌本还没下载到本机。到「设置 → 歌本管理」安装后即可离线阅读。</string>
+    <string name="book_not_installed_later">稍后</string>
+    <string name="book_not_installed_go">去安装</string>
     <string name="book_manager_install_failed">安装失败，请检查网络或存储空间</string>
     <string name="book_manager_uninstall_confirm">删除本机歌页？收藏、笔记和歌单不受影响。</string>
     <string name="saved">已保存到本地</string>

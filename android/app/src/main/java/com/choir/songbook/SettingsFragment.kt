@@ -64,6 +64,10 @@ class InventoryFragment : SettingDetail(R.string.settings_books, R.layout.detail
         super.onViewCreated(view, savedInstanceState)
         val column = view.findViewById<LinearLayout>(R.id.set_import_container)
         SongRepository.books.forEachIndexed { i, book ->
+            // 未安装的歌本不在这里列，统一到「歌本管理」安装，避免点进去是空白页。
+            val available = BookStore.isBuiltIn(requireContext(), book.id) ||
+                BookStore.installed(requireContext(), book.id) != null
+            if (!available) return@forEachIndexed
             val row = layoutInflater.inflate(R.layout.item_setting_book, column, false)
             row.findViewById<TextView>(R.id.setting_book_label).text = bookLabelWithParish(requireContext(), book)
             row.findViewById<TextView>(R.id.setting_book_status).text = "${book.songs.size} 首 · ${book.pages} 页"

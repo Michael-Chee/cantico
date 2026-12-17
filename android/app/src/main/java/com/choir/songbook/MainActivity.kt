@@ -218,7 +218,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
 
         searchBox.setHint(R.string.search_hint_global)
         searchBox.configureSearch(recycler)
-        adapter = BookListAdapter(SongRepository.books) { book ->
+        adapter = BookListAdapter(availableBooks()) { book ->
             val index = SongRepository.books.indexOf(book)
             Motion.push(requireActivity(), Intent(requireContext(), BookActivity::class.java).putExtra("book_index", index))
         }
@@ -241,17 +241,24 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         })
     }
 
+    /** 书架只列内置与已安装的歌本；未安装的歌本到「歌本管理」里安装。 */
+    private fun availableBooks(): List<Book> = SongRepository.books.filter { book ->
+        BookStore.isBuiltIn(requireContext(), book.id) || BookStore.installed(requireContext(), book.id) != null
+    }
+
     private fun showBooks(recycler: RecyclerView, empty: TextView) {
-        requireView().findViewById<TextView>(R.id.shelf_label).text = "全部歌本"
+        val books = availableBooks()
+        adapter.submit(books)
+        requireView().findViewById<TextView>(R.id.shelf_label).text = "我的书架"
         requireView().findViewById<TextView>(R.id.shelf_count).text =
-            getString(R.string.settings_books_sub, SongRepository.books.size, SongRepository.allSongs.size)
+            getString(R.string.settings_books_sub, books.size, books.sumOf { it.songs.size })
         if (recycler.adapter !== adapter) recycler.adapter = adapter
         recycler.visibility = View.VISIBLE
         empty.visibility = View.GONE
     }
 
     private fun showResults(recycler: RecyclerView, empty: TextView, q: String) {
-        val list = SongRepository.allSongs.searchSongs(q)
+        val list = availableBooks().flatMap { it.songs }.searchSongs(q)
         songAdapter.submit(list)
         requireView().findViewById<TextView>(R.id.shelf_label).text = "搜索结果"
         requireView().findViewById<TextView>(R.id.shelf_count).text = "${list.size} 首"
@@ -263,15 +270,26 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
     }
     override fun onResume() {
         super.onResume()
-        if (view?.findViewById<RecyclerView>(R.id.book_recycler)?.adapter === songAdapter)
+        val recycler = view?.findViewById<RecyclerView>(R.id.book_recycler) ?: return
+        if (recycler.adapter === songAdapter) {
             songAdapter.notifyDataSetChanged()
+        } else {
+            showBooks(recycler, requireView().findViewById(R.id.search_empty))
+        }
     }
 }
 
 class BookListAdapter(
-    private val books: List<Book>,
+    books: List<Book>,
     private val onClick: (Book) -> Unit
 ) : RecyclerView.Adapter<BookListAdapter.VH>() {
+
+    private var items: List<Book> = books
+
+    fun submit(list: List<Book>) {
+        items = list
+        notifyDataSetChanged()
+    }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
         val meta: TextView = v.findViewById(R.id.book_meta)
@@ -283,7 +301,7 @@ class BookListAdapter(
         VH(LayoutInflater.from(parent.context).inflate(R.layout.item_book, parent, false))
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val book = books[position]
+        val book = items[position]
         // 封面文案与颜色全部来自 Book.ui，新增书无需改 Kotlin 代码。
         holder.cover.bind(book)
         holder.name.text = book.title
@@ -291,7 +309,7 @@ class BookListAdapter(
         holder.itemView.setOnClickListener { onClick(book) }
     }
 
-    override fun getItemCount() = books.size
+    override fun getItemCount() = items.size
 }
 
 /* ---------------- 收藏与标注 ---------------- */

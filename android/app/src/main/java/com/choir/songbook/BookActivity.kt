@@ -28,6 +28,19 @@ class BookActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.book_sub).text = "${book.songs.size} 首 · ${book.pages} 页 · 离线可用"
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
 
+        // 未安装的歌本不该能直接读：提示去歌本管理安装，避免看到空白页。
+        if (!BookStore.isBuiltIn(this, book.id) && BookStore.installed(this, book.id) == null) {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(book.title)
+                .setMessage(R.string.book_not_installed_hint)
+                .setNegativeButton(R.string.book_not_installed_later, null)
+                .setPositiveButton(R.string.book_not_installed_go) { _, _ ->
+                    startActivity(Intent(this, BookManagerActivity::class.java))
+                }
+                .setOnDismissListener { finish() }
+                .show()
+        }
+
         val count = findViewById<TextView>(R.id.song_count)
         val recycler = findViewById<RecyclerView>(R.id.song_recycler)
         val empty = findViewById<TextView>(R.id.search_empty)

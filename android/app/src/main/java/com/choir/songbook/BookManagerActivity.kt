@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -18,6 +19,10 @@ class BookManagerActivity : AppCompatActivity() {
     private lateinit var list: LinearLayout
     private lateinit var status: TextView
     private var entries: Map<String, BookInstaller.Entry> = emptyMap()
+
+    /** 正在下载的歌本 id → 百分比；用于行内进度条，不弹窗、不挡操作。 */
+    private val installing = mutableSetOf<String>()
+    private val percentByBook = mutableMapOf<String, Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +59,24 @@ class BookManagerActivity : AppCompatActivity() {
             val builtIn = BookStore.isBuiltIn(this, book.id)
             val installed = BookStore.installed(this, book.id)
             val entry = entries[book.id]
+            val busy = installing.contains(book.id)
+            row.tag = book.id
+            row.findViewById<ProgressBar>(R.id.book_progress).apply {
+                visibility = if (busy) View.VISIBLE else View.GONE
+                progress = percentByBook[book.id] ?: 0
+            }
             when {
+                busy -> {
+                    info.text = getString(
+                        R.string.book_manager_downloading,
+                        percentByBook[book.id] ?: 0,
+                        formatMb(entry?.bytes ?: 0)
+                    )
+                    action.text = getString(R.string.book_manager_installing)
+                    action.isEnabled = false
+                    action.alpha = 0.5f
+                    action.setOnClickListener(null)
+                }
                 builtIn -> {
                     info.text = getString(R.string.book_manager_built_in)
                     action.text = getString(R.string.book_manager_built_in_tag)
@@ -97,33 +119,35 @@ class BookManagerActivity : AppCompatActivity() {
     }
 
     private fun install(book: Book, entry: BookInstaller.Entry) {
-        val progress = AlertDialog.Builder(this)
-            .setTitle(book.title)
-            .setMessage(getString(R.string.book_manager_downloading, 0, formatMb(entry.bytes)))
-            .setCancelable(false)
-            .create()
-        progress.show()
+        if (!installing.add(book.id)) return
+        percentByBook[book.id] = 0
+        render()
         lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) {
                 BookInstaller.install(this@BookManagerActivity, entry) { done, total ->
-                    runOnUiThread {
-                        progress.setMessage(
-                            getString(
-                                R.string.book_manager_downloading,
-                                percent(done, total),
-                                formatMb(total)
-                            )
-                        )
-                    }
+                    val value = percent(done, total)
+                    runOnUiThread { updateProgress(book.id, value, total) }
                 }
             }
-            progress.dismiss()
+            installing.remove(book.id)
+            percentByBook.remove(book.id)
             message(
                 if (ok) getString(R.string.book_manager_install_ok)
                 else getString(R.string.book_manager_install_failed)
             )
             render()
         }
+    }
+
+    /** 只刷新这一行的进度条和状态文字，列表其余部分保持不动。 */
+    private fun updateProgress(id: String, value: Int, total: Long) {
+        percentByBook[id] = value
+        val row = (0 until list.childCount)
+            .map { list.getChildAt(it) }
+            .firstOrNull { it.tag == id } ?: return
+        row.findViewById<ProgressBar>(R.id.book_progress).progress = value
+        row.findViewById<TextView>(R.id.book_status).text =
+            getString(R.string.book_manager_downloading, value, formatMb(total))
     }
 
     private fun confirmUninstall(book: Book) {

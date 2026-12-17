@@ -11,6 +11,9 @@
             android:maxLines="2" android:ellipsize="end"/>
         <TextView android:id="@+id/book_status" style="@style/Caption" android:textSize="12sp"
             android:layout_marginTop="4dp"/>
+        <ProgressBar android:id="@+id/book_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp"
+            android:max="100" android:progress="0" android:visibility="gone"/>
     </LinearLayout>
 
     <TextView android:id="@+id/book_action" android:layout_width="wrap_content"

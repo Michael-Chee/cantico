@@ -550,7 +550,6 @@ object BooksData {
             desc = "254 首 · 按页顶标题识别整理",
             pages = 292,
             pdfKey = "b16",
-            parish = "和撒那事奉",
             ui = BookUiMeta(
                 coverText = "让火焰\n燃烧",
                 coverColor = 0xFFA34A3C.toInt(),
