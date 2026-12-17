@@ -32,6 +32,8 @@
     <string name="book_manager_index_failed">暂时读不到歌本索引，请检查网络</string>
     <string name="book_manager_index_empty">索引里还没有歌本</string>
     <string name="book_manager_index_ready">共 %1$d 本可安装</string>
+    <string name="book_manager_built_in">内置 · 随 App 安装</string>
+    <string name="book_manager_built_in_tag">内置</string>
     <string name="book_manager_installed">已安装 · v%1$d · %2$s</string>
     <string name="book_manager_not_installed">未安装 · 约 %1$s</string>
     <string name="book_manager_no_entry">索引中暂无此歌本</string>

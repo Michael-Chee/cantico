@@ -51,9 +51,17 @@ class BookManagerActivity : AppCompatActivity() {
             val info = row.findViewById<TextView>(R.id.book_status)
             val action = row.findViewById<TextView>(R.id.book_action)
             name.text = book.title
+            val builtIn = BookStore.isBuiltIn(this, book.id)
             val installed = BookStore.installed(this, book.id)
             val entry = entries[book.id]
             when {
+                builtIn -> {
+                    info.text = getString(R.string.book_manager_built_in)
+                    action.text = getString(R.string.book_manager_built_in_tag)
+                    action.isEnabled = false
+                    action.alpha = 0.5f
+                    action.setOnClickListener(null)
+                }
                 installed != null -> {
                     info.text = getString(
                         R.string.book_manager_installed,

@@ -34,6 +34,15 @@ object BookStore {
     fun isInstalled(context: Context, bookId: String): Boolean =
         File(dir(context, bookId), MANIFEST).isFile
 
+    /** 内置歌本：assets/scores/<id>/ 里有 webp，随 APK 安装，不允许卸载。 */
+    fun isBuiltIn(context: Context, bookId: String): Boolean {
+        return try {
+            context.assets.list("scores/$bookId")?.any { it.endsWith(".webp") } == true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     fun installed(context: Context, bookId: String): InstalledBook? {
         val manifest = File(dir(context, bookId), MANIFEST)
         if (!manifest.isFile) return null
