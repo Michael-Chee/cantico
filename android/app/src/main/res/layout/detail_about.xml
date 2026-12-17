@@ -21,13 +21,6 @@
         <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="16dp" android:background="@color/line"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center_vertical" android:padding="16dp">
-                <TextView style="@style/Caption" android:text="技术支持" android:layout_marginEnd="12dp"/>
-                <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
-                    android:gravity="end" android:textSize="15sp" android:textColor="@color/ink" android:text="@string/credit_support"/>
-            </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="16dp" android:background="@color/line"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:gravity="center_vertical" android:padding="16dp">
                 <TextView style="@style/Caption" android:text="资源提供" android:layout_marginEnd="12dp"/>
                 <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                     android:gravity="end" android:textSize="15sp" android:textColor="@color/ink" android:text="@string/credit_content"/>
