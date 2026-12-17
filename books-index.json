@@ -32,6 +32,14 @@
       "bytes": 78119542,
       "sha256": "cd76202ddb91401a0d3d68215324935c0c474be6ee1f4f422813ad191bdf759b",
       "url": "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/books-v1/b14-v1.zip"
+    },
+    {
+      "id": "b15",
+      "name": "颂主妙音",
+      "version": 1,
+      "bytes": 39190674,
+      "sha256": "bf1c1b293fbd0192205532d0e350777458c62a22557e1e77aedde5b9cbab1965",
+      "url": "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/books-v1/b15-v1.zip"
     }
   ]
 }

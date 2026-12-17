@@ -44,6 +44,7 @@ def pack(
     out: Path,
     repo: str,
     names: dict[str, str],
+    tag: str = "",
 ) -> dict | None:
     src = scores / book
     if not src.is_dir():
@@ -70,7 +71,7 @@ def pack(
         "sha256": hashlib.sha256(data).hexdigest(),
         "url": (
             f"https://gitee.com/michael-chee-battista/{repo}"
-            f"/releases/download/v{version}/{name}"
+            f"/releases/download/{tag or 'v' + str(version)}/{name}"
         ),
     }
 
@@ -85,6 +86,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
     parser.add_argument("--repo", default="cantico-books", help="Gitee 资源仓名")
+    parser.add_argument("--tag", help="发行版标签，默认 v<version>")
     args = parser.parse_args()
 
     if args.all:
@@ -100,7 +102,7 @@ def main() -> None:
     entries: list[dict] = []
     missing: list[str] = []
     for book in books:
-        entry = pack(book, args.version, args.scores, args.out, args.repo, names)
+        entry = pack(book, args.version, args.scores, args.out, args.repo, names, args.tag)
         if entry is None:
             missing.append(book)
             continue
