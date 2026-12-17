@@ -40,6 +40,14 @@
       "bytes": 39190674,
       "sha256": "bf1c1b293fbd0192205532d0e350777458c62a22557e1e77aedde5b9cbab1965",
       "url": "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/books-v1/b15-v1.zip"
+    },
+    {
+      "id": "b16",
+      "name": "让火焰燃烧",
+      "version": 1,
+      "bytes": 17494990,
+      "sha256": "1fb5401c72a7f862ea2b0303131ad34bd1630597158536bbab8e0627ca7b6497",
+      "url": "https://gitee.com/michael-chee-battista/choir-songbook/releases/download/books-v1/b16-v1.zip"
     }
   ]
 }
