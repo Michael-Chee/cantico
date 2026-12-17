@@ -24,6 +24,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ChoirSongbook">
 
+        <activity android:name=".BookManagerActivity" android:exported="false" />
         <activity android:name=".LiturgyActivity" android:exported="false" />
         <activity android:name=".PickSongsActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />

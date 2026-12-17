@@ -16,6 +16,8 @@
             <TextView android:id="@+id/reader_book" style="@style/Caption" android:textSize="12sp"
                 android:maxLines="1" android:ellipsize="end"/>
         </LinearLayout>
+        <ImageButton android:id="@+id/search_page" style="@style/IconAction" android:src="@drawable/ic_search"
+            android:contentDescription="@string/reader_search_title"/>
         <ImageButton android:id="@+id/star" style="@style/IconAction" android:src="@drawable/ic_fav" />
         <ImageButton android:id="@+id/note" style="@style/IconAction" android:src="@drawable/ic_note" android:contentDescription="@string/edit_note"/>
         <ImageButton android:id="@+id/save_page" style="@style/IconAction" android:src="@drawable/ic_save_page"

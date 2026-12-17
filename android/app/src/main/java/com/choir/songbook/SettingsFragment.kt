@@ -18,6 +18,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             R.string.settings_books_sub, SongRepository.books.size, SongRepository.allSongs.size
         )
         view.findViewById<View>(R.id.set_books).setOnClickListener { detail(InventoryFragment()) }
+        view.findViewById<View>(R.id.set_books_manager).setOnClickListener {
+            Motion.push(requireActivity(), Intent(requireContext(), BookManagerActivity::class.java))
+        }
         view.findViewById<View>(R.id.set_offline).setOnClickListener { detail(OfflineFragment()) }
         view.findViewById<View>(R.id.set_about).setOnClickListener { detail(AboutFragment()) }
         val status = view.findViewById<TextView>(R.id.set_update_status)

@@ -1,0 +1,2267 @@
+[
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "进堂咏（一）",
+  "printed": 1
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "答唱咏（一）",
+  "printed": 2
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "欢赞曲（一）",
+  "printed": 3
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "预备礼品曲（一）",
+  "printed": 3
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "领主咏（一）",
+  "printed": 4
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "进堂咏（二）",
+  "printed": 4
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "答唱咏（二）",
+  "printed": 5
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "欢赞曲（二）",
+  "printed": 5
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "预备礼品曲（二）",
+  "printed": 5
+ },
+ {
+  "group": "季节弥撒组曲·将临期",
+  "title": "领主咏（二）",
+  "printed": 6
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "进堂咏（一）",
+  "printed": 6
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "答唱咏（一）",
+  "printed": 6
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "欢赞曲（一）",
+  "printed": 7
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "预备礼品曲（一）",
+  "printed": 7
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "领主咏（一）",
+  "printed": 8
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "进堂咏（二）",
+  "printed": 9
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "答唱咏（二）",
+  "printed": 9
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "欢赞曲（二）",
+  "printed": 9
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "预备礼品曲（二）",
+  "printed": 10
+ },
+ {
+  "group": "季节弥撒组曲·圣诞期",
+  "title": "领主咏（二）",
+  "printed": 10
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "进堂咏（一）",
+  "printed": 11
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "答唱咏（一）",
+  "printed": 11
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "预备礼品曲（一）",
+  "printed": 12
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "领主咏（一）",
+  "printed": 12
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "进堂咏（二）",
+  "printed": 13
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "答唱咏（二）",
+  "printed": 14
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "预备礼品曲（二）",
+  "printed": 14
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "领主咏（二）",
+  "printed": 14
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "进堂咏（三）",
+  "printed": 15
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "答唱咏（三）",
+  "printed": 15
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "欢赞曲（三）",
+  "printed": 15
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "预备礼品曲（三）",
+  "printed": 15
+ },
+ {
+  "group": "季节弥撒组曲·四旬期",
+  "title": "领主咏（三）",
+  "printed": 16
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "进堂咏（一）",
+  "printed": 17
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "答唱咏（一）",
+  "printed": 17
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "欢赞曲（一）",
+  "printed": 18
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "预备礼品曲（一）",
+  "printed": 18
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "领主咏（一）",
+  "printed": 19
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "进堂咏（二）",
+  "printed": 20
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "答唱咏（二）",
+  "printed": 20
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "欢赞曲（二）",
+  "printed": 20
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "预备礼品曲（二）",
+  "printed": 21
+ },
+ {
+  "group": "季节弥撒组曲·复活期",
+  "title": "领主咏（二）",
+  "printed": 21
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "进堂咏（一）",
+  "printed": 21
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "答唱咏（一）",
+  "printed": 22
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "欢赞曲（一）",
+  "printed": 22
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "预备礼品曲（一）",
+  "printed": 23
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "领主咏（一）",
+  "printed": 24
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "进堂咏（二）",
+  "printed": 24
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "答唱咏（二）",
+  "printed": 25
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "欢赞曲（二）",
+  "printed": 25
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "预备礼品曲（二）",
+  "printed": 25
+ },
+ {
+  "group": "季节弥撒组曲·常年期",
+  "title": "领主咏（二）",
+  "printed": 26
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "全地都要向上主踊跃",
+  "printed": 26
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "天国众子民",
+  "printed": 27
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "请你们播出欢乐之声",
+  "printed": 27
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "我们来到上主的圣殿",
+  "printed": 28
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "上主庭院",
+  "printed": 28
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "基督君王的侍卫",
+  "printed": 29
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "普天地颂扬上主",
+  "printed": 29
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "天主的子女（一）",
+  "printed": 30
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "天主的子女（二）",
+  "printed": 30
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "进来欢欣的相聚",
+  "printed": 31
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "尔众万邦",
+  "printed": 31
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "请你们颂扬上主",
+  "printed": 32
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "万民！请赞美上主",
+  "printed": 32
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "司祭百姓",
+  "printed": 33
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "万国啊！请赞美上主",
+  "printed": 33
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "主啊！我相信在礼仪中",
+  "printed": 34
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "兄弟团聚之乐",
+  "printed": 34
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "同声颂主",
+  "printed": 35
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "普天大地颂扬主",
+  "printed": 35
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "光荣赞颂上主",
+  "printed": 36
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "感恩歌",
+  "printed": 36
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "赞美普世君王",
+  "printed": 37
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "团聚在基督的爱中",
+  "printed": 37
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "尔众万民",
+  "printed": 38
+ },
+ {
+  "group": "弥撒礼仪用曲·进堂咏",
+  "title": "荣耀、赞美天主",
+  "printed": 39
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "洒圣水经（一）",
+  "printed": 40
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "洒圣水经（二）",
+  "printed": 40
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "洒圣水经（三）",
+  "printed": 40
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "复活期·洒圣水经（一）",
+  "printed": 41
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "复活期·洒圣水经（二）",
+  "printed": 41
+ },
+ {
+  "group": "弥撒礼仪用曲·洒圣水经",
+  "title": "复活期·洒圣水经（三）",
+  "printed": 41
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（一）",
+  "printed": 42
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（二）",
+  "printed": 42
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（三）",
+  "printed": 42
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（四）",
+  "printed": 43
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（五）",
+  "printed": 43
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（六）",
+  "printed": 44
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（七）",
+  "printed": 44
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（八）",
+  "printed": 45
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（九）",
+  "printed": 45
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（十）",
+  "printed": 46
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（十一）",
+  "printed": 47
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（十二）",
+  "printed": 47
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（十三）",
+  "printed": 48
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "阿肋路亚（十四）",
+  "printed": 48
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "上主！我在这里",
+  "printed": 49
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "主以真理祝圣他们",
+  "printed": 49
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "我主基督耶稣",
+  "printed": 50
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "四旬期·基督，天主圣言",
+  "printed": 50
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "四旬期·基督，我们赞美称",
+  "printed": 51
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "四旬期·福音前欢呼",
+  "printed": 51
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "四旬期·愿光荣",
+  "printed": 51
+ },
+ {
+  "group": "弥撒礼仪用曲·福音前欢呼",
+  "title": "四旬期·光荣的君王",
+  "printed": 51
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "我的生命吾主献给你",
+  "printed": 52
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "献给主",
+  "printed": 53
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "请接受我们的礼品",
+  "printed": 53
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "罪人罪重",
+  "printed": 53
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "死亡与新生",
+  "printed": 53
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "无可奉献",
+  "printed": 54
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "奉献所有",
+  "printed": 54
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "属于称",
+  "printed": 55
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "仁慈的圣父",
+  "printed": 55
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "弟兄姊妹们听慈父之话",
+  "printed": 56
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "是否将一切献上",
+  "printed": 56
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "至尊无对的天主",
+  "printed": 56
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "奉献身心",
+  "printed": 57
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "全能天主",
+  "printed": 57
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "献上",
+  "printed": 57
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "献祭歌",
+  "printed": 58
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "上主请收纳",
+  "printed": 59
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "请主悦纳",
+  "printed": 60
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "礼品",
+  "printed": 60
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "主，称牺牲的爱",
+  "printed": 61
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "上主，万有的天主（一）",
+  "printed": 61
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "上主，万有的天主（二）",
+  "printed": 62
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "上主，万有的天主（三）",
+  "printed": 62
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "称的荣耀光照我们",
+  "printed": 63
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "称是我的父",
+  "printed": 63
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "圣依纳爵奉献",
+  "printed": 64
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "我今奉献",
+  "printed": 64
+ },
+ {
+  "group": "弥撒礼仪用曲·预备礼品曲",
+  "title": "求主悦纳",
+  "printed": 65
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（一）",
+  "printed": 65
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（二）",
+  "printed": 66
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（三）",
+  "printed": 66
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（四）",
+  "printed": 66
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（五）",
+  "printed": 67
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（六）",
+  "printed": 67
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（七）",
+  "printed": 67
+ },
+ {
+  "group": "弥撒礼仪用曲·信德的奥迹",
+  "title": "信德的奥迹（八）",
+  "printed": 68
+ },
+ {
+  "group": "圣三颂",
+  "title": "信德的奥迹（九）",
+  "printed": 68
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（一）",
+  "printed": 69
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（二）",
+  "printed": 69
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（三）",
+  "printed": 69
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（四）",
+  "printed": 70
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（五）",
+  "printed": 70
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（六）",
+  "printed": 70
+ },
+ {
+  "group": "圣三颂",
+  "title": "圣三颂（七）",
+  "printed": 70
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（一）",
+  "printed": 71
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（二）",
+  "printed": 71
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（三）",
+  "printed": 71
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（四）",
+  "printed": 72
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（五）",
+  "printed": 73
+ },
+ {
+  "group": "天主经",
+  "title": "PATER NOSTER（VI）",
+  "printed": 73
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（七）",
+  "printed": 74
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（八）",
+  "printed": 74
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（九）",
+  "printed": 75
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十）",
+  "printed": 75
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十一）",
+  "printed": 75
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十二）",
+  "printed": 76
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十三）",
+  "printed": 76
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十四）",
+  "printed": 76
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十五）",
+  "printed": 77
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（十六）",
+  "printed": 78
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（一）",
+  "printed": 80
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（二）",
+  "printed": 80
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（三）",
+  "printed": 80
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（四）",
+  "printed": 80
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（五）",
+  "printed": 80
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（六）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（七）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（八）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（九）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（十）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（十一）",
+  "printed": 81
+ },
+ {
+  "group": "天下万国",
+  "title": "天下万国（十二）",
+  "printed": 82
+ },
+ {
+  "group": "领主咏",
+  "title": "你能够吗？",
+  "printed": 83
+ },
+ {
+  "group": "领主咏",
+  "title": "上等痛悔歌",
+  "printed": 84
+ },
+ {
+  "group": "领主咏",
+  "title": "我渴望领主圣体",
+  "printed": 84
+ },
+ {
+  "group": "领主咏",
+  "title": "圣体赞",
+  "printed": 84
+ },
+ {
+  "group": "领主咏",
+  "title": "吾主至尊之圣体",
+  "printed": 85
+ },
+ {
+  "group": "领主咏",
+  "title": "主的晚餐",
+  "printed": 85
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣来到我心里",
+  "printed": 86
+ },
+ {
+  "group": "领主咏",
+  "title": "主，我要爱你",
+  "printed": 87
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣我信你（一）",
+  "printed": 88
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣我信你（二）",
+  "printed": 88
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣基督是生命源",
+  "printed": 88
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣我信你（三）",
+  "printed": 89
+ },
+ {
+  "group": "领主咏",
+  "title": "我主我所有",
+  "printed": 89
+ },
+ {
+  "group": "领主咏",
+  "title": "分享同一圣体",
+  "printed": 90
+ },
+ {
+  "group": "领主咏",
+  "title": "请观至良善羔羊",
+  "printed": 90
+ },
+ {
+  "group": "领主咏",
+  "title": "和平工具",
+  "printed": 91
+ },
+ {
+  "group": "领主咏",
+  "title": "天主是爱",
+  "printed": 91
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣圣体我坚信你（一）",
+  "printed": 92
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣圣体我坚信你（二）",
+  "printed": 92
+ },
+ {
+  "group": "领主咏",
+  "title": "慈鸟鹁鹕",
+  "printed": 93
+ },
+ {
+  "group": "领主咏",
+  "title": "天神之粮",
+  "printed": 94
+ },
+ {
+  "group": "领主咏",
+  "title": "我是主的羊",
+  "printed": 94
+ },
+ {
+  "group": "领主咏",
+  "title": "主的体血神粮",
+  "printed": 95
+ },
+ {
+  "group": "领主咏",
+  "title": "主说",
+  "printed": 96
+ },
+ {
+  "group": "领主咏",
+  "title": "对兄弟做就是对我做",
+  "printed": 96
+ },
+ {
+  "group": "领主咏",
+  "title": "主若是",
+  "printed": 97
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣称到我心里",
+  "printed": 97
+ },
+ {
+  "group": "领主咏",
+  "title": "基督的灵魂",
+  "printed": 98
+ },
+ {
+  "group": "领主咏",
+  "title": "求主洁净我心",
+  "printed": 98
+ },
+ {
+  "group": "领主咏",
+  "title": "天上神圣食粮",
+  "printed": 99
+ },
+ {
+  "group": "领主咏",
+  "title": "每当我想起称",
+  "printed": 99
+ },
+ {
+  "group": "领主咏",
+  "title": "吾主至圣体",
+  "printed": 100
+ },
+ {
+  "group": "领主咏",
+  "title": "我是生命之粮",
+  "printed": 100
+ },
+ {
+  "group": "领主咏",
+  "title": "主今日接触我",
+  "printed": 101
+ },
+ {
+  "group": "领主咏",
+  "title": "追随祂",
+  "printed": 101
+ },
+ {
+  "group": "礼成咏",
+  "title": "吾主耶稣在祭台",
+  "printed": 102
+ },
+ {
+  "group": "礼成咏",
+  "title": "感谢天主",
+  "printed": 102
+ },
+ {
+  "group": "礼成咏",
+  "title": "在基督的爱内",
+  "printed": 103
+ },
+ {
+  "group": "礼成咏",
+  "title": "因相爱",
+  "printed": 103
+ },
+ {
+  "group": "礼成咏",
+  "title": "去吧！弥撒礼成",
+  "printed": 104
+ },
+ {
+  "group": "复活期",
+  "title": "爱的真谛",
+  "printed": 104
+ },
+ {
+  "group": "复活期",
+  "title": "与基督同行",
+  "printed": 105
+ },
+ {
+  "group": "复活期",
+  "title": "慈光歌",
+  "printed": 105
+ },
+ {
+  "group": "复活期",
+  "title": "大地高天同赞上主",
+  "printed": 106
+ },
+ {
+  "group": "复活期",
+  "title": "爱的呼声",
+  "printed": 106
+ },
+ {
+  "group": "复活期",
+  "title": "主说我是",
+  "printed": 107
+ },
+ {
+  "group": "复活期",
+  "title": "我给你们一条新诫命",
+  "printed": 107
+ },
+ {
+  "group": "复活期",
+  "title": "我们全心感谢天主",
+  "printed": 108
+ },
+ {
+  "group": "复活期",
+  "title": "主慈颂",
+  "printed": 108
+ },
+ {
+  "group": "复活期",
+  "title": "主，我在这里",
+  "printed": 109
+ },
+ {
+  "group": "复活期",
+  "title": "主永活在我心",
+  "printed": 110
+ },
+ {
+  "group": "复活期",
+  "title": "我已经决定",
+  "printed": 110
+ },
+ {
+  "group": "复活期",
+  "title": "人人都应当知道",
+  "printed": 111
+ },
+ {
+  "group": "复活期",
+  "title": "求主差遣我",
+  "printed": 112
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣恩友歌",
+  "printed": 112
+ },
+ {
+  "group": "弥撒套曲",
+  "title": "欢呼歌",
+  "printed": 113
+ },
+ {
+  "group": "弥撒套曲·古诺",
+  "title": "垂怜曲",
+  "printed": 114
+ },
+ {
+  "group": "弥撒套曲·古诺",
+  "title": "光荣颂",
+  "printed": 115
+ },
+ {
+  "group": "弥撒套曲·古诺",
+  "title": "信经",
+  "printed": 119
+ },
+ {
+  "group": "弥撒套曲·古诺",
+  "title": "欢呼歌",
+  "printed": 123
+ },
+ {
+  "group": "弥撒套曲·古诺",
+  "title": "羔羊颂",
+  "printed": 124
+ },
+ {
+  "group": "弥撒套曲·合唱",
+  "title": "垂怜曲",
+  "printed": 125
+ },
+ {
+  "group": "弥撒套曲·合唱",
+  "title": "光荣颂",
+  "printed": 126
+ },
+ {
+  "group": "弥撒套曲·合唱",
+  "title": "信经",
+  "printed": 127
+ },
+ {
+  "group": "弥撒套曲·合唱",
+  "title": "欢呼歌",
+  "printed": 129
+ },
+ {
+  "group": "弥撒套曲·合唱",
+  "title": "羔羊颂",
+  "printed": 130
+ },
+ {
+  "group": "弥撒套曲·献礼",
+  "title": "垂怜曲",
+  "printed": 131
+ },
+ {
+  "group": "弥撒套曲·献礼",
+  "title": "光荣颂",
+  "printed": 132
+ },
+ {
+  "group": "弥撒套曲·献礼",
+  "title": "信经",
+  "printed": 133
+ },
+ {
+  "group": "弥撒套曲·献礼",
+  "title": "欢呼歌",
+  "printed": 136
+ },
+ {
+  "group": "弥撒套曲·献礼",
+  "title": "羔羊颂",
+  "printed": 136
+ },
+ {
+  "group": "弥撒套曲·信友",
+  "title": "垂怜曲",
+  "printed": 137
+ },
+ {
+  "group": "弥撒套曲·信友",
+  "title": "光荣颂",
+  "printed": 138
+ },
+ {
+  "group": "弥撒套曲·信友",
+  "title": "信经",
+  "printed": 139
+ },
+ {
+  "group": "弥撒套曲·信友",
+  "title": "欢呼歌",
+  "printed": 141
+ },
+ {
+  "group": "弥撒套曲·信友",
+  "title": "羔羊颂",
+  "printed": 141
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "垂怜曲",
+  "printed": 142
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "光荣颂",
+  "printed": 142
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "信经",
+  "printed": 143
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "欢呼歌",
+  "printed": 144
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "天主经",
+  "printed": 144
+ },
+ {
+  "group": "弥撒套曲·喜乐",
+  "title": "羔羊颂",
+  "printed": 144
+ },
+ {
+  "group": "弥撒套曲·李振邦",
+  "title": "垂怜曲",
+  "printed": 145
+ },
+ {
+  "group": "弥撒套曲·李振邦",
+  "title": "光荣颂",
+  "printed": 145
+ },
+ {
+  "group": "弥撒套曲·李振邦",
+  "title": "信经",
+  "printed": 146
+ },
+ {
+  "group": "弥撒套曲·李振邦",
+  "title": "欢呼歌",
+  "printed": 146
+ },
+ {
+  "group": "弥撒套曲·李振邦",
+  "title": "羔羊颂",
+  "printed": 147
+ },
+ {
+  "group": "弥撒套曲·康讴",
+  "title": "垂怜曲",
+  "printed": 147
+ },
+ {
+  "group": "弥撒套曲·康讴",
+  "title": "光荣颂",
+  "printed": 147
+ },
+ {
+  "group": "弥撒套曲·康讴",
+  "title": "信经",
+  "printed": 148
+ },
+ {
+  "group": "弥撒套曲·康讴",
+  "title": "欢呼歌",
+  "printed": 148
+ },
+ {
+  "group": "弥撒套曲·康讴",
+  "title": "羔羊颂",
+  "printed": 149
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "垂怜曲（一）",
+  "printed": 149
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "光荣颂（一）",
+  "printed": 150
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "信经（一）",
+  "printed": 151
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "欢呼歌（一）",
+  "printed": 153
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "羔羊颂（一）",
+  "printed": 154
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "垂怜曲（二）",
+  "printed": 155
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "欢呼歌（二）",
+  "printed": 155
+ },
+ {
+  "group": "弥撒套曲·刘志明",
+  "title": "羔羊颂（二）",
+  "printed": 156
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "垂怜曲（一）",
+  "printed": 156
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "欢呼歌（一）",
+  "printed": 156
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "羔羊颂（一）",
+  "printed": 156
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "垂怜曲（二）",
+  "printed": 157
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "欢呼歌（二）",
+  "printed": 157
+ },
+ {
+  "group": "弥撒套曲·刘玉亭",
+  "title": "羔羊颂（二）",
+  "printed": 157
+ },
+ {
+  "group": "弥撒套曲·邓思恩",
+  "title": "垂怜曲",
+  "printed": 157
+ },
+ {
+  "group": "弥撒套曲·邓思恩",
+  "title": "欢呼歌",
+  "printed": 158
+ },
+ {
+  "group": "弥撒套曲·邓思恩",
+  "title": "羔羊颂",
+  "printed": 158
+ },
+ {
+  "group": "弥撒套曲·李河珍",
+  "title": "垂怜曲",
+  "printed": 159
+ },
+ {
+  "group": "弥撒套曲·李河珍",
+  "title": "光荣颂",
+  "printed": 159
+ },
+ {
+  "group": "弥撒套曲·李河珍",
+  "title": "信经",
+  "printed": 160
+ },
+ {
+  "group": "弥撒套曲·李河珍",
+  "title": "欢呼歌",
+  "printed": 161
+ },
+ {
+  "group": "弥撒套曲·李河珍",
+  "title": "羔羊颂",
+  "printed": 161
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "人类救主请速降临",
+  "printed": 161
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "快来至圣默西亚",
+  "printed": 162
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "救主耶稣来",
+  "printed": 162
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "基督再来时",
+  "printed": 163
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "熙雍来照耀",
+  "printed": 163
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "醒吧！醒吧",
+  "printed": 164
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "主基督，请来！",
+  "printed": 165
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "仰望曙光",
+  "printed": 165
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "若翰劝世",
+  "printed": 166
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "上主的许诺",
+  "printed": 166
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "静听旷野有呼声",
+  "printed": 167
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "愿苍天",
+  "printed": 168
+ },
+ {
+  "group": "节期礼仪歌曲·将临期",
+  "title": "黎明曙光",
+  "printed": 169
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "上主已宣布",
+  "printed": 170
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "无数天使空际临",
+  "printed": 171
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "众星之星",
+  "printed": 172
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "温和可爱耶稣圣婴",
+  "printed": 174
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "新生王",
+  "printed": 175
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "普天同庆",
+  "printed": 175
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "圣诞佳音",
+  "printed": 176
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "明星灿烂",
+  "printed": 176
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "圣诞子时歌",
+  "printed": 177
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "教堂的钟声",
+  "printed": 178
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "请看小圣婴",
+  "printed": 179
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "奇光灿烂",
+  "printed": 179
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "万籁静",
+  "printed": 180
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "一个寒冷的冬夜",
+  "printed": 180
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "耶稣圣诞歌",
+  "printed": 181
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "圣夜静",
+  "printed": 181
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "平安夜",
+  "printed": 182
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "一轮明月",
+  "printed": 182
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "普世欢腾",
+  "printed": 182
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "白冷郊外",
+  "printed": 183
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "基督诞生为了爱",
+  "printed": 184
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "小白冷城",
+  "printed": 185
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "耶稣圣婴",
+  "printed": 185
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "耶稣明亮的晨星",
+  "printed": 186
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "有一件礼物",
+  "printed": 188
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "子夜歌声",
+  "printed": 188
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "齐来钦崇",
+  "printed": 190
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "马槽前",
+  "printed": 190
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "真神赐平安",
+  "printed": 191
+ },
+ {
+  "group": "节期礼仪歌曲·圣诞期",
+  "title": "是何婴孩",
+  "printed": 192
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "耶稣苦难（一）",
+  "printed": 193
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "血染十架",
+  "printed": 193
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "耶稣苦难（二）",
+  "printed": 194
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "苦难词",
+  "printed": 195
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "加尔瓦略山的爱",
+  "printed": 195
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "紫色的袍",
+  "printed": 196
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "耶稣殉躯以赎罪",
+  "printed": 196
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "革责玛尼山园",
+  "printed": 197
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "谁与我一同悲伤",
+  "printed": 197
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "觉醒吧！",
+  "printed": 198
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "你可在？",
+  "printed": 198
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "至圣流血之首",
+  "printed": 199
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "我们在聚会中",
+  "printed": 199
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "呜呼！我心忧伤",
+  "printed": 200
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "我的天主",
+  "printed": 200
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "上主求你俯听",
+  "printed": 200
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "把心交给主",
+  "printed": 201
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "因称圣血身上流",
+  "printed": 201
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "双膝跪在十字架前",
+  "printed": 201
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "主前忏悔",
+  "printed": 202
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "十字架下的圣母",
+  "printed": 202
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "圣母七苦",
+  "printed": 203
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "圣母侍立架旁",
+  "printed": 203
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "十四处苦路歌",
+  "printed": 204
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "感悟",
+  "printed": 205
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "十字架之路",
+  "printed": 205
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "告诉我",
+  "printed": 206
+ },
+ {
+  "group": "节期礼仪歌曲·四旬期",
+  "title": "为了爱",
+  "printed": 207
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣枝主日·迎圣枝曲",
+  "printed": 208
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣枝主日·圣枝游行曲",
+  "printed": 208
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣枝主日·奥撒纳",
+  "printed": 209
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣枝主日·圣枝歌",
+  "printed": 210
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周四·答唱咏",
+  "printed": 210
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周四·福音前欢呼词",
+  "printed": 211
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周四·何处有仁",
+  "printed": 211
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·大祈祷欢呼词",
+  "printed": 212
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·耶稣受难始末",
+  "printed": 212
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·大祈祷祷词",
+  "printed": 222
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·显示十字架礼曲",
+  "printed": 224
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·朝拜十字架礼曲",
+  "printed": 225
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周五·当他们来到",
+  "printed": 225
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·复活蜡烛游行礼",
+  "printed": 225
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·逾越颂",
+  "printed": 226
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·隆重宣报礼",
+  "printed": 228
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·阿肋路亚",
+  "printed": 228
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·诸圣祷文",
+  "printed": 228
+ },
+ {
+  "group": "节期礼仪歌曲·圣周礼仪",
+  "title": "圣周六·祝圣圣水欢呼词",
+  "printed": 229
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "基督已复活",
+  "printed": 230
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "耶稣复活已功成",
+  "printed": 231
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "普世喜洋洋",
+  "printed": 232
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "复活颂",
+  "printed": 233
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "上主已为王",
+  "printed": 234
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "上主因称圣复活",
+  "printed": 235
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "主已复活众欢欣",
+  "printed": 236
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "耶稣凯旋复活",
+  "printed": 237
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "复活这一天",
+  "printed": 238
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "阿肋路亚",
+  "printed": 239
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "上主已复活了",
+  "printed": 240
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "基督之光",
+  "printed": 240
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "黑暗即去光明已来",
+  "printed": 241
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "不要哭了",
+  "printed": 241
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "荣耀君王已复活了",
+  "printed": 242
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "主复活歌",
+  "printed": 242
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "主活在我心中",
+  "printed": 243
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "我们教友",
+  "printed": 243
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "耶稣复活真可喜",
+  "printed": 244
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "天上的母后欢乐吧",
+  "printed": 244
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "复活的胜利",
+  "printed": 246
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "圣母喜乐歌",
+  "printed": 246
+ },
+ {
+  "group": "节期礼仪歌曲·复活期",
+  "title": "复活佳节",
+  "printed": 246
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "儿童洗礼欢迎曲",
+  "printed": 247
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "成人洗礼欢迎曲",
+  "printed": 247
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "答唱咏",
+  "printed": 248
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "阿肋路亚",
+  "printed": 248
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "欢呼曲",
+  "printed": 249
+ },
+ {
+  "group": "圣事礼仪歌曲·洗礼",
+  "title": "礼成咏",
+  "printed": 250
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "迎新曲（一）",
+  "printed": 251
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "答唱咏（一）",
+  "printed": 251
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "阿肋路亚（一）",
+  "printed": 252
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "领主咏（一）",
+  "printed": 252
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "进堂咏（二）",
+  "printed": 253
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "答唱咏（二）",
+  "printed": 253
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "阿肋路亚（二）",
+  "printed": 253
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "预备礼品曲（二）",
+  "printed": 254
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "领主咏（二）",
+  "printed": 254
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "礼成咏（二）",
+  "printed": 254
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "家庭的欢乐",
+  "printed": 255
+ },
+ {
+  "group": "圣事礼仪歌曲·婚礼",
+  "title": "佳偶天成",
+  "printed": 255
+ },
+ {
+  "group": "圣事礼仪歌曲·葬礼",
+  "title": "进堂咏",
+  "printed": 256
+ },
+ {
+  "group": "圣事礼仪歌曲·葬礼",
+  "title": "答唱咏",
+  "printed": 256
+ },
+ {
+  "group": "圣事礼仪歌曲·葬礼",
+  "title": "安慰曲",
+  "printed": 257
+ },
+ {
+  "group": "圣事礼仪歌曲·葬礼",
+  "title": "领主咏",
+  "printed": 257
+ },
+ {
+  "group": "圣事礼仪歌曲·葬礼",
+  "title": "告别曲",
+  "printed": 258
+ },
+ {
+  "group": "圣事礼仪歌曲·圣堂",
+  "title": "进堂咏",
+  "printed": 259
+ },
+ {
+  "group": "圣事礼仪歌曲·圣堂",
+  "title": "答唱咏",
+  "printed": 259
+ },
+ {
+  "group": "圣事礼仪歌曲·圣堂",
+  "title": "阿肋路亚",
+  "printed": 259
+ },
+ {
+  "group": "圣事礼仪歌曲·圣堂",
+  "title": "领主咏",
+  "printed": 260
+ },
+ {
+  "group": "圣事礼仪歌曲·修女发愿",
+  "title": "进堂咏",
+  "printed": 260
+ },
+ {
+  "group": "圣事礼仪歌曲·修女发愿",
+  "title": "答唱咏",
+  "printed": 261
+ },
+ {
+  "group": "圣事礼仪歌曲·修女发愿",
+  "title": "领主咏",
+  "printed": 261
+ },
+ {
+  "group": "圣事礼仪歌曲·修女发愿",
+  "title": "诸圣祷文",
+  "printed": 262
+ },
+ {
+  "group": "通用弥撒组曲·天使",
+  "title": "进堂咏",
+  "printed": 264
+ },
+ {
+  "group": "通用弥撒组曲·天使",
+  "title": "答唱咏",
+  "printed": 264
+ },
+ {
+  "group": "通用弥撒组曲·天使",
+  "title": "阿肋路亚",
+  "printed": 264
+ },
+ {
+  "group": "通用弥撒组曲·天使",
+  "title": "领主咏",
+  "printed": 264
+ },
+ {
+  "group": "通用弥撒组曲·宗徒",
+  "title": "进堂咏",
+  "printed": 265
+ },
+ {
+  "group": "通用弥撒组曲·宗徒",
+  "title": "答唱咏",
+  "printed": 265
+ },
+ {
+  "group": "通用弥撒组曲·宗徒",
+  "title": "阿肋路亚",
+  "printed": 265
+ },
+ {
+  "group": "通用弥撒组曲·宗徒",
+  "title": "领主咏",
+  "printed": 265
+ },
+ {
+  "group": "通用弥撒组曲·牧者",
+  "title": "进堂咏",
+  "printed": 266
+ },
+ {
+  "group": "通用弥撒组曲·牧者",
+  "title": "答唱咏",
+  "printed": 266
+ },
+ {
+  "group": "通用弥撒组曲·牧者",
+  "title": "阿肋路亚",
+  "printed": 266
+ },
+ {
+  "group": "通用弥撒组曲·牧者",
+  "title": "领主咏",
+  "printed": 267
+ },
+ {
+  "group": "通用弥撒组曲·圣师",
+  "title": "进堂咏",
+  "printed": 267
+ },
+ {
+  "group": "通用弥撒组曲·圣师",
+  "title": "答唱咏",
+  "printed": 267
+ },
+ {
+  "group": "通用弥撒组曲·圣师",
+  "title": "阿肋路亚",
+  "printed": 268
+ },
+ {
+  "group": "通用弥撒组曲·圣师",
+  "title": "领主咏",
+  "printed": 268
+ },
+ {
+  "group": "通用弥撒组曲·圣女",
+  "title": "进堂咏",
+  "printed": 268
+ }
+]

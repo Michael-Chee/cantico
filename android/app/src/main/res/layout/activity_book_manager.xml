@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/reader_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="2dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+        android:background="@color/glass_88">
+        <ImageButton android:id="@+id/back" style="@style/IconAction" android:src="@drawable/ic_back"
+            android:contentDescription="@string/go_back"/>
+        <TextView android:id="@+id/manager_title" style="@style/PageHeading" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="16sp"
+            android:text="@string/book_manager_title"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/manager_status" style="@style/Caption" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="16dp"
+        android:text="@string/book_manager_loading"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:id="@+id/book_list" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+    </ScrollView>
+</LinearLayout>

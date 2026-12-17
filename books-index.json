@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "b11",
+      "name": "2010圣诞曲集",
+      "version": 1,
+      "bytes": 13787241,
+      "sha256": "883b33993e5539d7907679f56955e2e2939e33af238ef6b9c6e74e6a79885336",
+      "url": "https://gitee.com/michael-chee-battista/cantico-books/releases/download/v1/b11-v1.zip"
+    },
+    {
+      "id": "b12",
+      "name": "南堂复活节圣歌集2011",
+      "version": 1,
+      "bytes": 18761373,
+      "sha256": "be57cefa08af31c61be2d1b4c0144ca42701bfce85d5bad795bdebcf8f0f5e8d",
+      "url": "https://gitee.com/michael-chee-battista/cantico-books/releases/download/v1/b12-v1.zip"
+    },
+    {
+      "id": "b13",
+      "name": "天音咏颂",
+      "version": 1,
+      "bytes": 34263080,
+      "sha256": "8004a211dc2b6418399311545cb96dd43799abce741aa0fecec3a38221b65fcc",
+      "url": "https://gitee.com/michael-chee-battista/cantico-books/releases/download/v1/b13-v1.zip"
+    },
+    {
+      "id": "b14",
+      "name": "新喜年之声",
+      "version": 1,
+      "bytes": 78119542,
+      "sha256": "cd76202ddb91401a0d3d68215324935c0c474be6ee1f4f422813ad191bdf759b",
+      "url": "https://gitee.com/michael-chee-battista/cantico-books/releases/download/v1/b14-v1.zip"
+    }
+  ]
+}

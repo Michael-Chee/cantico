@@ -1,0 +1,1327 @@
+[
+ {
+  "group": "圣神弥撒",
+  "title": "垂怜曲",
+  "physical": 8
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "光荣颂",
+  "physical": 9
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "信经",
+  "physical": 10
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "天主经",
+  "physical": 14
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "欢呼歌",
+  "physical": 15
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "天下王国",
+  "physical": 16
+ },
+ {
+  "group": "圣神弥撒",
+  "title": "羔羊赞",
+  "physical": 16
+ },
+ {
+  "group": "方济弥撒",
+  "title": "垂怜曲",
+  "physical": 17
+ },
+ {
+  "group": "方济弥撒",
+  "title": "光荣颂",
+  "physical": 18
+ },
+ {
+  "group": "方济弥撒",
+  "title": "信经",
+  "physical": 19
+ },
+ {
+  "group": "方济弥撒",
+  "title": "圣圣圣",
+  "physical": 22
+ },
+ {
+  "group": "方济弥撒",
+  "title": "羔羊颂",
+  "physical": 22
+ },
+ {
+  "group": "圣三弥撒",
+  "title": "垂怜曲",
+  "physical": 23
+ },
+ {
+  "group": "圣三弥撒",
+  "title": "光荣颂",
+  "physical": 24
+ },
+ {
+  "group": "圣三弥撒",
+  "title": "信经",
+  "physical": 25
+ },
+ {
+  "group": "圣三弥撒",
+  "title": "欢呼歌",
+  "physical": 29
+ },
+ {
+  "group": "圣三弥撒",
+  "title": "羔羊颂",
+  "physical": 30
+ },
+ {
+  "group": "信友弥撒",
+  "title": "垂怜曲",
+  "physical": 31
+ },
+ {
+  "group": "信友弥撒",
+  "title": "光荣颂",
+  "physical": 32
+ },
+ {
+  "group": "信友弥撒",
+  "title": "信经",
+  "physical": 34
+ },
+ {
+  "group": "信友弥撒",
+  "title": "欢呼歌",
+  "physical": 38
+ },
+ {
+  "group": "信友弥撒",
+  "title": "羔羊赞",
+  "physical": 39
+ },
+ {
+  "group": "信友弥撒",
+  "title": "礼成式",
+  "physical": 40
+ },
+ {
+  "group": "献礼弥撒",
+  "title": "垂怜曲",
+  "physical": 41
+ },
+ {
+  "group": "献礼弥撒",
+  "title": "光荣颂",
+  "physical": 43
+ },
+ {
+  "group": "献礼弥撒",
+  "title": "信经",
+  "physical": 46
+ },
+ {
+  "group": "献礼弥撒",
+  "title": "欢呼歌",
+  "physical": 50
+ },
+ {
+  "group": "献礼弥撒",
+  "title": "羔羊赞",
+  "physical": 51
+ },
+ {
+  "group": "康讴弥撒",
+  "title": "垂怜曲",
+  "physical": 53
+ },
+ {
+  "group": "康讴弥撒",
+  "title": "光荣颂",
+  "physical": 53
+ },
+ {
+  "group": "康讴弥撒",
+  "title": "信经",
+  "physical": 55
+ },
+ {
+  "group": "康讴弥撒",
+  "title": "欢呼歌",
+  "physical": 56
+ },
+ {
+  "group": "康讴弥撒",
+  "title": "羔羊赞",
+  "physical": 57
+ },
+ {
+  "group": "李振邦弥撒曲",
+  "title": "垂怜曲",
+  "physical": 58
+ },
+ {
+  "group": "李振邦弥撒曲",
+  "title": "光荣颂",
+  "physical": 58
+ },
+ {
+  "group": "李振邦弥撒曲",
+  "title": "信经",
+  "physical": 58
+ },
+ {
+  "group": "李振邦弥撒曲",
+  "title": "欢呼歌",
+  "physical": 59
+ },
+ {
+  "group": "李振邦弥撒曲",
+  "title": "羔羊赞",
+  "physical": 59
+ },
+ {
+  "group": "合唱弥撒",
+  "title": "垂怜曲",
+  "physical": 60
+ },
+ {
+  "group": "合唱弥撒",
+  "title": "光荣颂",
+  "physical": 60
+ },
+ {
+  "group": "合唱弥撒",
+  "title": "信经",
+  "physical": 62
+ },
+ {
+  "group": "合唱弥撒",
+  "title": "欢呼歌",
+  "physical": 64
+ },
+ {
+  "group": "合唱弥撒",
+  "title": "羔羊赞",
+  "physical": 65
+ },
+ {
+  "group": "圣母弥撒",
+  "title": "垂怜曲",
+  "physical": 66
+ },
+ {
+  "group": "圣母弥撒",
+  "title": "光荣颂",
+  "physical": 67
+ },
+ {
+  "group": "圣母弥撒",
+  "title": "信经",
+  "physical": 68
+ },
+ {
+  "group": "圣母弥撒",
+  "title": "欢呼歌",
+  "physical": 70
+ },
+ {
+  "group": "圣母弥撒",
+  "title": "羔羊颂",
+  "physical": 71
+ },
+ {
+  "group": "喜乐弥撒",
+  "title": "垂怜曲",
+  "physical": 72
+ },
+ {
+  "group": "喜乐弥撒",
+  "title": "光荣颂",
+  "physical": 72
+ },
+ {
+  "group": "喜乐弥撒",
+  "title": "欢呼歌",
+  "physical": 73
+ },
+ {
+  "group": "喜乐弥撒",
+  "title": "天主经",
+  "physical": 73
+ },
+ {
+  "group": "喜乐弥撒",
+  "title": "羔羊颂",
+  "physical": 74
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "垂怜曲",
+  "physical": 75
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "光荣颂",
+  "physical": 76
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "信经",
+  "physical": 79
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "欢呼歌",
+  "physical": 84
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "天主经",
+  "physical": 86
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "天下万国",
+  "physical": 87
+ },
+ {
+  "group": "欢庆弥撒",
+  "title": "羔羊赞",
+  "physical": 88
+ },
+ {
+  "group": "洒圣水",
+  "title": "洒圣水（一）",
+  "physical": 90
+ },
+ {
+  "group": "洒圣水",
+  "title": "洒圣水（二）",
+  "physical": 90
+ },
+ {
+  "group": "洒圣水",
+  "title": "洒圣水（复活期）",
+  "physical": 91
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（一）",
+  "physical": 91
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（二）",
+  "physical": 92
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（三）",
+  "physical": 92
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（四）",
+  "physical": 93
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（五）",
+  "physical": 93
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（六）",
+  "physical": 94
+ },
+ {
+  "group": "福音前欢呼",
+  "title": "阿肋路亚（七）",
+  "physical": 94
+ },
+ {
+  "group": "信德的奥迹",
+  "title": "信德的奥迹（一）",
+  "physical": 95
+ },
+ {
+  "group": "信德的奥迹",
+  "title": "信德的奥迹（二）",
+  "physical": 95
+ },
+ {
+  "group": "信德的奥迹",
+  "title": "信德的奥迹（三）",
+  "physical": 96
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（一）",
+  "physical": 96
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（二）",
+  "physical": 97
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（三）",
+  "physical": 98
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（四）",
+  "physical": 98
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（五）",
+  "physical": 99
+ },
+ {
+  "group": "天主经",
+  "title": "天主经（六）",
+  "physical": 101
+ },
+ {
+  "group": "将临期",
+  "title": "醒吧，夜已消逝",
+  "physical": 103
+ },
+ {
+  "group": "将临期",
+  "title": "若翰劝世",
+  "physical": 104
+ },
+ {
+  "group": "将临期",
+  "title": "请来，救主耶稣",
+  "physical": 105
+ },
+ {
+  "group": "将临期",
+  "title": "快来至圣默西亚",
+  "physical": 106
+ },
+ {
+  "group": "将临期",
+  "title": "天主圣子恳请降临",
+  "physical": 106
+ },
+ {
+  "group": "将临期",
+  "title": "仰望曙光",
+  "physical": 107
+ },
+ {
+  "group": "将临期",
+  "title": "上主的许诺",
+  "physical": 108
+ },
+ {
+  "group": "将临期",
+  "title": "基督再来时",
+  "physical": 109
+ },
+ {
+  "group": "将临期",
+  "title": "黎明曙光",
+  "physical": 110
+ },
+ {
+  "group": "圣诞期",
+  "title": "新生王",
+  "physical": 111
+ },
+ {
+  "group": "圣诞期",
+  "title": "普世欢腾（一）",
+  "physical": 111
+ },
+ {
+  "group": "圣诞期",
+  "title": "平安夜",
+  "physical": 112
+ },
+ {
+  "group": "圣诞期",
+  "title": "无数天神空际临（一）",
+  "physical": 113
+ },
+ {
+  "group": "圣诞期",
+  "title": "无数天神空际临（二）",
+  "physical": 114
+ },
+ {
+  "group": "圣诞期",
+  "title": "普世欢腾（二）",
+  "physical": 115
+ },
+ {
+  "group": "圣诞期",
+  "title": "耶稣，名亮晨星（一）",
+  "physical": 116
+ },
+ {
+  "group": "圣诞期",
+  "title": "耶稣，名亮晨星（二）",
+  "physical": 118
+ },
+ {
+  "group": "圣诞期",
+  "title": "小白冷城",
+  "physical": 120
+ },
+ {
+  "group": "圣诞期",
+  "title": "圣诞佳音（一）",
+  "physical": 121
+ },
+ {
+  "group": "圣诞期",
+  "title": "圣诞佳音（二）",
+  "physical": 122
+ },
+ {
+  "group": "圣诞期",
+  "title": "温和可爱耶稣圣婴",
+  "physical": 123
+ },
+ {
+  "group": "圣诞期",
+  "title": "当一个孩子诞生的时候",
+  "physical": 124
+ },
+ {
+  "group": "圣诞期",
+  "title": "圣诞摇篮曲",
+  "physical": 125
+ },
+ {
+  "group": "圣诞期",
+  "title": "奇光灿烂",
+  "physical": 127
+ },
+ {
+  "group": "圣诞期",
+  "title": "一个寒冷的冬夜",
+  "physical": 129
+ },
+ {
+  "group": "圣诞期",
+  "title": "牧童歌",
+  "physical": 129
+ },
+ {
+  "group": "圣诞期",
+  "title": "婴孩是谁",
+  "physical": 130
+ },
+ {
+  "group": "圣诞期",
+  "title": "寒冬飘雪山野静",
+  "physical": 132
+ },
+ {
+  "group": "圣诞期",
+  "title": "圣诞子时歌",
+  "physical": 133
+ },
+ {
+  "group": "圣诞期",
+  "title": "是何婴孩",
+  "physical": 135
+ },
+ {
+  "group": "圣诞期",
+  "title": "朔风飘飘",
+  "physical": 136
+ },
+ {
+  "group": "圣诞期",
+  "title": "子夜歌声",
+  "physical": 137
+ },
+ {
+  "group": "圣诞期",
+  "title": "美丽的婴孩",
+  "physical": 138
+ },
+ {
+  "group": "圣诞期",
+  "title": "万籁静",
+  "physical": 141
+ },
+ {
+  "group": "四旬期",
+  "title": "紫色的袍（一）",
+  "physical": 142
+ },
+ {
+  "group": "四旬期",
+  "title": "紫色的袍（二）",
+  "physical": 143
+ },
+ {
+  "group": "四旬期",
+  "title": "血染十架",
+  "physical": 145
+ },
+ {
+  "group": "四旬期",
+  "title": "十字架之路",
+  "physical": 146
+ },
+ {
+  "group": "四旬期",
+  "title": "革责玛尼",
+  "physical": 147
+ },
+ {
+  "group": "四旬期",
+  "title": "痛哉！主血倾流",
+  "physical": 149
+ },
+ {
+  "group": "四旬期",
+  "title": "如羔羊",
+  "physical": 150
+ },
+ {
+  "group": "四旬期",
+  "title": "你没罪",
+  "physical": 151
+ },
+ {
+  "group": "四旬期",
+  "title": "呜呼！我心忧伤",
+  "physical": 152
+ },
+ {
+  "group": "四旬期",
+  "title": "至圣流血之首",
+  "physical": 153
+ },
+ {
+  "group": "四旬期",
+  "title": "苦路",
+  "physical": 154
+ },
+ {
+  "group": "四旬期",
+  "title": "告诉我",
+  "physical": 156
+ },
+ {
+  "group": "四旬期",
+  "title": "为了爱",
+  "physical": 157
+ },
+ {
+  "group": "四旬期",
+  "title": "我未曾谦卑",
+  "physical": 158
+ },
+ {
+  "group": "四旬期",
+  "title": "谁来与我一同悲伤",
+  "physical": 159
+ },
+ {
+  "group": "圣枝主日",
+  "title": "进堂咏",
+  "physical": 160
+ },
+ {
+  "group": "圣枝主日",
+  "title": "奥撒纳",
+  "physical": 161
+ },
+ {
+  "group": "圣枝主日",
+  "title": "圣周五·朝拜十字架礼曲",
+  "physical": 162
+ },
+ {
+  "group": "圣枝主日",
+  "title": "圣周六·逾越颂",
+  "physical": 163
+ },
+ {
+  "group": "圣枝主日",
+  "title": "圣周六·诸圣祷文",
+  "physical": 165
+ },
+ {
+  "group": "复活期",
+  "title": "上主因你圣复活",
+  "physical": 167
+ },
+ {
+  "group": "复活期",
+  "title": "请众高歌齐乐鸣",
+  "physical": 168
+ },
+ {
+  "group": "复活期",
+  "title": "复活节歌",
+  "physical": 169
+ },
+ {
+  "group": "复活期",
+  "title": "普世喜洋洋",
+  "physical": 170
+ },
+ {
+  "group": "复活期",
+  "title": "复活这一天（一）",
+  "physical": 171
+ },
+ {
+  "group": "复活期",
+  "title": "复活这一天（二）",
+  "physical": 173
+ },
+ {
+  "group": "复活期",
+  "title": "复活的胜利",
+  "physical": 174
+ },
+ {
+  "group": "复活期",
+  "title": "主已复活众欢欣",
+  "physical": 175
+ },
+ {
+  "group": "复活期",
+  "title": "复活",
+  "physical": 176
+ },
+ {
+  "group": "复活期",
+  "title": "基督胜利，基督为王",
+  "physical": 178
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣复活墓已空",
+  "physical": 179
+ },
+ {
+  "group": "复活期",
+  "title": "黑暗即去光明已来",
+  "physical": 180
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣升天歌（一）",
+  "physical": 181
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣升天歌（二）",
+  "physical": 182
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣升天歌（三）",
+  "physical": 183
+ },
+ {
+  "group": "复活期",
+  "title": "耶稣升天歌（四）",
+  "physical": 184
+ },
+ {
+  "group": "复活期",
+  "title": "天主圣神",
+  "physical": 185
+ },
+ {
+  "group": "复活期",
+  "title": "充满我",
+  "physical": 186
+ },
+ {
+  "group": "复活期",
+  "title": "圣神请来",
+  "physical": 187
+ },
+ {
+  "group": "进堂咏",
+  "title": "同声颂主",
+  "physical": 188
+ },
+ {
+  "group": "进堂咏",
+  "title": "当你呼召我的时候",
+  "physical": 190
+ },
+ {
+  "group": "进堂咏",
+  "title": "天主的殿",
+  "physical": 191
+ },
+ {
+  "group": "进堂咏",
+  "title": "司祭百姓",
+  "physical": 192
+ },
+ {
+  "group": "进堂咏",
+  "title": "请万民赞美上主",
+  "physical": 193
+ },
+ {
+  "group": "进堂咏",
+  "title": "万民，请赞美上主",
+  "physical": 194
+ },
+ {
+  "group": "进堂咏",
+  "title": "尔众万邦",
+  "physical": 195
+ },
+ {
+  "group": "进堂咏",
+  "title": "天国众子民",
+  "physical": 196
+ },
+ {
+  "group": "进堂咏",
+  "title": "大地高天同赞上主",
+  "physical": 197
+ },
+ {
+  "group": "进堂咏",
+  "title": "上主庭院",
+  "physical": 198
+ },
+ {
+  "group": "进堂咏",
+  "title": "耶稣基督天地君王",
+  "physical": 199
+ },
+ {
+  "group": "进堂咏",
+  "title": "我的翼阴下",
+  "physical": 200
+ },
+ {
+  "group": "进堂咏",
+  "title": "圣哉上主",
+  "physical": 202
+ },
+ {
+  "group": "进堂咏",
+  "title": "赐我一颗心",
+  "physical": 208
+ },
+ {
+  "group": "进堂咏",
+  "title": "神圣奥迹",
+  "physical": 209
+ },
+ {
+  "group": "进堂咏",
+  "title": "圣三颂",
+  "physical": 210
+ },
+ {
+  "group": "进堂咏",
+  "title": "大哉天主被赞颂",
+  "physical": 212
+ },
+ {
+  "group": "进堂咏",
+  "title": "我等齐来欢欣崇拜",
+  "physical": 213
+ },
+ {
+  "group": "进堂咏",
+  "title": "回归父家",
+  "physical": 214
+ },
+ {
+  "group": "奉献咏",
+  "title": "爱是全部奉献",
+  "physical": 215
+ },
+ {
+  "group": "奉献咏",
+  "title": "献上",
+  "physical": 216
+ },
+ {
+  "group": "奉献咏",
+  "title": "献于天主",
+  "physical": 217
+ },
+ {
+  "group": "奉献咏",
+  "title": "你是我的父（一）",
+  "physical": 218
+ },
+ {
+  "group": "奉献咏",
+  "title": "你是我的父（二）",
+  "physical": 219
+ },
+ {
+  "group": "奉献咏",
+  "title": "上主请收纳",
+  "physical": 221
+ },
+ {
+  "group": "奉献咏",
+  "title": "奉献所有",
+  "physical": 222
+ },
+ {
+  "group": "奉献咏",
+  "title": "请你悦纳",
+  "physical": 223
+ },
+ {
+  "group": "奉献咏",
+  "title": "求主悦纳",
+  "physical": 224
+ },
+ {
+  "group": "奉献咏",
+  "title": "主，你牺牲的爱",
+  "physical": 225
+ },
+ {
+  "group": "奉献咏",
+  "title": "献祭歌",
+  "physical": 226
+ },
+ {
+  "group": "奉献咏",
+  "title": "献上感恩的祭",
+  "physical": 227
+ },
+ {
+  "group": "奉献咏",
+  "title": "这是主耶稣基督的圣体圣血",
+  "physical": 228
+ },
+ {
+  "group": "奉献咏",
+  "title": "献礼经",
+  "physical": 230
+ },
+ {
+  "group": "奉献咏",
+  "title": "我今奉献",
+  "physical": 231
+ },
+ {
+  "group": "奉献咏",
+  "title": "交付",
+  "physical": 232
+ },
+ {
+  "group": "领主咏",
+  "title": "那双看不见的手",
+  "physical": 234
+ },
+ {
+  "group": "领主咏",
+  "title": "可爱耶稣请到我心",
+  "physical": 236
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣圣体我坚信你",
+  "physical": 236
+ },
+ {
+  "group": "领主咏",
+  "title": "我领主的体血时",
+  "physical": 237
+ },
+ {
+  "group": "领主咏",
+  "title": "在我生命中寻找你",
+  "physical": 238
+ },
+ {
+  "group": "领主咏",
+  "title": "来吧，领受主圣体",
+  "physical": 239
+ },
+ {
+  "group": "领主咏",
+  "title": "主的圣宴",
+  "physical": 240
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣圣心感人至深（一）",
+  "physical": 241
+ },
+ {
+  "group": "领主咏",
+  "title": "耶稣圣心感人至深（二）",
+  "physical": 242
+ },
+ {
+  "group": "领主咏",
+  "title": "奥蕴玛纳",
+  "physical": 243
+ },
+ {
+  "group": "领主咏",
+  "title": "天神之粮",
+  "physical": 244
+ },
+ {
+  "group": "领主咏",
+  "title": "赎世羔羊",
+  "physical": 245
+ },
+ {
+  "group": "领主咏",
+  "title": "长留圣体中",
+  "physical": 246
+ },
+ {
+  "group": "领主咏",
+  "title": "啊可爱的耶稣圣体",
+  "physical": 247
+ },
+ {
+  "group": "领主咏",
+  "title": "我们万分不配",
+  "physical": 248
+ },
+ {
+  "group": "领主咏",
+  "title": "圣心爱我（一）",
+  "physical": 249
+ },
+ {
+  "group": "领主咏",
+  "title": "圣心爱我（二）",
+  "physical": 250
+ },
+ {
+  "group": "领主咏",
+  "title": "主啊，有你真好",
+  "physical": 251
+ },
+ {
+  "group": "领主咏",
+  "title": "基督之魂",
+  "physical": 252
+ },
+ {
+  "group": "领主咏",
+  "title": "思念耶稣",
+  "physical": 253
+ },
+ {
+  "group": "领主咏",
+  "title": "可爱可钦主圣心",
+  "physical": 254
+ },
+ {
+  "group": "领主咏",
+  "title": "请观至良善羔羊",
+  "physical": 255
+ },
+ {
+  "group": "领主咏",
+  "title": "掰饼",
+  "physical": 256
+ },
+ {
+  "group": "领主咏",
+  "title": "可爱耶稣人心所安",
+  "physical": 257
+ },
+ {
+  "group": "领主咏",
+  "title": "倾听",
+  "physical": 258
+ },
+ {
+  "group": "领主咏",
+  "title": "圣体圣血",
+  "physical": 259
+ },
+ {
+  "group": "礼成咏",
+  "title": "唯一最爱是你",
+  "physical": 260
+ },
+ {
+  "group": "礼成咏",
+  "title": "我给你们一条新诫命",
+  "physical": 262
+ },
+ {
+  "group": "礼成咏",
+  "title": "耶稣我爱你",
+  "physical": 263
+ },
+ {
+  "group": "礼成咏",
+  "title": "请给我点水喝",
+  "physical": 264
+ },
+ {
+  "group": "礼成咏",
+  "title": "奇妙救恩",
+  "physical": 265
+ },
+ {
+  "group": "礼成咏",
+  "title": "主，你读我心",
+  "physical": 266
+ },
+ {
+  "group": "礼成咏",
+  "title": "三圣同颂",
+  "physical": 267
+ },
+ {
+  "group": "礼成咏",
+  "title": "你爱之歌（一）",
+  "physical": 268
+ },
+ {
+  "group": "礼成咏",
+  "title": "你爱之歌（二）",
+  "physical": 271
+ },
+ {
+  "group": "礼成咏",
+  "title": "我的心只为你而跳动",
+  "physical": 272
+ },
+ {
+  "group": "礼成咏",
+  "title": "渔人的渔夫",
+  "physical": 273
+ },
+ {
+  "group": "礼成咏",
+  "title": "唯有你的爱",
+  "physical": 274
+ },
+ {
+  "group": "礼成咏",
+  "title": "主，我在这里（一）",
+  "physical": 275
+ },
+ {
+  "group": "礼成咏",
+  "title": "主，我在这里（二）",
+  "physical": 276
+ },
+ {
+  "group": "礼成咏",
+  "title": "天主的凝视",
+  "physical": 277
+ },
+ {
+  "group": "礼成咏",
+  "title": "爱的真谛",
+  "physical": 279
+ },
+ {
+  "group": "礼成咏",
+  "title": "我爱你，主",
+  "physical": 280
+ },
+ {
+  "group": "礼成咏",
+  "title": "主，我要爱你",
+  "physical": 282
+ },
+ {
+  "group": "其他",
+  "title": "求主洁净我灵",
+  "physical": 284
+ },
+ {
+  "group": "其他",
+  "title": "主永活在我心",
+  "physical": 285
+ },
+ {
+  "group": "其他",
+  "title": "祂",
+  "physical": 286
+ },
+ {
+  "group": "其他",
+  "title": "耶稣基督是生命源",
+  "physical": 287
+ },
+ {
+  "group": "其他",
+  "title": "靠主得胜",
+  "physical": 288
+ },
+ {
+  "group": "其他",
+  "title": "耶稣圣心祷文",
+  "physical": 289
+ },
+ {
+  "group": "其他",
+  "title": "圣母圣心祷文",
+  "physical": 291
+ },
+ {
+  "group": "其他",
+  "title": "请众欢欣",
+  "physical": 292
+ },
+ {
+  "group": "其他",
+  "title": "圣母经",
+  "physical": 293
+ },
+ {
+  "group": "其他",
+  "title": "请求玛丽亚",
+  "physical": 294
+ },
+ {
+  "group": "其他",
+  "title": "至圣玛丽亚",
+  "physical": 295
+ },
+ {
+  "group": "其他",
+  "title": "路德圣母歌",
+  "physical": 296
+ },
+ {
+  "group": "其他",
+  "title": "感谢母亲恩",
+  "physical": 297
+ },
+ {
+  "group": "其他",
+  "title": "进教之佑",
+  "physical": 298
+ },
+ {
+  "group": "其他",
+  "title": "圣女小德肋撒歌（一）",
+  "physical": 298
+ },
+ {
+  "group": "其他",
+  "title": "圣女小德肋撒歌（二）",
+  "physical": 299
+ },
+ {
+  "group": "其他",
+  "title": "圣女小德兰",
+  "physical": 300
+ },
+ {
+  "group": "其他",
+  "title": "请你牵起我的手",
+  "physical": 301
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "主我邀请你",
+  "physical": 302
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "是谁（一）",
+  "physical": 303
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "是谁（二）",
+  "physical": 304
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "我灵镇静",
+  "physical": 305
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "微声盼望（一）",
+  "physical": 306
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "微声盼望（二）",
+  "physical": 307
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "将你重担交给主",
+  "physical": 308
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "与主接近歌",
+  "physical": 309
+ },
+ {
+  "group": "弥撒外礼仪用曲",
+  "title": "如鹿渴慕溪水",
+  "physical": 310
+ },
+ {
+  "group": "日课",
+  "title": "周六第一、三晚祷赞美诗",
+  "physical": 311
+ },
+ {
+  "group": "日课",
+  "title": "周六第二、四晚祷赞美诗",
+  "physical": 312
+ },
+ {
+  "group": "圣母对经",
+  "title": "AlmaRedemptorisMater(将临期、圣诞期）",
+  "physical": 313
+ },
+ {
+  "group": "圣母对经",
+  "title": "AveReginaCaelorum（四旬期）",
+  "physical": 314
+ },
+ {
+  "group": "圣母对经",
+  "title": "ReginaCaeli（复活期）",
+  "physical": 315
+ },
+ {
+  "group": "圣母对经",
+  "title": "SalveRegina（常年期）",
+  "physical": 316
+ },
+ {
+  "group": "圣母对经",
+  "title": "AveMaria",
+  "physical": 317
+ }
+]
