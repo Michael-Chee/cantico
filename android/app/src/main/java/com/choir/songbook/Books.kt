@@ -434,6 +434,7 @@ object BooksData {
             desc = "105 首 · 按原书目录检索",
             pages = 214,
             pdfKey = "b11",
+            parish = "北京南堂",
             ui = BookUiMeta(
                 coverText = "2010\n圣诞",
                 coverColor = 0xFF7A5A34.toInt(),
@@ -452,6 +453,7 @@ object BooksData {
             desc = "168 首 · 按原书目录检索",
             pages = 260,
             pdfKey = "b12",
+            parish = "北京南堂",
             ui = BookUiMeta(
                 coverText = "复活\n曲集",
                 coverColor = 0xFF4F7A4A.toInt(),

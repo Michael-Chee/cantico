@@ -40,6 +40,8 @@ data class Book(
     val id: String,
     val title: String,
     val desc: String,
+    /** 歌本所属堂区/教区，如「北京南堂」；没有则为空。 */
+    val parish: String = "",
     val pages: Int,
     val pdfKey: String,
     val songs: List<Song>,

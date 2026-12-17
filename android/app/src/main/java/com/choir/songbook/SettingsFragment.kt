@@ -65,7 +65,7 @@ class InventoryFragment : SettingDetail(R.string.settings_books, R.layout.detail
         val column = view.findViewById<LinearLayout>(R.id.set_import_container)
         SongRepository.books.forEachIndexed { i, book ->
             val row = layoutInflater.inflate(R.layout.item_setting_book, column, false)
-            row.findViewById<TextView>(R.id.setting_book_label).text = book.title
+            row.findViewById<TextView>(R.id.setting_book_label).text = bookLabelWithParish(requireContext(), book)
             row.findViewById<TextView>(R.id.setting_book_status).text = "${book.songs.size} 首 · ${book.pages} 页"
             row.setOnClickListener {
                 Motion.push(requireActivity(), Intent(requireContext(), BookActivity::class.java).putExtra("book_index", i))

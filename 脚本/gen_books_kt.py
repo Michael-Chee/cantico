@@ -228,6 +228,13 @@ def build_books_kt(config: dict[str, Any], assigned: dict[str, list[str]]) -> st
                 const_name,
             )
         )
+        parish = (book.get("parish") or "").strip()
+        if parish:
+            parts[-1] = parts[-1].replace(
+                "            ui = ",
+                "            parish = %s,\n            ui = " % kotlin_string(parish),
+                1,
+            )
     parts.append("    )\n}\n")
     return "".join(parts)
 

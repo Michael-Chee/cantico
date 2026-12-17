@@ -50,7 +50,7 @@ class BookManagerActivity : AppCompatActivity() {
             val name = row.findViewById<TextView>(R.id.book_name)
             val info = row.findViewById<TextView>(R.id.book_status)
             val action = row.findViewById<TextView>(R.id.book_action)
-            name.text = book.title
+            name.text = bookLabelWithParish(this, book)
             val builtIn = BookStore.isBuiltIn(this, book.id)
             val installed = BookStore.installed(this, book.id)
             val entry = entries[book.id]
