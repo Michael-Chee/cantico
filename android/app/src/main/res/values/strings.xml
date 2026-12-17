@@ -111,5 +111,7 @@
     <string name="add_favorite">收藏%1$s</string>
     <string name="remove_favorite">取消收藏%1$s</string>
     <string name="about_verse">「为此，我的心灵歌颂你，永不止息；上主，我的天主，我要永远称谢你！」</string>
+    <string name="about_name_heading">关于这个名字</string>
+    <string name="about_name_meaning">「同声 · Cantico」的意思是：让不同的声音，一同赞颂天主。\n\n「同声」不是每个人都唱同一个声部。高音和低音可以唱不同的旋律，却在同一首歌里彼此呼应。对合唱团来说，同的是赞颂的心，不是声音。\n\n「Cantico」是意大利语的「颂歌」，也呼应亚西西圣方济的《受造物颂歌》（Cantico delle Creature）。圣方济称太阳为弟兄、月亮为姊妹，在万物的不同里，看见它们都能赞颂同一位天主。</string>
     <string name="scan_hint">该歌本为扫描版，按页码浏览</string>
 </resources>

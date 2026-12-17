@@ -5,6 +5,11 @@
         android:layout_marginTop="14dp" android:layout_gravity="center_horizontal"/>
     <TextView style="@style/Caption" android:id="@+id/version_name" android:layout_marginTop="5dp" android:layout_gravity="center_horizontal"/>
     <TextView style="@style/Caption" android:layout_marginStart="6dp" android:layout_marginTop="22dp"
+            android:layout_marginBottom="9dp" android:text="@string/about_name_heading" android:textStyle="bold" android:textColor="@color/primary"/>
+    <TextView style="@style/Caption" android:layout_width="match_parent" android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp" android:text="@string/about_name_meaning" android:textSize="15sp"
+        android:lineSpacingExtra="6dp" android:textColor="@color/ink"/>
+    <TextView style="@style/Caption" android:layout_marginStart="6dp" android:layout_marginTop="22dp"
             android:layout_marginBottom="9dp" android:text="开发与致谢" android:textStyle="bold" android:textColor="@color/primary"/>
     <LinearLayout style="@style/ListPanel">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
