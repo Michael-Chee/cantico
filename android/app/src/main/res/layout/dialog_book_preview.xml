@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp"
+    android:paddingTop="20dp" android:paddingBottom="8dp">
+
+    <TextView android:id="@+id/preview_title" style="@style/PageHeading"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="20sp"/>
+    <TextView android:id="@+id/preview_meta" style="@style/Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textSize="14sp"/>
+    <TextView android:id="@+id/preview_notice" style="@style/Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textColor="@color/primary"
+        android:text="@string/book_preview_notice" android:lineSpacingExtra="3dp"/>
+    <TextView style="@style/Caption" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="18dp"
+        android:textStyle="bold" android:textColor="@color/ink"
+        android:text="@string/book_preview_catalog"/>
+    <TextView android:id="@+id/preview_songs" style="@style/Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textColor="@color/ink"
+        android:textSize="14sp" android:lineSpacingExtra="5dp"/>
+</LinearLayout>

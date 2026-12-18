@@ -14,6 +14,9 @@ import android.widget.TextView
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.ViewCompat
@@ -208,6 +211,16 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
 
     private lateinit var adapter: BookListAdapter
     private lateinit var songAdapter: SongListAdapter
+    private var discoveryEntries: Map<String, BookInstaller.Entry> = emptyMap()
+    private var discoveryVisible = false
+    private val progressHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val progressPoller = object : Runnable {
+        override fun run() {
+            if (!discoveryVisible) return
+            refreshDiscoveryProgress()
+            progressHandler.postDelayed(this, 500L)
+        }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val recycler = view.findViewById<RecyclerView>(R.id.book_recycler)
@@ -228,6 +241,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         })
 
         showBooks(recycler, empty)
+        loadDiscoveryIndex()
         clear.setOnClickListener { searchBox.text.clear() }
         searchBox.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -246,6 +260,142 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         BookStore.isBuiltIn(requireContext(), book.id) || BookStore.installed(requireContext(), book.id) != null
     }
 
+    private fun undiscoveredBooks(): List<Book> = SongRepository.books.filter { book ->
+        !BookStore.isBuiltIn(requireContext(), book.id) &&
+            BookStore.installed(requireContext(), book.id) == null &&
+            discoveryEntries.containsKey(book.id)
+    }
+
+    private fun loadDiscoveryIndex() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val loaded = withContext(kotlinx.coroutines.Dispatchers.IO) {
+                BooksIndex.load(requireContext())
+            }
+            discoveryEntries = loaded?.associateBy { it.id }.orEmpty()
+            if (view != null) showBooks(
+                requireView().findViewById(R.id.book_recycler),
+                requireView().findViewById(R.id.search_empty)
+            )
+        }
+    }
+
+    /** 首页最多展示三本未下载书，避免新书增多后把书架推得过长。 */
+    private fun renderDiscovery() {
+        val root = view ?: return
+        val section = root.findViewById<View>(R.id.discovery_section)
+        val searching = root.findViewById<EditText>(R.id.search).text.isNotBlank()
+        val books = undiscoveredBooks()
+        section.visibility = if (!searching && books.isNotEmpty()) View.VISIBLE else View.GONE
+        if (searching || books.isEmpty()) return
+        root.findViewById<TextView>(R.id.discovery_count).text =
+            getString(R.string.shelf_discover_count, books.size)
+        root.findViewById<View>(R.id.discovery_more).setOnClickListener {
+            Motion.push(requireActivity(), Intent(requireContext(), BookManagerActivity::class.java))
+        }
+        val list = root.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
+        list.removeAllViews()
+        for (book in books.take(3)) {
+            val row = layoutInflater.inflate(R.layout.item_book_download, list, false)
+            row.tag = book.id
+            row.findViewById<TextView>(R.id.book_name).text = bookLabelWithParish(requireContext(), book)
+            row.findViewById<View>(R.id.book_preview).setOnClickListener { showBookPreview(book) }
+            list.addView(row)
+        }
+        refreshDiscoveryProgress()
+    }
+
+    private fun refreshDiscoveryProgress() {
+        val root = view ?: return
+        val list = root.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
+        for (i in 0 until list.childCount) {
+            val row = list.getChildAt(i)
+            val id = row.tag as? String ?: continue
+            val book = SongRepository.books.firstOrNull { it.id == id } ?: continue
+            val entry = discoveryEntries[id] ?: continue
+            val task = BookDownloadService.current(id)
+            val active = task?.active == true
+            row.findViewById<android.widget.ProgressBar>(R.id.book_progress).apply {
+                visibility = if (active) View.VISIBLE else View.GONE
+                progress = if (task != null && task.active) percent(task.done, task.total) else 0
+            }
+            row.findViewById<TextView>(R.id.book_status).text = if (task != null && task.active) {
+                getString(R.string.book_manager_downloading_background, percent(task.done, task.total), formatMb(task.total))
+            } else {
+                getString(R.string.book_manager_not_installed, formatMb(entry.bytes))
+            }
+            row.findViewById<TextView>(R.id.book_action).apply {
+                text = getString(if (active) R.string.book_downloading_action else R.string.book_download_action)
+                isEnabled = !active
+                alpha = if (active) 0.5f else 1f
+                setOnClickListener {
+                    if (!active) confirmDiscoveryDownload(book, entry)
+                }
+            }
+        }
+        // 下载完成后移出发现区并加入书架，不需要重新进入 App。
+        if (BookDownloadService.activeIds().isEmpty() && discoveryVisible) {
+            val hasActiveRow = (0 until list.childCount).any {
+                list.getChildAt(it).findViewById<android.widget.ProgressBar>(R.id.book_progress).visibility == View.VISIBLE
+            }
+            if (hasActiveRow) showBooks(
+                root.findViewById(R.id.book_recycler), root.findViewById(R.id.search_empty)
+            )
+        }
+    }
+
+    private fun confirmDiscoveryDownload(book: Book, entry: BookInstaller.Entry) {
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(book.title)
+            .setMessage(getString(R.string.book_manager_install_confirm, formatMb(entry.bytes)))
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.book_download_action) { _, _ ->
+                if (!BookDownloadService.start(requireContext(), entry.copy(name = book.title))) {
+                    androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setMessage(R.string.book_download_start_failed)
+                        .setPositiveButton(R.string.book_download_retry) { _, _ ->
+                            confirmDiscoveryDownload(book, entry)
+                        }
+                        .setNegativeButton(R.string.cancel, null)
+                        .show()
+                }
+                refreshDiscoveryProgress()
+            }
+            .show()
+    }
+
+    private fun showBookPreview(book: Book) {
+        val entry = discoveryEntries[book.id] ?: return
+        val content = layoutInflater.inflate(R.layout.dialog_book_preview, null)
+        content.findViewById<TextView>(R.id.preview_title).text = book.title
+        content.findViewById<TextView>(R.id.preview_meta).text =
+            "${book.desc}\n${book.songs.size} 首 · ${book.pages} 页 · ${formatMb(entry.bytes)}"
+        content.findViewById<TextView>(R.id.preview_songs).text = buildString {
+            book.songs.take(8).forEach { append("${it.no}  ${it.title}\n") }
+            if (book.songs.size > 8) append(getString(R.string.book_preview_more_songs, book.songs.size))
+        }.trim()
+        val task = BookDownloadService.current(book.id)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setView(content)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                if (task?.active == true) R.string.book_downloading_action else R.string.book_download_action,
+                null
+            )
+            .create()
+        dialog.setOnShowListener {
+            val button = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
+            button.isEnabled = task?.active != true
+            button.setOnClickListener { confirmDiscoveryDownload(book, entry) }
+        }
+        dialog.show()
+    }
+
+    private fun percent(done: Long, total: Long): Int =
+        if (total > 0) (done * 100 / total).toInt().coerceIn(0, 100) else 0
+
+    private fun formatMb(bytes: Long): String =
+        String.format(java.util.Locale.ROOT, "%.1f MB", bytes / 1048576.0)
+
     private fun showBooks(recycler: RecyclerView, empty: TextView) {
         val books = availableBooks()
         adapter.submit(books)
@@ -255,6 +405,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         if (recycler.adapter !== adapter) recycler.adapter = adapter
         recycler.visibility = View.VISIBLE
         empty.visibility = View.GONE
+        renderDiscovery()
     }
 
     private fun showResults(recycler: RecyclerView, empty: TextView, q: String) {
@@ -267,6 +418,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         val none = list.isEmpty()
         recycler.visibility = if (none) View.GONE else View.VISIBLE
         empty.visibility = if (none) View.VISIBLE else View.GONE
+        view?.findViewById<View>(R.id.discovery_section)?.visibility = View.GONE
     }
     override fun onResume() {
         super.onResume()
@@ -276,6 +428,15 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         } else {
             showBooks(recycler, requireView().findViewById(R.id.search_empty))
         }
+        discoveryVisible = true
+        progressHandler.removeCallbacks(progressPoller)
+        progressHandler.post(progressPoller)
+    }
+
+    override fun onPause() {
+        discoveryVisible = false
+        progressHandler.removeCallbacks(progressPoller)
+        super.onPause()
     }
 }
 
