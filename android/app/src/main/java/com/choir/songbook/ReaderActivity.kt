@@ -83,7 +83,7 @@ class ReaderActivity : AppCompatActivity() {
         private const val KEY_PAN_Y = "pan_y"
 
         private const val MIN_SCALE = 1f
-        private const val MAX_SCALE = 3f
+        private const val MAX_SCALE = 6f
         private const val ZOOM_STEP = 0.15f
     }
 
@@ -96,7 +96,7 @@ class ReaderActivity : AppCompatActivity() {
     private lateinit var annotation: AnnotationView
 
     private var songIndex = 0
-    /** 统一作用于 pager 与 annotation 的缩放倍数（1f~3f）。 */
+    /** 统一作用于 pager 与 annotation 的缩放倍数（1f~6f）。 */
     private var scale = MIN_SCALE
     /** 统一作用于 pager 与 annotation 的平移量，pivot 固定为 (0,0)。 */
     private var panX = 0f
