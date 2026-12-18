@@ -41,6 +41,13 @@
     <string name="book_manager_uninstall">卸载</string>
     <string name="book_manager_install_confirm">下载并安装约 %1$s？建议在 WiFi 下进行。</string>
     <string name="book_manager_downloading">下载中 %1$d%% · 共 %2$s</string>
+    <string name="book_manager_downloading_background">下载中 %1$d%% · 共 %2$s · 可离开页面或息屏</string>
+    <string name="book_download_notification_channel">歌本下载</string>
+    <string name="book_download_notification_title">歌本下载</string>
+    <string name="book_download_notification_progress">%1$s · %2$d%%</string>
+    <string name="book_download_notification_multiple">正在下载 %1$d 本 · %2$s</string>
+    <string name="book_download_notification_success">《%1$s》已下载并安装</string>
+    <string name="book_download_notification_failed">《%1$s》下载或安装失败，请打开歌本管理重试</string>
     <string name="book_manager_install_ok">歌本已安装</string>
     <string name="book_manager_installing">安装中…</string>
     <string name="book_not_installed_hint">这本歌本还没下载到本机。到「设置 → 歌本管理」安装后即可离线阅读。</string>
