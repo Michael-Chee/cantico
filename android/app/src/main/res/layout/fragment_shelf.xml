@@ -15,6 +15,24 @@
             android:layout_weight="1" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink"/>
         <TextView android:id="@+id/shelf_count" style="@style/Caption" android:textSize="13sp"/>
     </LinearLayout>
+    <LinearLayout android:id="@+id/discovery_section" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp" android:layout_marginBottom="8dp">
+            <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink"
+                android:text="@string/shelf_discover_title"/>
+            <TextView android:id="@+id/discovery_count" style="@style/Caption" android:textSize="12sp"/>
+            <TextView android:id="@+id/discovery_more" style="@style/Caption" android:textSize="12sp"
+                android:textColor="@color/primary" android:paddingStart="12dp"
+                android:text="@string/shelf_discover_more"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/discovery_list" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/book_recycler" android:layout_width="match_parent"
             android:layout_height="match_parent" android:paddingStart="16dp" android:paddingEnd="16dp"

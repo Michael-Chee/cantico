@@ -42,6 +42,16 @@
     <string name="book_manager_install_confirm">下载并安装约 %1$s？建议在 WiFi 下进行。</string>
     <string name="book_manager_downloading">下载中 %1$d%% · 共 %2$s</string>
     <string name="book_manager_downloading_background">下载中 %1$d%% · 共 %2$s · 可离开页面或息屏</string>
+    <string name="shelf_discover_title">发现新歌本</string>
+    <string name="shelf_discover_count">%1$d 本可下载</string>
+    <string name="shelf_discover_more">查看全部 ›</string>
+    <string name="book_download_action">下载</string>
+    <string name="book_downloading_action">下载中</string>
+    <string name="book_download_retry">重试</string>
+    <string name="book_download_start_failed">下载启动失败，请稍后重试</string>
+    <string name="book_preview_notice">目录可预览；阅读谱面需先下载资源。</string>
+    <string name="book_preview_catalog">部分曲目目录</string>
+    <string name="book_preview_more_songs">…… 共 %1$d 首，下载后可完整阅读</string>
     <string name="book_download_notification_channel">歌本下载</string>
     <string name="book_download_notification_title">歌本下载</string>
     <string name="book_download_notification_progress">%1$s · %2$d%%</string>
