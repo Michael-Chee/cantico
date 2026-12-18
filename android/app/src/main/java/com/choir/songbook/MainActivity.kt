@@ -465,7 +465,7 @@ class BookListAdapter(
         val book = items[position]
         // 封面文案与颜色全部来自 Book.ui，新增书无需改 Kotlin 代码。
         holder.cover.bind(book)
-        holder.name.text = book.title
+        holder.name.text = bookLabelWithParish(holder.itemView.context, book)
         holder.meta.text = "${book.songs.size} 首  ·  ${book.pages} 页"
         holder.itemView.setOnClickListener { onClick(book) }
     }
