@@ -19,7 +19,7 @@
  },
  "books": [
   {
-   "title": "西安北堂青年合唱团歌页",
+   "title": "《西安北堂青年合唱团歌页》",
    "desc": "122 首 · 按最新版 PDF 逐页核对",
    "pages": 140,
    "legacyNoRule": {
@@ -47,9 +47,9 @@
     "coverText": "歌页\n✝",
     "coverColor": "#2F4858",
     "badgeMode": "no_last2",
-    "labelTemplate": "简谱 · 第 {no} 首",
+    "labelTemplate": "《西安北堂青年合唱团歌页》 · 第 {no} 首",
     "settingsStatus": "pages",
-    "settingsLabel": "合唱团歌页"
+    "settingsLabel": "西安北堂青年合唱团歌页"
    },
    "songs": [
     {
@@ -906,10 +906,11 @@
      "pages": 3,
      "scan": false
     }
-   ]
+   ],
+   "parish": ""
   },
   {
-   "title": "圣教歌选",
+   "title": "《圣教歌选》",
    "desc": "482 首 · 按原书目录检索",
    "pages": 601,
    "legacyNoRule": {
@@ -949,7 +950,7 @@
     "coverText": "圣教\n歌选",
     "coverColor": "#7A5A34",
     "badgeMode": "page",
-    "labelTemplate": "圣教歌选 · 第 {page} 页",
+    "labelTemplate": "《圣教歌选》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "圣教歌选",
     "printedOffset": -13
@@ -4329,10 +4330,11 @@
      "scan": true,
      "no": "2430"
     }
-   ]
+   ],
+   "parish": "西安教区"
   },
   {
-   "title": "圣歌集",
+   "title": "《圣歌集》",
    "desc": "326 首 · 按原书目录检索",
    "pages": 566,
    "noNamespace": {
@@ -4355,7 +4357,7 @@
     "coverText": "圣歌\n集",
     "coverColor": "#3C6E8F",
     "badgeMode": "page",
-    "labelTemplate": "圣歌集 · 第 {page} 页",
+    "labelTemplate": "《圣歌集》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "圣歌集",
     "printedOffset": -13
@@ -6643,10 +6645,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "广州教区"
   },
   {
-   "title": "天韵",
+   "title": "《天韵》",
    "desc": "381 首 · 按原书目录检索",
    "pages": 436,
    "noNamespace": {
@@ -6669,7 +6672,7 @@
     "coverText": "天韵",
     "coverColor": "#6A5B8E",
     "badgeMode": "page",
-    "labelTemplate": "天韵 · 第 {page} 页",
+    "labelTemplate": "《天韵》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "天韵",
     "printedOffset": 0
@@ -9342,10 +9345,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "三原教区"
   },
   {
-   "title": "风中传爱",
+   "title": "《风中传爱》",
    "desc": "499 首 · 按原书目录检索",
    "pages": 619,
    "noNamespace": {
@@ -9368,7 +9372,7 @@
     "coverText": "风中\n传爱",
     "coverColor": "#4F7A4A",
     "badgeMode": "page",
-    "labelTemplate": "风中传爱 · 第 {page} 页",
+    "labelTemplate": "《风中传爱》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "风中传爱",
     "printedOffset": -18
@@ -12867,10 +12871,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": ""
   },
   {
-   "title": "圣乐集",
+   "title": "《圣乐集》",
    "desc": "321 首 · 按原书目录检索",
    "pages": 207,
    "noNamespace": {
@@ -12893,7 +12898,7 @@
     "coverText": "圣乐\n集",
     "coverColor": "#8A4B2F",
     "badgeMode": "page",
-    "labelTemplate": "圣乐集 · 第 {page} 页",
+    "labelTemplate": "《圣乐集》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "圣乐集",
     "printedOffset": 0,
@@ -15678,10 +15683,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "凤翔教区"
   },
   {
-   "title": "天路妙音",
+   "title": "《天路妙音》",
    "desc": "672 首 · 按原书目录检索",
    "pages": 585,
    "noNamespace": {
@@ -15704,7 +15710,7 @@
     "coverText": "天路\n妙音",
     "coverColor": "#2F6B6B",
     "badgeMode": "page",
-    "labelTemplate": "天路妙音 · 第 {page} 首",
+    "labelTemplate": "《天路妙音》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "天路妙音",
     "printedOffset": 0,
@@ -21088,10 +21094,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "温州教区"
   },
   {
-   "title": "姜震圣咏曲集",
+   "title": "《圣咏曲集》",
    "desc": "223 首 · 按原书目录检索",
    "pages": 262,
    "noNamespace": {
@@ -21114,9 +21121,9 @@
     "coverText": "姜震\n圣咏",
     "coverColor": "#7A5A34",
     "badgeMode": "page",
-    "labelTemplate": "姜震圣咏曲集 · 第 {page} 页",
+    "labelTemplate": "《圣咏曲集》 · 第 {page} 页",
     "settingsStatus": "songs",
-    "settingsLabel": "姜震圣咏曲集",
+    "settingsLabel": "圣咏曲集",
     "printedOffset": 0,
     "songPrinted": [
      1,
@@ -22914,10 +22921,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "姜震"
   },
   {
-   "title": "爱的旋律",
+   "title": "《爱的旋律》",
    "desc": "907 首 · 按原书目录检索",
    "pages": 604,
    "noNamespace": {
@@ -22940,7 +22948,7 @@
     "coverText": "爱的\n旋律",
     "coverColor": "#B0576B",
     "badgeMode": "page",
-    "labelTemplate": "爱的旋律 · 第 {page} 页",
+    "labelTemplate": "《爱的旋律》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "爱的旋律",
     "printedOffset": 4,
@@ -30204,10 +30212,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "吉林神哲学院"
   },
   {
-   "title": "答唱咏",
+   "title": "《主日弥撒答唱咏曲集》",
    "desc": "236 首 · 按原书目录检索",
    "pages": 457,
    "noNamespace": {
@@ -30230,9 +30239,9 @@
     "coverText": "答唱\n咏",
     "coverColor": "#44556B",
     "badgeMode": "page",
-    "labelTemplate": "答唱咏 · 第 {page} 页",
+    "labelTemplate": "《主日弥撒答唱咏曲集》 · 第 {page} 页",
     "settingsStatus": "songs",
-    "settingsLabel": "答唱咏",
+    "settingsLabel": "主日弥撒答唱咏曲集",
     "printedOffset": -20
    },
    "songs": [
@@ -32973,10 +32982,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": "朱健仁"
   },
   {
-   "title": "2010圣诞曲集",
+   "title": "《圣诞曲集》",
    "desc": "105 首 · 按原书目录检索",
    "pages": 214,
    "noNamespace": {
@@ -33000,9 +33010,9 @@
     "coverText": "2010\n圣诞",
     "coverColor": "#7A5A34",
     "badgeMode": "page",
-    "labelTemplate": "2010圣诞曲集 · 第 {page} 页",
+    "labelTemplate": "《圣诞曲集》 · 第 {page} 页",
     "settingsStatus": "songs",
-    "settingsLabel": "2010圣诞曲集",
+    "settingsLabel": "圣诞曲集",
     "printedOffset": 10,
     "songPrinted": [
      1,
@@ -33851,7 +33861,7 @@
    ]
   },
   {
-   "title": "南堂复活节圣歌集2011",
+   "title": "《复活曲集》",
    "desc": "168 首 · 按原书目录检索",
    "pages": 260,
    "noNamespace": {
@@ -33875,9 +33885,9 @@
     "coverText": "复活\n曲集",
     "coverColor": "#4F7A4A",
     "badgeMode": "page",
-    "labelTemplate": "南堂复活节圣歌集2011 · 第 {page} 页",
+    "labelTemplate": "《复活曲集》 · 第 {page} 页",
     "settingsStatus": "songs",
-    "settingsLabel": "南堂复活节圣歌集2011",
+    "settingsLabel": "复活曲集",
     "printedOffset": 12,
     "songPrinted": [
      1,
@@ -35230,7 +35240,7 @@
    ]
   },
   {
-   "title": "天音咏颂",
+   "title": "《天音咏颂》",
    "desc": "265 首 · 按原书目录检索",
    "pages": 317,
    "noNamespace": {
@@ -35253,7 +35263,7 @@
     "coverText": "天音\n咏颂",
     "coverColor": "#2F6B6B",
     "badgeMode": "page",
-    "labelTemplate": "天音咏颂 · 第 {page} 页",
+    "labelTemplate": "《天音咏颂》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "天音咏颂",
     "printedOffset": 7,
@@ -37381,10 +37391,11 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": ""
   },
   {
-   "title": "新禧年之声",
+   "title": "《新禧年之声》",
    "desc": "453 首 · 按原书目录检索",
    "pages": 606,
    "noNamespace": {
@@ -37407,7 +37418,7 @@
     "coverText": "新禧\n年之声",
     "coverColor": "#B0576B",
     "badgeMode": "page",
-    "labelTemplate": "新禧年之声 · 第 {page} 页",
+    "labelTemplate": "《新禧年之声》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "新禧年之声",
     "printedOffset": 22,
@@ -41039,10 +41050,11 @@
      "pages": 316,
      "scan": true
     }
-   ]
+   ],
+   "parish": "宁晋边村天主堂"
   },
   {
-   "title": "颂主妙音",
+   "title": "《颂主妙音》",
    "desc": "325 首 · 按原书目录检索",
    "pages": 536,
    "noNamespace": {
@@ -41066,7 +41078,7 @@
     "coverText": "颂主\n妙音",
     "coverColor": "#6B4F7A",
     "badgeMode": "page",
-    "labelTemplate": "颂主妙音 · 第 {page} 页",
+    "labelTemplate": "《颂主妙音》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "颂主妙音",
     "printedOffset": 0,
@@ -43351,7 +43363,7 @@
    ]
   },
   {
-   "title": "让火焰燃烧",
+   "title": "《让火焰燃烧》",
    "desc": "254 首 · 按页顶标题识别整理",
    "pages": 292,
    "noNamespace": {
@@ -43374,7 +43386,7 @@
     "coverText": "让火焰\n燃烧",
     "coverColor": "#A34A3C",
     "badgeMode": "page",
-    "labelTemplate": "让火焰燃烧 · 第 {page} 页",
+    "labelTemplate": "《让火焰燃烧》 · 第 {page} 页",
     "settingsStatus": "songs",
     "settingsLabel": "让火焰燃烧",
     "printedOffset": 0,
@@ -45159,7 +45171,8 @@
      "pages": 1,
      "scan": true
     }
-   ]
+   ],
+   "parish": ""
   }
  ]
 }
