@@ -16,7 +16,7 @@ data class InstalledBook(
 )
 
 /**
- * 歌本资源包存储：filesDir/books/<bookId>/，内含 scores/<bookId>/*.webp 与 manifest.json。
+ * 歌本资源包存储：filesDir/books/<bookId>/，内含 scores/<bookId>/ 下的 WebP 页图与 manifest.json。
  * 主 APK 不再依赖 assets；assets 只作为旧版回退。
  */
 object BookStore {

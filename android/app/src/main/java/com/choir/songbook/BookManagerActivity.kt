@@ -1,6 +1,11 @@
 package com.choir.songbook
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -19,10 +24,16 @@ class BookManagerActivity : AppCompatActivity() {
     private lateinit var list: LinearLayout
     private lateinit var status: TextView
     private var entries: Map<String, BookInstaller.Entry> = emptyMap()
-
-    /** 正在下载的歌本 id → 百分比；用于行内进度条，不弹窗、不挡操作。 */
-    private val installing = mutableSetOf<String>()
-    private val percentByBook = mutableMapOf<String, Int>()
+    private val progressHandler = Handler(Looper.getMainLooper())
+    private var pageActive = false
+    private var notificationRequested = false
+    private val progressPoller = object : Runnable {
+        override fun run() {
+            if (!pageActive) return
+            refreshProgressRows()
+            progressHandler.postDelayed(this, 500L)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +42,20 @@ class BookManagerActivity : AppCompatActivity() {
         status = findViewById(R.id.manager_status)
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
         loadIndex()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        pageActive = true
+        render()
+        progressHandler.removeCallbacks(progressPoller)
+        progressHandler.post(progressPoller)
+    }
+
+    override fun onPause() {
+        pageActive = false
+        progressHandler.removeCallbacks(progressPoller)
+        super.onPause()
     }
 
     private fun loadIndex() {
@@ -59,18 +84,19 @@ class BookManagerActivity : AppCompatActivity() {
             val builtIn = BookStore.isBuiltIn(this, book.id)
             val installed = BookStore.installed(this, book.id)
             val entry = entries[book.id]
-            val busy = installing.contains(book.id)
+            val task = BookDownloadService.current(book.id)
+            val busy = task != null && task.active
             row.tag = book.id
             row.findViewById<ProgressBar>(R.id.book_progress).apply {
                 visibility = if (busy) View.VISIBLE else View.GONE
-                progress = percentByBook[book.id] ?: 0
+                progress = percent(task?.done ?: 0L, task?.total ?: 0L)
             }
             when {
-                busy -> {
+                task != null && task.active -> {
                     info.text = getString(
-                        R.string.book_manager_downloading,
-                        percentByBook[book.id] ?: 0,
-                        formatMb(entry?.bytes ?: 0)
+                        R.string.book_manager_downloading_background,
+                        percent(task.done, task.total),
+                        formatMb(task.total)
                     )
                     action.text = getString(R.string.book_manager_installing)
                     action.isEnabled = false
@@ -119,35 +145,46 @@ class BookManagerActivity : AppCompatActivity() {
     }
 
     private fun install(book: Book, entry: BookInstaller.Entry) {
-        if (!installing.add(book.id)) return
-        percentByBook[book.id] = 0
-        render()
-        lifecycleScope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                BookInstaller.install(this@BookManagerActivity, entry) { done, total ->
-                    val value = percent(done, total)
-                    runOnUiThread { updateProgress(book.id, value, total) }
-                }
-            }
-            installing.remove(book.id)
-            percentByBook.remove(book.id)
-            message(
-                if (ok) getString(R.string.book_manager_install_ok)
-                else getString(R.string.book_manager_install_failed)
-            )
+        requestNotificationPermissionIfNeeded()
+        // 使用索引中的书名，避免服务不依赖 Books.kt 也能显示通知。
+        if (BookDownloadService.start(this, entry.copy(name = book.title))) {
             render()
+        } else {
+            message(getString(R.string.book_manager_install_failed))
         }
     }
 
-    /** 只刷新这一行的进度条和状态文字，列表其余部分保持不动。 */
-    private fun updateProgress(id: String, value: Int, total: Long) {
-        percentByBook[id] = value
-        val row = (0 until list.childCount)
-            .map { list.getChildAt(it) }
-            .firstOrNull { it.tag == id } ?: return
-        row.findViewById<ProgressBar>(R.id.book_progress).progress = value
-        row.findViewById<TextView>(R.id.book_status).text =
-            getString(R.string.book_manager_downloading, value, formatMb(total))
+    private fun requestNotificationPermissionIfNeeded() {
+        if (notificationRequested || Build.VERSION.SDK_INT < 33) return
+        notificationRequested = true
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 301)
+        }
+    }
+
+    /** 页面只观察服务进度；离开页面不会取消下载任务。 */
+    private fun refreshProgressRows() {
+        val active = BookDownloadService.activeIds()
+        for (i in 0 until list.childCount) {
+            val row = list.getChildAt(i)
+            val id = row.tag as? String ?: continue
+            val task = BookDownloadService.current(id)
+            if (task?.active == true) {
+                row.findViewById<ProgressBar>(R.id.book_progress).progress = percent(task.done, task.total)
+                row.findViewById<TextView>(R.id.book_status).text =
+                    getString(
+                        R.string.book_manager_downloading_background,
+                        percent(task.done, task.total),
+                        formatMb(task.total)
+                    )
+            }
+        }
+        // 全部完成后刷新安装状态和书架可见性；进行中不重建列表，避免卡顿。
+        val hasBusyRow = (0 until list.childCount).any { index ->
+            val row = list.getChildAt(index)
+            row.findViewById<ProgressBar>(R.id.book_progress).visibility == View.VISIBLE
+        }
+        if (hasBusyRow && active.isEmpty()) render()
     }
 
     private fun confirmUninstall(book: Book) {
