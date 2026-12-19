@@ -9,6 +9,7 @@ import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.os.Bundle
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.AttributeSet
@@ -26,6 +27,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -104,6 +106,8 @@ class ReaderActivity : AppCompatActivity() {
     /** 统一作用于 pager 与 annotation 的平移量，pivot 固定为 (0,0)。 */
     private var panX = 0f
     private var panY = 0f
+    /** 从偏好恢复放大倍数后，等首次布局完成再把画面居中，否则会锚在左上、右边被切掉。 */
+    private var centerPanOnLayout = false
     private var annotating = false
     /** 从目录点进（或旋转恢复）时精确指定的歌曲与其起始页；仅用于"进入时的那一页"。 */
     private var entrySong: Song? = null
@@ -112,6 +116,9 @@ class ReaderActivity : AppCompatActivity() {
 
     private var toolsVisible = false
     private var dualPane = false
+    /** 用户手动选过单栏/双栏后记住；null 表示跟随屏幕方向（横屏默认双栏）。 */
+    private var dualChoice: Boolean? = null
+    private val readingPrefs by lazy { getSharedPreferences("reading", 0) }
     private lateinit var topBar: View
     private lateinit var bottomBar: View
 
@@ -176,8 +183,8 @@ class ReaderActivity : AppCompatActivity() {
         val source = findViewById<TextView>(R.id.reader_book)
         prev.isEnabled = position > 0
         next.isEnabled = position < sheetCount - 1
-        prev.alpha = if (prev.isEnabled) 1f else .42f
-        next.alpha = if (next.isEnabled) 1f else .42f
+        prev.alpha = if (prev.isEnabled) 1f else .55f
+        next.alpha = if (next.isEnabled) 1f else .55f
         if (queue != null && sheet != null) {
             val part = queue.plan.tracks[sheet.index].part
             source.text = listOf(part, book.ui.settingsLabel.ifBlank { book.title })
@@ -198,7 +205,8 @@ class ReaderActivity : AppCompatActivity() {
             }
         } else {
             count.text = pageCountText()
-            source.text = book.title
+            // 顶部第二行给页码：书名在本书内重复且容易被截断，读者更关心翻到第几页。
+            source.text = "第 " + pageCountText()
         }
         val suffix = if (sheet != null && currentSong.pages > 1)
             "  ${currentPage - currentSong.page + 1}/${currentSong.pages}" else ""
@@ -213,19 +221,29 @@ class ReaderActivity : AppCompatActivity() {
         if (dualPane) updateDualPane()
     }
 
+    /** 某个物理页对应的印刷页码：优先按当前曲目的目录页码顺延，否则用书内页码表。 */
+    private fun printedOf(page: Int): Int {
+        return if (::currentSong.isInitialized &&
+            page in currentSong.page until (currentSong.page + currentSong.pages)
+        ) {
+            currentSong.printedNumber() + (page - currentSong.page)
+        } else {
+            book.ui.printedPage(page)
+        }
+    }
+
     /** 页码显示书上印刷的页码（跨页歌本按页码表，其余按固定差值）。 */
     private fun pageCountText(): String {
         val last = book.ui.leftPages.lastOrNull { it > 0 }?.plus(1)
             ?: (book.pages + (book.ui.printedOffset ?: 0))
-        // 优先用当前曲目的目录页码推算；跨页歌的续页顺延，避免 printedOffset 与分册目录不一致。
-        val printed = if (::currentSong.isInitialized &&
-            currentPage in currentSong.page until (currentSong.page + currentSong.pages)
-        ) {
-            currentSong.printedNumber() + (currentPage - currentSong.page)
-        } else {
-            book.ui.printedPage(currentPage)
+        val first = printedOf(currentPage)
+        // 双栏一屏两页，页码也要报两页，否则排练时报页会错。
+        if (dualPane && isLandscape()) {
+            val second = printedOf((currentPage + 1).coerceAtMost(book.pages))
+            val shown = if (second > first) "$first–$second" else "$first"
+            return "$shown / $last 页"
         }
-        return if (printed <= 0) "书前 · $currentPage" else "$printed / $last 页"
+        return if (first <= 0) "书前 · $currentPage" else "$first / $last 页"
     }
 
     private val scaleListener = object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -344,12 +362,19 @@ class ReaderActivity : AppCompatActivity() {
                 .setNegativeButton("关闭", null).show()
         }
         chromeHidden = savedInstanceState?.getBoolean("hidden") ?: isLandscape()
+        // 单栏/双栏：用户手动选过就沿用，否则横屏默认双栏。
+        dualChoice = if (readingPrefs.contains("dual_pane")) readingPrefs.getBoolean("dual_pane", false) else null
+        dualPane = dualChoice ?: isLandscape()
         toolsVisible = savedInstanceState?.getBoolean("tools") ?: false
 
         // 进程重建时恢复缩放与平移状态。
-        scale = savedInstanceState?.getFloat(KEY_SCALE, MIN_SCALE) ?: MIN_SCALE
+        // 缩放比例按书记住，下次打开这本歌本沿用（进程重建时以 Bundle 为准）。
+        scale = savedInstanceState?.getFloat(KEY_SCALE, MIN_SCALE)
+            ?: readingPrefs.getFloat("zoom_${book.pdfKey}", MIN_SCALE).coerceIn(MIN_SCALE, MAX_SCALE)
         panX = savedInstanceState?.getFloat(KEY_PAN_X, 0f) ?: 0f
         panY = savedInstanceState?.getFloat(KEY_PAN_Y, 0f) ?: 0f
+        // 首次进入且带着上次的放大倍数：布局完成后居中显示。
+        centerPanOnLayout = savedInstanceState == null && scale > MIN_SCALE
 
         holder = findViewById(R.id.page_holder)
         pager = findViewById(R.id.page_pager)
@@ -412,8 +437,12 @@ class ReaderActivity : AppCompatActivity() {
         })
         // 初始定位到被点开的歌的起始页；旋转重建时优先恢复上次的物理页位置与歌号。
         val restoredNo = savedInstanceState?.getString(KEY_CURRENT_SONG_NO)
-        val safePos = (savedInstanceState?.getInt(KEY_PAGE) ?: initial ?: positionOf(song.page))
-            .coerceIn(0, sheetCount - 1)
+        // 初始定位：上次的位置（Bundle）> 指定歌单页 > 从目录继续阅读的页码 > 歌的起始页。
+        val resumePage = intent.getIntExtra("page", 0).takeIf { it > 0 }
+        val safePos = (savedInstanceState?.getInt(KEY_PAGE)
+            ?: initial
+            ?: resumePage?.let { positionOf(it) }
+            ?: positionOf(song.page)).coerceIn(0, sheetCount - 1)
         entrySong = book.songs.firstOrNull { it.no == restoredNo } ?: song
         bindSheet(safePos)
         pager.setCurrentItem(safePos, false)
@@ -434,6 +463,8 @@ class ReaderActivity : AppCompatActivity() {
         val dualBtn = findViewById<TextView>(R.id.dual_pane_toggle)
         dualBtn.setOnClickListener {
             dualPane = !dualPane
+            dualChoice = dualPane
+            readingPrefs.edit().putBoolean("dual_pane", dualPane).apply()
             updateDualPane()
         }
         // 双页合成图也要支持捏合缩放、拖动、双击复原。
@@ -479,7 +510,41 @@ class ReaderActivity : AppCompatActivity() {
         findViewById<View>(R.id.search_page).setOnClickListener { showSearchDialog() }
 
         // 横竖屏重建后视口尺寸可能变化，布局完成后按新尺寸重新钳制并施加变换。
-        holder.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyTransform() }
+        holder.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            if (centerPanOnLayout) {
+                centerPanOnLayout = false
+                // pivot 固定在 (0,0)：放大后把画面中心对回视口中心，避免只看到左上角。
+                panX = -(scale - MIN_SCALE) * holder.width / 2f
+                panY = -(scale - MIN_SCALE) * holder.height / 2f
+            }
+            applyTransform()
+        }
+
+        // 横屏内容延伸到摄像头挖孔区，左右补安全边距。
+        applyCutoutInsets()
+        maybeShowLandscapeHint()
+    }
+
+    /** 横屏时让内容进入挖孔区，再用左右安全边距避开摄像头（否则左侧留一条黑边）。 */
+    private fun applyCutoutInsets() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        val root = findViewById<View>(R.id.reader_root) ?: return
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val cut = insets.displayCutout
+            val left = cut?.safeInsetLeft ?: 0
+            val right = cut?.safeInsetRight ?: 0
+            if (v.paddingLeft != left || v.paddingRight != right) v.setPadding(left, 0, right, 0)
+            insets
+        }
+        root.requestApplyInsets()
+    }
+
+    /** 第一次横屏时提示一次：已经切到双栏，点屏幕可唤出工具栏。 */
+    private fun maybeShowLandscapeHint() {
+        if (!isLandscape()) return
+        if (readingPrefs.getBoolean("hint_landscape", false)) return
+        readingPrefs.edit().putBoolean("hint_landscape", true).apply()
+        Toast.makeText(this, "已切到双栏 · 点屏幕可唤出工具栏", Toast.LENGTH_LONG).show()
     }
 
     /**
@@ -491,10 +556,13 @@ class ReaderActivity : AppCompatActivity() {
         if (!::holder.isInitialized) return
         val btn = findViewById<TextView>(R.id.orientation_toggle)
         if (btn != null) updateOrientationButton(btn)
+        // 转屏时跟随方向：用户手动选过就沿用，否则横屏双栏、竖屏单栏。
+        dualPane = dualChoice ?: isLandscape()
         updateDualPane()
         toolsVisible = annotating || annotation.segmentMode
         chromeHidden = isLandscape() && !toolsVisible
         applyChrome()
+        maybeShowLandscapeHint()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -507,6 +575,16 @@ class ReaderActivity : AppCompatActivity() {
         outState.putFloat(KEY_SCALE, scale)
         outState.putFloat(KEY_PAN_X, panX)
         outState.putFloat(KEY_PAN_Y, panY)
+    }
+
+    /** 退出时按书记住缩放与页码，下次打开这本歌本接着看。 */
+    override fun onPause() {
+        super.onPause()
+        if (!::pager.isInitialized) return
+        readingPrefs.edit()
+            .putFloat("zoom_${book.pdfKey}", scale)
+            .putInt("page_${book.pdfKey}", currentPage)
+            .apply()
     }
 
     private fun alignAnnotations() {
@@ -658,6 +736,11 @@ class ReaderActivity : AppCompatActivity() {
             } else null
             dual.setImageBitmap(combinePages(left, right))
             dual.contentDescription = getString(R.string.score_page_description, physicalPageOf(pos))
+        }
+        // 单/双栏切换后页码跟着变：双栏要报两页，否则排练时报页会错。
+        if (order == null) {
+            findViewById<TextView>(R.id.page_count).text = pageCountText()
+            findViewById<TextView>(R.id.reader_book).text = "第 " + pageCountText()
         }
     }
 

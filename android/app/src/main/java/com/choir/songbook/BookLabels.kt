@@ -8,11 +8,14 @@ import android.text.style.RelativeSizeSpan
 
 /**
  * 书名 + 堂区。堂区另起一行、字号略小、颜色弱化，避免长书名被挤掉；
- * 没有堂区的歌本只返回书名本身。
+ * 没有堂区的歌本补一行「内置歌本」，保持书架卡片高度一致。
  */
 fun bookLabelWithParish(context: Context, book: Book): CharSequence {
-    if (book.parish.isBlank()) return book.title
-    val text = "${book.title}\n${book.parish}"
+    val second = book.parish.ifBlank {
+        if (BookStore.isBuiltIn(context, book.id)) "内置歌本" else ""
+    }
+    if (second.isBlank()) return book.title
+    val text = "${book.title}\n$second"
     val start = book.title.length + 1
     return SpannableString(text).apply {
         setSpan(RelativeSizeSpan(0.8f), start, text.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)

@@ -18,12 +18,17 @@ class BookActivity : AppCompatActivity() {
 
     private lateinit var adapter: SongListAdapter
     private lateinit var book: Book
+    /** 这本书上次读到的物理页，用于「继续阅读」；0 表示没有记录。 */
+    private var resumePage = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_book)
 
         book = SongRepository.books.getOrElse(intent.getIntExtra("book_index", 0)) { SongRepository.books[0] }
+        // 记下打开时间：首页按「最近打开」排序，常用的歌本自然浮到前面。
+        getSharedPreferences("reading", 0).edit()
+            .putLong("last_${book.id}", System.currentTimeMillis()).apply()
         findViewById<TextView>(R.id.book_title).text = book.title
         findViewById<TextView>(R.id.book_sub).text = "${book.songs.size} 首 · ${book.pages} 页 · 离线可用"
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
@@ -51,6 +56,8 @@ class BookActivity : AppCompatActivity() {
         searchBox.observeKeyboard { open ->
             findViewById<View>(R.id.book_header).visibility = if (open) View.GONE else View.VISIBLE
             count.visibility = if (open) View.GONE else View.VISIBLE
+            findViewById<View>(R.id.resume_row).visibility =
+                if (open || resumePage !in 1..book.pages) View.GONE else View.VISIBLE
             recycler.setPadding(recycler.paddingLeft, Motion.dp(recycler, if (open) 8f else 2f),
                 recycler.paddingRight, recycler.paddingBottom)
         }
@@ -60,6 +67,7 @@ class BookActivity : AppCompatActivity() {
         }, book)
         recycler.adapter = adapter
         count.text = getString(R.string.all_songs) + " · ${book.songs.size} 首"
+        refreshResume()
 
         clear.setOnClickListener { searchBox.text.clear() }
         searchBox.addTextChangedListener(object : TextWatcher {
@@ -68,6 +76,8 @@ class BookActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
                 val q = s?.toString()?.trim().orEmpty()
                 clear.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
+                findViewById<View>(R.id.resume_row).visibility =
+                    if (q.isEmpty() && resumePage in 1..book.pages) View.VISIBLE else View.GONE
                 val list = if (q.isEmpty()) book.songs else book.songs.searchSongs(q)
                 adapter.submit(list)
                 val none = list.isEmpty()
@@ -78,9 +88,32 @@ class BookActivity : AppCompatActivity() {
             }
         })
     }
+    /** 上次读到哪：按书记住页码，进目录时给一个「继续阅读」入口。 */
+    private fun refreshResume() {
+        val resume = findViewById<TextView>(R.id.resume_row) ?: return
+        resumePage = getSharedPreferences("reading", 0).getInt("page_${book.pdfKey}", 0)
+        if (resumePage !in 1..book.pages) {
+            resume.visibility = View.GONE
+            return
+        }
+        resume.text = getString(R.string.resume_reading) + " · 第 ${book.ui.printedPage(resumePage)} 页 ›"
+        resume.visibility = View.VISIBLE
+        resume.setOnClickListener {
+            val song = book.songs.lastOrNull { it.page <= resumePage } ?: book.songs.first()
+            val index = SongRepository.allSongs.indexOf(song)
+            Motion.push(
+                this,
+                Intent(this, ReaderActivity::class.java)
+                    .putExtra("song_index", index)
+                    .putExtra("page", resumePage)
+            )
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         adapter.notifyDataSetChanged()
+        refreshResume()
     }
 }
 
