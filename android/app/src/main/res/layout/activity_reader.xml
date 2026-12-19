@@ -30,25 +30,31 @@
     <!-- 顶部工具栏：悬浮在最上层，不被页面覆盖 -->
     <LinearLayout android:id="@+id/top_bar" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_gravity="top"
-        android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
+        android:orientation="horizontal" android:gravity="center" android:baselineAligned="false"
         android:paddingStart="2dp" android:paddingEnd="4dp" android:paddingTop="4dp" android:paddingBottom="4dp"
         android:background="@color/glass_88">
-        <ImageButton android:id="@+id/back" style="@style/IconAction" android:src="@drawable/ic_back"
-            android:contentDescription="@string/go_back"/>
-        <LinearLayout android:id="@+id/reader_heading" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:orientation="vertical" android:gravity="center_vertical">
-            <TextView android:id="@+id/reader_title" style="@style/PageHeading" android:textSize="16sp"
-                android:maxLines="2" android:ellipsize="end"/>
-            <TextView android:id="@+id/reader_book" style="@style/Caption" android:textSize="12sp"
-                android:maxLines="1" android:ellipsize="end"/>
+        <LinearLayout android:id="@+id/reader_heading_row" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageButton android:id="@+id/back" style="@style/IconAction" android:src="@drawable/ic_back"
+                android:contentDescription="@string/go_back"/>
+            <LinearLayout android:id="@+id/reader_heading" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:minHeight="48dp" android:orientation="vertical" android:gravity="center_vertical">
+                <TextView android:id="@+id/reader_title" style="@style/PageHeading" android:textSize="16sp"
+                    android:maxLines="2" android:ellipsize="end"/>
+                <TextView android:id="@+id/reader_book" style="@style/Caption" android:textSize="12sp"
+                    android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
         </LinearLayout>
-        <ImageButton android:id="@+id/search_page" style="@style/IconAction" android:src="@drawable/ic_search"
-            android:contentDescription="@string/reader_search_title"/>
-        <ImageButton android:id="@+id/star" style="@style/IconAction" android:src="@drawable/ic_fav" />
-        <ImageButton android:id="@+id/note" style="@style/IconAction" android:src="@drawable/ic_note" android:contentDescription="@string/edit_note"/>
-        <ImageButton android:id="@+id/save_page" style="@style/IconAction" android:src="@drawable/ic_save_page"
-            android:contentDescription="保存当前整页原谱到本地"/>
-        <ImageButton android:id="@+id/tool_toggle" style="@style/IconAction" android:src="@drawable/ic_tools" android:contentDescription="@string/show_tools"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageButton android:id="@+id/search_page" style="@style/IconAction" android:src="@drawable/ic_search"
+                android:contentDescription="@string/reader_search_title"/>
+            <ImageButton android:id="@+id/star" style="@style/IconAction" android:src="@drawable/ic_fav" />
+            <ImageButton android:id="@+id/note" style="@style/IconAction" android:src="@drawable/ic_note" android:contentDescription="@string/edit_note"/>
+            <ImageButton android:id="@+id/save_page" style="@style/IconAction" android:src="@drawable/ic_save_page"
+                android:contentDescription="保存当前整页原谱到本地"/>
+            <ImageButton android:id="@+id/tool_toggle" style="@style/IconAction" android:src="@drawable/ic_tools" android:contentDescription="@string/show_tools"/>
+        </LinearLayout>
     </LinearLayout>
 
     <!-- 底部工具栏：悬浮在最上层 -->
