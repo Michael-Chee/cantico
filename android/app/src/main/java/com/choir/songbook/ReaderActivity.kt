@@ -114,6 +114,8 @@ class ReaderActivity : AppCompatActivity() {
     private var dualPane = false
     private lateinit var topBar: View
     private lateinit var bottomBar: View
+    private val zoomIn by lazy { findViewById<View>(R.id.zoom_in) }
+    private val zoomOut by lazy { findViewById<View>(R.id.zoom_out) }
 
     /** 竖屏下轻点谱面中部后，上下栏滑出隐藏；再点恢复。 */
     private var chromeHidden = false
@@ -427,8 +429,8 @@ class ReaderActivity : AppCompatActivity() {
             toolsVisible = !toolsVisible
             applyChrome()
         }
-        findViewById<View>(R.id.zoom_in).setOnClickListener { zoomByStep(ZOOM_STEP) }
-        findViewById<View>(R.id.zoom_out).setOnClickListener { zoomByStep(-ZOOM_STEP) }
+        zoomIn.setOnClickListener { zoomByStep(ZOOM_STEP) }
+        zoomOut.setOnClickListener { zoomByStep(-ZOOM_STEP) }
 
         // 横屏双页切换：单页 ↔ 当前页+下一页并排。
         val dualBtn = findViewById<TextView>(R.id.dual_pane_toggle)
@@ -687,6 +689,8 @@ class ReaderActivity : AppCompatActivity() {
      */
     private fun applyTransform() {
         if (!::pager.isInitialized || !::annotation.isInitialized || !::holder.isInitialized) return
+        zoomIn.setZoomAvailable(scale < MAX_SCALE)
+        zoomOut.setZoomAvailable(scale > MIN_SCALE)
         clampPan()
         listOf<View>(pager, annotation).forEach { view ->
             view.pivotX = 0f
@@ -741,6 +745,12 @@ class ReaderActivity : AppCompatActivity() {
         panY = focusY - (focusY - panY) * ratio
         scale = next
         applyTransform()
+    }
+
+    private fun View.setZoomAvailable(available: Boolean) {
+        if (isEnabled == available) return
+        isEnabled = available
+        alpha = if (available) 1f else .42f
     }
 
     /** 按钮缩放：以页面可视区中心为焦点，步长与旧版一致。 */
