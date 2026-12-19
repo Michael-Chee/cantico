@@ -1,0 +1,249 @@
+同声 · Cantico（ChoirSongbook）接手说明（先读我）
+====================================================
+更新日期：2026-12-19
+适用对象：接手的程序员 / 另一台电脑上的维护者
+项目负责人：张启（Michael Chee Battista）
+开发协作：Nicholas Dong
+包名：com.choir.songbook
+
+
+一、这个项目是什么
+------------------
+原生 Android 离线歌本 App（Kotlin + XML），供天主教堂区合唱团使用。
+
+- 16 本歌本：其中 10 本（b1–b10）随安装包内置，6 本（b11–b16）在 App 内
+  「发现新歌本」里按需下载，不进安装包。
+- 主要功能：书架、歌选目录、阅读页翻页与缩放、收藏、笔记标注、曲目计划、
+  礼仪年、横屏双页、.cantico 曲目计划文件导入导出。
+- 只有两处联网：版本更新检查、歌本下载。歌页本身不联网、不上传。
+- 现网版本：2.0.2（versionCode 26）。本地已改到 2.0.3（versionCode 27），
+  含横屏双页与微信导入，尚未发布 OTA。
+
+
+二、代码仓库
+------------
+主仓（源码 + 歌页 + 清单）：https://github.com/Michael-Chee/cantico
+  默认分支 master，直接取：
+
+    git clone https://github.com/Michael-Chee/cantico.git
+    cd cantico
+
+Gitee 侧（国内更新源，不能停）：
+
+  源码 / 清单仓：https://gitee.com/michael-chee-battista/choir-songbook
+    与 GitHub master 保持同步（同一份提交）。国内取代码的备用地址。
+    作用：App 读它 master 根目录的 update.json 来判断有没有新版本。
+
+  安装包附件仓：https://gitee.com/michael-chee-battista/cantico-apk
+    作用：放每次发布的 APK 分段（part1…partN）。不放源码。
+
+  歌本资源：挂在 choir-songbook 的 books-v1 发行版下，b11-v1.zip … b16-v1.zip。
+
+两个远端的关系（发布机上已配好）：
+  origin  -> Gitee choir-songbook
+  github  -> GitHub cantico
+换机器 clone 只会得到一个远端（origin 指向 clone 地址），需要时自行：
+  git remote add github https://github.com/Michael-Chee/cantico.git
+推送务必写清目标：git push github master / git push origin master
+两个仓库的 master 应保持同一个提交，避免接手人取到不同代码。
+
+
+三、构建环境
+------------
+版本与依赖：
+  Gradle 8.7（wrapper 自动下载）
+  Android Gradle Plugin 8.5.2，Kotlin 1.9.24
+  JDK 17（必须 17；JDK 21 及以上会报 class file 版本错）
+  compileSdk / targetSdk 34，minSdk 24（Android 7.0）
+  build-tools 34.0.0（36.0.0 也能用）
+  platform：android-34
+
+新电脑准备：
+  1. 装 JDK 17（Temurin 或 Android Studio 自带 jbr 均可）
+  2. 装 Android SDK，含 platform android-34 与 build-tools
+  3. 复制 android/local.properties.example 为 android/local.properties，
+     把 sdk.dir 改成自己机器的 SDK 路径（此文件不入库，每台机器各自一份）
+
+编译：
+  cd android
+  .\gradlew.bat assembleDebug --console=plain
+  产物：android\app\build\outputs\apk\debug\app-debug.apk
+
+  命令行前建议先设好环境变量（同一个 PowerShell 会话）：
+    $env:JAVA_HOME = "<JDK17 目录>"
+    $env:ANDROID_HOME = "<Android SDK 目录>"
+
+用 Android Studio：直接打开 android 这个文件夹，等 Gradle 同步完点 Run。
+
+
+四、歌页资源：已经进仓了
+------------------------
+android/app/src/main/assets/scores/
+  b1–b10 共 4477 张 WebP 页图 + 3 张 demo 图，合计 4480 个文件、约 370 MB。
+  整个仓库（含历史）约 368 MB。
+
+也就是说：clone 下来就能直接编译出带歌页的完整包，不需要再找资源包。
+代价是首次 clone 较慢、体积较大，属正常现象。
+
+两个必须知道的点：
+  1. .gitignore 里仍然忽略 scores/ 目录（当初为了不让仓库变大）。
+     所以以后新增或替换歌页文件，普通 git add 不会生效，要用：
+       git add -f android/app/src/main/assets/scores
+  2. 新增歌页请沿用现有命名：scores/<bookId>/<bookId>_NNNN.webp
+     NNNN 是四位 PDF 页码。缺页会被 check_assets.py 报出来。
+
+
+五、关键文件在哪
+----------------
+android/app/src/main/java/com/choir/songbook/
+  MainActivity.kt        书架、我的歌夹、设置三个页面 + 首页「发现新歌本」
+  BookActivity.kt        歌选目录列表
+  ReaderActivity.kt      阅读页：翻页、缩放、横屏双页、工具栏显隐
+  AppUpdate.kt           版本检查与分段下载更新
+  BookDownloadService.kt 歌本后台下载（前台服务 + 唤醒锁 + 通知栏进度）
+  BookInstaller.kt       下载完解压安装歌本
+  BookStore.kt           已装歌本的本地状态
+  BooksIndex.kt          读 books-index.json
+  PlanActions.kt         .cantico 曲目计划导入导出
+  AnnotationStore.kt     收藏 / 笔记 / 段落 / 标注（本地 JSON）
+  Motion.kt              所有动效统一入口
+  Books.kt               内置 10 本书目数据（由 books.json 生成，勿手改）
+  Chinese.kt             繁简通用匹配表（生成文件，勿手改）
+
+android/app/src/main/AndroidManifest.xml
+  前台服务权限、.cantico 的 VIEW / SEND intent-filter 都在这里。
+
+android/app/build.gradle
+  版本号在这：versionCode 27、versionName "2.0.3"。
+  签名配置从 android/local.properties 读取（见第八节）。
+
+根目录
+  books.json          16 本书的书名、堂区/作者署名、曲目与页码
+  books-index.json    6 本在线歌本的下载清单（版本、字节数、SHA256、URL）
+  update.json         OTA 更新清单（App 读这个判断新版本）
+  打新包.ps1          一键：改版本号 → 编译 → 切 20MB 分段 → 写回 apkSize/SHA
+  脚本/               数据生成与校对脚本（gen_books_kt.py、check_assets.py 等）
+  docs/               构建与发布指南、架构评审、按需下载设计、回滚方案
+  README.md           面向开发者的入门说明
+  HANDOFF.md          更长的历史交接记录（较早版本，细节以本文件为准）
+
+
+六、改数据的流程
+----------------
+1. 只改曲目：编辑 books.json，然后重新生成 Books.kt
+     python 脚本/gen_books_kt.py --config books.json ^
+       --out android/app/src/main/java/com/choir/songbook/Books.kt
+2. 加了新页图：跑 python 脚本/check_assets.py 确认页数齐全。
+3. Books.kt 和 Chinese.kt 是生成文件，直接手改会在下次生成时被覆盖。
+
+
+七、发布一个 OTA 更新（完整顺序，不能乱）
+------------------------------------------
+铁律：先把所有分段传完并确认能下载，最后才推 update.json。
+否则用户端会去下一个还不存在的文件，直接失败。
+
+1. 出包 + 切片（在工程根）
+     powershell -ExecutionPolicy Bypass -File .\打新包.ps1
+   或指定版本与说明：
+     powershell -ExecutionPolicy Bypass -File .\打新包.ps1 -VersionName 2.0.3 -Notes "说明文字"
+   脚本会：versionCode+1 → 编译 → 整包复制到 安装包\ → 切成
+   安装包\分段-<版本>\cantico-<版本>.part1…N（每段 20 MiB）→ 回写 apkSize 与 SHA256。
+
+2. 在 Gitee 的 cantico-apk 建一个 Release，标签 v<版本名>，记下 release id。
+
+3. 上传分段
+     powershell -ExecutionPolicy Bypass -File .\脚本\publish_gitee_parts.ps1 ^
+       -Version 2.0.3 -ReleaseId <RELEASE_ID> ^
+       -SegDir "安装包\分段-2.0.3" -Repo cantico-apk
+   支持断点续传（检查点 .ckpt.json），中断重跑会跳过已完成段。
+
+4. 验证：对 part1、中间某段、最后一段发匿名 HEAD 请求，
+   确认返回 200 且 Content-Length 与本地分段一致。
+
+5. 改 update.json（versionCode 必须与 build.gradle 一致并递增），
+   推送到 choir-songbook 的 master。
+   App 固定读这个地址：
+     https://gitee.com/michael-chee-battista/choir-songbook/raw/master/update.json
+   推送后 CDN 有几十秒延迟，稍等再用匿名请求确认读到新 versionCode。
+
+6. 打标签：git tag v<版本名>，推到对应仓库。
+
+现网 2.0.2 的参考数据（用于核对格式）：
+  apkSize 384717653 字节，
+  apkSha256 989c951d7b5f03e732fac3825dcb09ac51eccaf3457bd47fa2214c99baab21d6，
+  共 19 个分段。
+
+
+八、签名与覆盖安装（最容易踩的坑）
+----------------------------------
+- 现在出的是 debug 签名包，keystore 在发布机用户目录下的 debug.keystore。
+- 换一台机器编译，签名会不同，装上去覆盖不了旧版，只能卸载重装（会清数据）。
+- 要长期可覆盖升级：私下安全地把同一个 keystore 交给接手人，并在
+  android/local.properties 里配：
+    RELEASE_STORE_FILE=<keystore 绝对路径>
+    RELEASE_STORE_PASSWORD=...
+    RELEASE_KEY_ALIAS=...
+    RELEASE_KEY_PASSWORD=...
+  build.gradle 检测到这些字段会自动启用，debug 与 release 共用同一签名。
+- 严禁把 keystore、密码、任何令牌提交进仓库。.gitignore 已挡住常见后缀，
+  但仍需自己确认。
+
+
+九、在线歌本（b11–b16）怎么维护
+--------------------------------
+- 清单：books-index.json，每条含 id、书名、version、bytes、sha256、url。
+- 资源：<id>-v<版本>.zip，上传到 choir-songbook 的 books-v1 发行版。
+- 更新某本书：改 zip → 算新 sha256 与字节数 → 更新 books-index.json 里
+  对应条目 → 推 master。App 下次打开清单时会看到新版本。
+- 书页本身是真实扫描资料，不要重新生成或替换原始像素。
+- 下载在 BookDownloadService 里跑前台服务，可后台、可息屏。
+
+
+十、已知问题与注意事项
+----------------------
+1. Gitee 附件容量约 1 GB 上限。发布新版时常需要先删掉更早的 Release
+   才能腾出空间。删之前确认没有旧版本还指向它（旧版 App 可能把分段 URL
+   缓存在本地任务里，删早了会 404）。
+2. 分段下载不支持断点续传，一段失败要整段重下，所以取 20 MiB 小段。
+   曾出现过个别分段下载不完整，重试一次即好；上线前务必逐段核验长度。
+3. adb 连接不稳定（真机 Redmi Turbo 3，序列号 9ade41ab），常需重连。
+   装包前先 adb devices 确认在线。
+4. 单元测试里 DataTest.chineseSimplifyHandlesCommonPairs 是既有失败
+   （期望「万」，实际「萬」），与业务改动无关，尚未修。
+5. BookStore.kt 的注释里曾出现 "*.webp" 字样，导致 Kotlin 报
+   Unclosed comment。当前文件已改为「下的 WebP 页图」，历史提交里仍是错的，
+   同步旧提交时看到报错属正常，取最新 master 即可。
+6. 令牌安全：不要在任何文件、命令、聊天里放令牌。
+   Gitee 私人令牌在「设置 → 私人令牌」生成与重置；
+   GitHub token 在 https://github.com/settings/tokens 生成与重置。
+   一旦出现在聊天或截图里，用完立刻重置。
+7. 仓库约 368 MB，克隆与首次构建会慢，属预期。
+
+
+十一、当前进度与待办
+--------------------
+已完成并上线：2.0.1（code25）、2.0.2（code26，含首页发现新歌本、
+后台/息屏下载、6 倍缩放、16 本书名与堂区署名统一、资源署名）。
+
+已在 master、尚未发布 OTA：
+  2.0.3（code27）—— 横屏双页整体显示（两页等高拼接、一次翻两页、
+  禁横滑、缩放无动画）、.cantico 从微信/文件管理器直接打开导入。
+
+待确认：
+  - 真机上横屏 6 倍缩放与双栏缩放的实际手感，需用户确认后再发版。
+
+
+十二、常用命令速查
+------------------
+  git clone https://github.com/Michael-Chee/cantico.git
+  git status --short --branch
+  git log --oneline -10
+  git push github master
+  git push origin master
+  cd android && .\gradlew.bat assembleDebug
+  powershell -ExecutionPolicy Bypass -File .\打新包.ps1
+  adb devices
+  adb install -r "安装包\同声Cantico-<版本>.apk"
+
+
+有不清楚的先看 docs/构建与发布指南.md 和 HANDOFF.md，再问负责人。

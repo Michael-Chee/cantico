@@ -3,7 +3,7 @@
 合唱团离线歌本 Android 应用（Kotlin）。10 本歌本随安装包内置，其余歌本在应用内商店按需安装/卸载，支持曲目搜索、分册目录、阅读翻页、收藏、曲目计划、礼仪年，以及应用内分段下载更新。
 
 - 应用包名：`com.choir.songbook`
-- 当前版本：**2.0.0（versionCode 24）**；本次出包为 2.0.1（versionCode 25），由 `打新包.ps1 -VersionName 2.0.1` 自动递增
+- 当前版本：**2.0.3（versionCode 27，未发布）**；线上为 2.0.2（versionCode 26）
 - 最低系统：Android 7.0（minSdk 24）；目标 / 编译 SDK 34
 - 技术栈：Kotlin 1.9.24、Android Gradle Plugin 8.5.2、Gradle 8.7、JDK 17、ViewBinding
 
@@ -85,7 +85,7 @@ choir-songbook/
 ├── android/                     # Android 工程（Android Studio 打开这里）
 │   ├── app/src/main/java/...     # Kotlin 源码（Books.kt 为生成文件）
 │   ├── app/src/main/res/         # 布局、图标、主题、文案
-│   ├── app/src/main/assets/      # 内置资源；scores/ 谱面不入库
+│   ├── app/src/main/assets/      # 内置资源；scores/ 谱面已入库（见第五节）
 │   ├── gradle/wrapper/           # Gradle Wrapper（含 jar，无需预装 Gradle）
 │   └── build.gradle              # versionCode/versionName、SDK 与依赖
 ├── books.json                   # 曲目数据唯一真相源
@@ -93,7 +93,7 @@ choir-songbook/
 ├── 打新包.ps1                    # 递增版本 + 编译 + 切 20MB 分段
 ├── 脚本/                         # 数据生成、OCR/校对、发布脚本
 ├── docs/                         # 分册目录校对数据、设计与发布文档
-└── 交接说明-先读我.txt            # 历史交接记录
+└── 接手说明-先读我.txt            # 接手先读：环境、发布、签名、已知问题
 ```
 
 ---
@@ -102,12 +102,19 @@ choir-songbook/
 
 见 `.gitignore`。以下内容不提交到公开仓库：
 
-- `android/app/src/main/assets/scores/`（约 359MB 谱面，由发布机/资源包提供）
 - `android/build/`、`android/app/build/`、`android/.gradle/`、`android/.idea/`
 - `android/local.properties`（本机 SDK 路径）
 - `tools/`（本机 JDK / SDK / 模拟器 / 便携 Git，约 8GB）
 - `安装包/`、`*.apk`、`*.aab`、`*.part*`、`*.zip`（构建产物与分段，走 Release）
 - `*.jks`、`*.keystore`、任何令牌文件
+
+例外：`android/app/src/main/assets/scores/` 仍在 `.gitignore` 里，但**已用
+`git add -f` 强制入库**（4480 个文件、约 370 MB），这样换台电脑 clone 就能直接
+编出带歌页的完整包。以后新增或替换歌页，同样要用：
+
+```powershell
+git add -f android/app/src/main/assets/scores
+```
 
 ---
 
