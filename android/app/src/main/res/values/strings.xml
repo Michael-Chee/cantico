@@ -75,6 +75,9 @@
     <string name="zoom_reset">缩放已复位</string>
     <string name="orientation_landscape">横屏</string>
     <string name="orientation_portrait">竖屏</string>
+    <string name="dual_pane_single">双栏</string>
+    <string name="dual_pane_dual">单栏</string>
+    <string name="dual_pane_catalog">目录</string>
     <string name="annotate">标注</string>
     <string name="annotate_on">完成</string>
     <string name="segment">段落</string>

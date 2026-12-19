@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/reader_root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="@color/reader_bg">
+    android:background="@color/reader_bg">
 
-    <LinearLayout android:id="@+id/top_bar" android:layout_width="match_parent" android:layout_height="wrap_content"
+    <!-- 单页阅读区 -->
+    <LinearLayout android:id="@+id/reader_column" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical">
+
+        <LinearLayout android:id="@+id/reader_body" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.choir.songbook.TransformFrameLayout android:id="@+id/page_holder"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:padding="0dp">
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/page_pager" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <com.choir.songbook.AnnotationView
+                    android:id="@+id/annotation" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:visibility="gone" />
+            </com.choir.songbook.TransformFrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 双页合成图：独立全屏，位于阅读区之上、工具栏之下 -->
+    <ImageView android:id="@+id/page_dual" android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="0dp" android:scaleType="fitCenter"
+        android:visibility="gone" android:contentDescription="@string/score_page_description"/>
+
+    <!-- 顶部工具栏：悬浮在最上层，不被页面覆盖 -->
+    <LinearLayout android:id="@+id/top_bar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="top"
         android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false"
         android:paddingStart="2dp" android:paddingEnd="4dp" android:paddingTop="4dp" android:paddingBottom="4dp"
         android:background="@color/glass_88">
@@ -25,17 +51,9 @@
         <ImageButton android:id="@+id/tool_toggle" style="@style/IconAction" android:src="@drawable/ic_tools" android:contentDescription="@string/show_tools"/>
     </LinearLayout>
 
-    <com.choir.songbook.TransformFrameLayout android:id="@+id/page_holder"
-        android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:padding="5dp">
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/page_pager" android:layout_width="match_parent" android:layout_height="match_parent" />
-        <com.choir.songbook.AnnotationView
-            android:id="@+id/annotation" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:visibility="gone" />
-    </com.choir.songbook.TransformFrameLayout>
-
-    <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent" android:layout_height="wrap_content"
+    <!-- 底部工具栏：悬浮在最上层 -->
+    <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="bottom"
         android:orientation="vertical" android:gravity="center_vertical" android:background="@drawable/bg_reader_panel"
         android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginBottom="6dp"
         android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="4dp" android:paddingBottom="4dp">
@@ -72,9 +90,13 @@
                 android:layout_weight="1"
                 android:foreground="?attr/selectableItemBackground" android:clipToOutline="true" android:background="@drawable/bg_chip" android:gravity="center"
                 android:text="@string/orientation_landscape" android:textSize="13sp" android:textColor="@color/chip_text" />
+            <TextView android:id="@+id/dual_pane_toggle" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginStart="2dp"
+                android:foreground="?attr/selectableItemBackground" android:clipToOutline="true" android:background="@drawable/bg_chip" android:gravity="center"
+                android:text="@string/dual_pane_single" android:textSize="13sp" android:textColor="@color/chip_text"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- 主操作行：翻页是最高频动作，升为主按钮；页码显示全书进度 -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
             android:orientation="horizontal" android:gravity="center_vertical"
             android:id="@+id/paging_row">
@@ -96,4 +118,4 @@
         </LinearLayout>
     </LinearLayout>
 
-</LinearLayout>
+</FrameLayout>
