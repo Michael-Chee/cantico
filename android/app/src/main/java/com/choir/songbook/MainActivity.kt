@@ -80,6 +80,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         if (savedInstanceState == null) switchTo(R.id.nav_shelf)
+        handleIncomingPlanIntent(intent)
 
         nav = findViewById(R.id.bottom_nav)
         tabPill = findViewById(R.id.tab_pill)
@@ -115,6 +116,24 @@ class MainActivity : AppCompatActivity() {
         }
         AppUpdate.bind(this)
         AppUpdate.checkOnLaunch(this)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.let {
+            setIntent(it)
+            handleIncomingPlanIntent(it)
+        }
+    }
+
+    /** 处理「用其他应用打开 / 分享」带进来的 .cantico 歌单。 */
+    private fun handleIncomingPlanIntent(intent: Intent) {
+        val uri = when (intent.action) {
+            Intent.ACTION_VIEW -> intent.data
+            Intent.ACTION_SEND -> intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)
+            else -> null
+        } ?: return
+        lifecycleScope.launch { importPlanFromUri(uri) }
     }
 
     override fun onResume() {

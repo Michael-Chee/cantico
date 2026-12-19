@@ -5,6 +5,9 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Matrix
+import android.graphics.Paint
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -108,6 +111,7 @@ class ReaderActivity : AppCompatActivity() {
     private val saver = PageSaver(this)
 
     private var toolsVisible = false
+    private var dualPane = false
     private lateinit var topBar: View
     private lateinit var bottomBar: View
 
@@ -206,6 +210,7 @@ class ReaderActivity : AppCompatActivity() {
         annotation.isEnabled = annotating
         pager.isUserInputEnabled = scale <= MIN_SCALE
         annotation.bindPage("${currentSong.no}_${currentPage}", currentSong.no)
+        if (dualPane) updateDualPane()
     }
 
     /** 页码显示书上印刷的页码（跨页歌本按页码表，其余按固定差值）。 */
@@ -281,6 +286,8 @@ class ReaderActivity : AppCompatActivity() {
         override fun shouldHostIntercept(event: MotionEvent): Boolean {
             if (annotation.segmentMode) return false
             if (annotating) return event.pointerCount >= 2
+            // 双栏时禁用横滑翻页，只保留缩放/拖动。
+            if (dualPane && isLandscape()) return event.pointerCount >= 2 || scale > MIN_SCALE
             // 已放大：完全接管，避免 ViewPager2 抢横向滑动。
             if (scale > MIN_SCALE) return true
             // 捏合进行中（第二指落下后）也接管；1 倍单指仍由 ViewPager2 翻页。
@@ -374,13 +381,16 @@ class ReaderActivity : AppCompatActivity() {
                 return PageFragment.create(source.pdfKey, physicalPageOf(position))
             }
         }
+        var lastAnimatedPage = -1
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 bindSheet(position)
-                // 翻页：新页从 1.03 缩到 1 淡入 180ms；页码胶囊闪一次淡金。
-                val pos = position
-                pager.post { animatePageIn(pos) }
-                Motion.goldFlash(pageCount)
+                // 只在页码真的变化时播翻页动画，避免单击/重绑定时误缩放。
+                if (position != lastAnimatedPage) {
+                    lastAnimatedPage = position
+                    pager.post { animatePageIn(position) }
+                    Motion.goldFlash(pageCount)
+                }
             }
         })
         // 横滑超过 40dp 但系统回弹时，按滑动方向强制翻页。
@@ -392,6 +402,7 @@ class ReaderActivity : AppCompatActivity() {
                     val threshold = Motion.dp(pager, 40f)
                     val dx = lastSwipeDx
                     if (pager.currentItem == dragStartPage && scale <= MIN_SCALE && !annotating &&
+                        !(dualPane && isLandscape()) &&
                         kotlin.math.abs(dx) > threshold && kotlin.math.abs(dx) > kotlin.math.abs(lastSwipeDy)) {
                         requestTurn(if (dx < 0) 1 else -1)
                     }
@@ -418,6 +429,22 @@ class ReaderActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.zoom_in).setOnClickListener { zoomByStep(ZOOM_STEP) }
         findViewById<View>(R.id.zoom_out).setOnClickListener { zoomByStep(-ZOOM_STEP) }
+
+        // 横屏双页切换：单页 ↔ 当前页+下一页并排。
+        val dualBtn = findViewById<TextView>(R.id.dual_pane_toggle)
+        dualBtn.setOnClickListener {
+            dualPane = !dualPane
+            updateDualPane()
+        }
+        // 双页合成图也要支持捏合缩放、拖动、双击复原。
+        val dualView = findViewById<ImageView>(R.id.page_dual)
+        dualView.setOnTouchListener { _, event ->
+            if (annotation.segmentMode) return@setOnTouchListener false
+            scaleDetector.onTouchEvent(event)
+            gestureDetector.onTouchEvent(event)
+            true
+        }
+        updateDualPane()
 
         // 横屏切换：动态设置方向，不改 AndroidManifest；文案随当前方向显示"要切换到的目标"。
         val orientationBtn = findViewById<TextView>(R.id.orientation_toggle)
@@ -464,6 +491,7 @@ class ReaderActivity : AppCompatActivity() {
         if (!::holder.isInitialized) return
         val btn = findViewById<TextView>(R.id.orientation_toggle)
         if (btn != null) updateOrientationButton(btn)
+        updateDualPane()
         toolsVisible = annotating || annotation.segmentMode
         chromeHidden = isLandscape() && !toolsVisible
         applyChrome()
@@ -509,20 +537,14 @@ class ReaderActivity : AppCompatActivity() {
     }
 
     private fun animatePageIn(position: Int) {
-        val rv = pager.getChildAt(0) as? RecyclerView ?: return
-        val pageView = rv.findViewHolderForAdapterPosition(position)?.itemView ?: return
-        pageView.animate().cancel()
-        pageView.scaleX = 1.03f
-        pageView.scaleY = 1.03f
-        pageView.alpha = 0f
-        pageView.animate().scaleX(1f).scaleY(1f).alpha(1f)
-            .setDuration(Motion.TURN).setInterpolator(Motion.EASE).start()
+        // 不播翻页动画：缩放/翻页都即时响应，避免视觉抖动。
     }
 
-    /** 翻页按钮：轻震 + 累积目标，120ms 内连点只翻一次。 */
+    /** 翻页按钮：轻震 + 累积目标，120ms 内连点只翻一次。双栏时一次翻两页。 */
     private fun requestTurn(delta: Int) {
+        val step = if (dualPane && isLandscape()) 2 else 1
         val from = if (pendingTarget >= 0) pendingTarget else pager.currentItem
-        pendingTarget = (from + delta).coerceIn(0, sheetCount - 1)
+        pendingTarget = (from + delta * step).coerceIn(0, sheetCount - 1)
         Motion.haptic(if (delta > 0) findViewById(R.id.next) else findViewById(R.id.prev))
         handler.removeCallbacks(turnRunnable)
         handler.postDelayed(turnRunnable, 120)
@@ -609,6 +631,55 @@ class ReaderActivity : AppCompatActivity() {
         )
     }
 
+    /** 横屏双页：把当前页和下一页拼成一张图整体显示，缩放/大小天然一致。 */
+    private fun updateDualPane() {
+        val dual = findViewById<ImageView>(R.id.page_dual)
+        val btn = findViewById<TextView>(R.id.dual_pane_toggle)
+        val show = dualPane && isLandscape()
+        btn.visibility = if (isLandscape()) View.VISIBLE else View.GONE
+        btn.text = getString(if (dualPane) R.string.dual_pane_dual else R.string.dual_pane_single)
+        dual.visibility = if (show) View.VISIBLE else View.GONE
+        pager.visibility = if (show) View.GONE else View.VISIBLE
+        // 双栏时隐藏 page_holder，page_dual 覆盖整个阅读区，不受工具栏影响。
+        holder.visibility = if (show) View.GONE else View.VISIBLE
+        // 双栏时工具栏悬浮在合成图上方，不挤压它；chromeHidden 只控制工具栏显隐，不影响合成图大小。
+        if (show) {
+            bottomBar.visibility = if (chromeHidden) View.GONE else View.VISIBLE
+            topBar.visibility = if (chromeHidden) View.GONE else View.VISIBLE
+        }
+        if (show) {
+            val pos = pager.currentItem
+            val leftSource = order?.sheets?.get(pos)?.source ?: book
+            val left = PageFragment.pageBitmap(this, leftSource.pdfKey, physicalPageOf(pos))
+            val nextPos = pos + 1
+            val right = if (nextPos < sheetCount) {
+                val rightSource = order?.sheets?.get(nextPos)?.source ?: book
+                PageFragment.pageBitmap(this, rightSource.pdfKey, physicalPageOf(nextPos))
+            } else null
+            dual.setImageBitmap(combinePages(left, right))
+            dual.contentDescription = getString(R.string.score_page_description, physicalPageOf(pos))
+        }
+    }
+
+    /** 把两页横向拼成一张等高图：按各自高度等比缩放到同一高度，再并排。 */
+    private fun combinePages(left: Bitmap?, right: Bitmap?): Bitmap? {
+        if (left == null && right == null) return null
+        val height = maxOf(left?.height ?: 0, right?.height ?: 0).coerceAtLeast(1)
+        fun scaled(b: Bitmap?): Bitmap? = b?.let {
+            val w = (it.width.toFloat() * height / it.height).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(it, w, height, true)
+        }
+        val l = scaled(left)
+        val r = scaled(right)
+        val totalW = (l?.width ?: 0) + (r?.width ?: 0)
+        val out = Bitmap.createBitmap(totalW.coerceAtLeast(1), height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        l?.let { canvas.drawBitmap(it, 0f, 0f, paint) }
+        r?.let { canvas.drawBitmap(it, (l?.width ?: 0).toFloat(), 0f, paint) }
+        return out
+    }
+
     /**
      * pager 与 annotation 施加完全相同的 View 级变换。
      * 系统会把触摸坐标按逆矩阵还原到 View 本地坐标系，因此 AnnotationView 收到的
@@ -628,6 +699,19 @@ class ReaderActivity : AppCompatActivity() {
         // 放大后彻底关闭 ViewPager2 自身横向滑动，全部拖动由 gestureHost 接管；
         // 1 倍时恢复原生横滑翻页。
         pager.isUserInputEnabled = scale <= MIN_SCALE
+        // 双页合成图也跟随同一缩放/平移，保证整体一致；不带动画，即时响应。
+        val dual = findViewById<ImageView>(R.id.page_dual)
+        if (dual.visibility == View.VISIBLE) {
+            dual.animate().cancel()
+            dual.pivotX = 0f
+            dual.pivotY = 0f
+            // 直接设置属性并关闭动画，避免系统默认的缩放过渡。
+            dual.setScaleX(scale)
+            dual.setScaleY(scale)
+            dual.translationX = panX
+            dual.translationY = panY
+            dual.animate().setDuration(0)
+        }
     }
 
     /**

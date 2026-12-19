@@ -102,47 +102,52 @@ fun Activity.addToPlan(song: Song) {
 }
 
 fun Fragment.importPlan(uri: Uri) {
-    val resolver = requireContext().contentResolver
+    val host = activity ?: return
     viewLifecycleOwner.lifecycleScope.launch {
-        val plan = withContext(Dispatchers.IO) {
-            try {
-                resolver.openInputStream(uri)?.use { Liturgy.read(it) }
-            } catch (_: Exception) { null }
-              catch (_: StackOverflowError) { null } // 拒绝恶意嵌套的 JSON。
-        }
-        val host = activity ?: return@launch
-        if (plan == null) {
-            host.message("无法读取，请选择同声分享的 .cantico 歌单文件")
-            return@launch
-        }
-        val names = LiturgyStore.list(host).map { it.name }.toSet()
-        val imported = if (plan.name !in names) plan else {
-            val distinct = generateSequence(2) { it + 1 }.map { n ->
-                val suffix = "（$n）"
-                plan.name.take(48 - suffix.length).trimEnd() + suffix
-            }.first { it !in names }
-            plan.copy(name = distinct)
-        }
-        val missing = plan.tracks.filter { it.song == null }
-        val preview = buildString {
-            appendLine("共 ${plan.tracks.size} 首，将另存为新歌单。")
-            if (missing.isNotEmpty()) {
-                appendLine("本机有 ${missing.size} 首无法匹配，保留位置并在看谱时跳过。")
-            }
-            plan.tracks.take(12).forEachIndexed { i, t ->
-                append("\n${i + 1}. ")
-                if (t.part.isNotBlank()) append("${t.part} · ")
-                append(t.title)
-                if (t.song == null) append("（缺曲）")
-            }
-            if (plan.tracks.size > 12) append("\n…")
-        }
-        MaterialAlertDialogBuilder(host).setTitle(imported.name).setMessage(preview)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton("导入歌单") { _, _ ->
-                if (LiturgyStore.save(host, imported)) host.openPlan(imported)
-            }.show()
+        host.importPlanFromUri(uri)
     }
+}
+
+/** 统一的导入入口：系统文件选择器（Fragment）与外部 VIEW/SEND Intent（Activity）共用。 */
+suspend fun Activity.importPlanFromUri(uri: Uri) {
+    val plan = withContext(Dispatchers.IO) {
+        try {
+            contentResolver.openInputStream(uri)?.use { Liturgy.read(it) }
+        } catch (_: Exception) { null }
+          catch (_: StackOverflowError) { null } // 拒绝恶意嵌套的 JSON。
+    }
+    if (plan == null) {
+        message("无法读取，请选择同声分享的 .cantico 歌单文件")
+        return
+    }
+    val host = this
+    val names = LiturgyStore.list(host).map { it.name }.toSet()
+    val imported = if (plan.name !in names) plan else {
+        val distinct = generateSequence(2) { it + 1 }.map { n ->
+            val suffix = "（$n）"
+            plan.name.take(48 - suffix.length).trimEnd() + suffix
+        }.first { it !in names }
+        plan.copy(name = distinct)
+    }
+    val missing = plan.tracks.filter { it.song == null }
+    val preview = buildString {
+        appendLine("共 ${plan.tracks.size} 首，将另存为新歌单。")
+        if (missing.isNotEmpty()) {
+            appendLine("本机有 ${missing.size} 首无法匹配，保留位置并在看谱时跳过。")
+        }
+        plan.tracks.take(12).forEachIndexed { i, t ->
+            append("\n${i + 1}. ")
+            if (t.part.isNotBlank()) append("${t.part} · ")
+            append(t.title)
+            if (t.song == null) append("（缺曲）")
+        }
+        if (plan.tracks.size > 12) append("\n…")
+    }
+    MaterialAlertDialogBuilder(host).setTitle(imported.name).setMessage(preview)
+        .setNegativeButton(R.string.cancel, null)
+        .setPositiveButton("导入歌单") { _, _ ->
+            if (LiturgyStore.save(host, imported)) host.openPlan(imported)
+        }.show()
 }
 
 fun String.asFileStem() = replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").trim(' ', '.').take(48).ifBlank { "同声" }
