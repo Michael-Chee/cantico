@@ -149,6 +149,7 @@ if ((Test-Path -LiteralPath $checkScript) -and (Get-Command python -ErrorAction 
 
 $outDir = Join-Path $root "安装包"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+$segDir = Join-Path $outDir "分段-$newName"
 
 # 1) 整包本地留档（不上传）
 $whole = Join-Path $outDir "同声Cantico-$newName.apk"
@@ -177,7 +178,6 @@ $updateJson = ($updateNow | ConvertTo-Json -Depth 5) + "`n"
 Write-Host "apkSize=$apkSize  apkSha256=$apkSha"
 
 # 2) 切成 20MB 分段，输出到 安装包/分段-版本号/
-$segDir = Join-Path $outDir "分段-$newName"
 New-Item -ItemType Directory -Force -Path $segDir | Out-Null
 Get-ChildItem -LiteralPath $segDir -Filter "cantico-$newName.part*" | Remove-Item -Force
 
