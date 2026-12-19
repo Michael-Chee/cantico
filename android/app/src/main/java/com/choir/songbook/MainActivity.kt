@@ -284,8 +284,22 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
     }
 
     /** 书架只列内置与已安装的歌本；未安装的歌本到「歌本管理」里安装。 */
-    private fun availableBooks(): List<Book> = SongRepository.books.filter { book ->
-        BookStore.isBuiltIn(requireContext(), book.id) || BookStore.installed(requireContext(), book.id) != null
+    /**
+     * 书架只列内置与已安装的歌本；最近打开过的排在前面（常用优先），
+     * 没打开过的按 books.json 原顺序跟在后面。
+     */
+    private fun availableBooks(): List<Book> {
+        val prefs = requireContext().getSharedPreferences("reading", 0)
+        val defaultOrder = SongRepository.books.withIndex().associate { it.value.id to it.index }
+        return SongRepository.books
+            .filter { book ->
+                BookStore.isBuiltIn(requireContext(), book.id) ||
+                    BookStore.installed(requireContext(), book.id) != null
+            }
+            .sortedWith(
+                compareByDescending<Book> { prefs.getLong("last_${it.id}", 0L) }
+                    .thenBy { defaultOrder[it.id] ?: Int.MAX_VALUE }
+            )
     }
 
     private fun undiscoveredBooks(): List<Book> = SongRepository.books.filter { book ->

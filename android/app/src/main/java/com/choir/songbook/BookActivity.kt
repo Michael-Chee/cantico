@@ -26,6 +26,9 @@ class BookActivity : AppCompatActivity() {
         setContentView(R.layout.activity_book)
 
         book = SongRepository.books.getOrElse(intent.getIntExtra("book_index", 0)) { SongRepository.books[0] }
+        // 记下打开时间：首页按「最近打开」排序，常用的歌本自然浮到前面。
+        getSharedPreferences("reading", 0).edit()
+            .putLong("last_${book.id}", System.currentTimeMillis()).apply()
         findViewById<TextView>(R.id.book_title).text = book.title
         findViewById<TextView>(R.id.book_sub).text = "${book.songs.size} 首 · ${book.pages} 页 · 离线可用"
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
