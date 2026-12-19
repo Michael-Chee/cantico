@@ -10,6 +10,7 @@
     <string name="search_hint_global">搜索歌名或编号</string>
     <string name="search_empty">没有找到歌曲\n试试其他歌名或编号</string>
     <string name="all_songs">全部歌曲</string>
+    <string name="resume_reading">继续阅读</string>
     <string name="fav_empty">还没有收藏的歌曲\n轻点曲目旁的星星，就能在这里找到它</string>
     <string name="note_empty">还没有排练笔记\n打开歌页，轻点右上角的笔记图标</string>
     <string name="tab_fav_songs">收藏歌曲</string>

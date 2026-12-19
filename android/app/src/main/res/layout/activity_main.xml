@@ -6,10 +6,10 @@
         <androidx.fragment.app.FragmentContainerView android:id="@+id/fragment_container"
             android:layout_width="match_parent" android:layout_height="match_parent"/>
     </com.choir.songbook.FrostStage>
-    <View android:id="@+id/nav_scrim" android:layout_width="match_parent" android:layout_height="100dp"
+    <View android:id="@+id/nav_scrim" android:layout_width="match_parent" android:layout_height="132dp"
         android:layout_gravity="bottom" android:background="@drawable/bg_scrim"/>
     <FrameLayout android:id="@+id/tab_bar_wrap" android:layout_gravity="bottom|center_horizontal"
-        android:layout_width="match_parent" android:layout_height="66dp" android:layout_marginBottom="12dp"
+        android:layout_width="match_parent" android:layout_height="66dp" android:layout_marginBottom="4dp"
         android:layout_marginStart="18dp" android:layout_marginEnd="18dp" android:background="@drawable/bg_tab_bar"
         android:clickable="true" android:importantForAccessibility="no" android:elevation="5dp">
         <View android:id="@+id/tab_pill" android:layout_width="0dp" android:layout_height="54dp"

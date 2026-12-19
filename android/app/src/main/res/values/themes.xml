@@ -13,6 +13,8 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">#E4F3F0</item>
         <item name="android:navigationBarColor">@color/system_bottom</item>
+        <!-- 横屏时内容进入摄像头挖孔区，避免左侧留黑边；实际避让由 ReaderActivity 的安全边距处理。 -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">true</item>
     </style>
     <color name="system_bottom">#173E38</color>

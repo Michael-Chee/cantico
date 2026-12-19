@@ -2,6 +2,8 @@ package com.choir.songbook
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
@@ -262,14 +264,21 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         showBooks(recycler, empty)
         loadDiscoveryIndex()
         clear.setOnClickListener { searchBox.text.clear() }
+        // 输入停顿 180ms 再搜，避免每敲一个字都全量过滤近六千首。
+        val searchHandler = Handler(Looper.getMainLooper())
+        var pending = ""
+        val runSearch = Runnable {
+            if (!isAdded || view == null) return@Runnable
+            if (pending.isEmpty()) showBooks(recycler, empty) else showResults(recycler, empty, pending)
+        }
         searchBox.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun afterTextChanged(s: Editable?) {
-                val q = s?.toString()?.trim().orEmpty()
+                pending = s?.toString()?.trim().orEmpty()
                 clear.isVisible = !s.isNullOrEmpty()
-                if (q.isEmpty()) showBooks(recycler, empty)
-                else showResults(recycler, empty, q)
+                searchHandler.removeCallbacks(runSearch)
+                searchHandler.postDelayed(runSearch, 180L)
             }
         })
     }
