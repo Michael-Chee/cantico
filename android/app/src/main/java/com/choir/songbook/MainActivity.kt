@@ -291,10 +291,8 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
                 BooksIndex.load(requireContext())
             }
             discoveryEntries = loaded?.associateBy { it.id }.orEmpty()
-            if (view != null) showBooks(
-                requireView().findViewById(R.id.book_recycler),
-                requireView().findViewById(R.id.search_empty)
-            )
+            // 索引只影响发现区，保留用户输入期间的搜索结果和滚动位置。
+            renderDiscovery()
         }
     }
 
@@ -326,6 +324,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
     private fun refreshDiscoveryProgress() {
         val root = view ?: return
         val list = root.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
+        var shelfChanged = false
         for (i in 0 until list.childCount) {
             val row = list.getChildAt(i)
             val id = row.tag as? String ?: continue
@@ -334,6 +333,10 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
             val task = BookDownloadService.current(id)
             val active = task?.active == true
             row.findViewById<android.widget.ProgressBar>(R.id.book_progress).apply {
+                // 先判断这一本是否安装完成，再清除进度；其他歌本可以继续下载。
+                if (isVisible && !active && BookStore.installed(context, id) != null) {
+                    shelfChanged = true
+                }
                 visibility = if (active) View.VISIBLE else View.GONE
                 progress = if (task != null && task.active) percent(task.done, task.total) else 0
             }
@@ -351,12 +354,8 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
                 }
             }
         }
-        // 下载完成后移出发现区并加入书架，不需要重新进入 App。
-        if (BookDownloadService.activeIds().isEmpty() && discoveryVisible) {
-            val hasActiveRow = (0 until list.childCount).any {
-                list.getChildAt(it).findViewById<android.widget.ProgressBar>(R.id.book_progress).visibility == View.VISIBLE
-            }
-            if (hasActiveRow) showBooks(
+        if (shelfChanged && root.findViewById<EditText>(R.id.search).text.isBlank()) {
+            showBooks(
                 root.findViewById(R.id.book_recycler), root.findViewById(R.id.search_empty)
             )
         }

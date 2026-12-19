@@ -17,7 +17,8 @@
     </LinearLayout>
 
     <TextView android:id="@+id/book_action" android:layout_width="wrap_content"
-        android:layout_height="40dp" android:gravity="center" android:paddingStart="16dp"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:minWidth="48dp"
+        android:gravity="center" android:paddingStart="16dp"
         android:paddingEnd="16dp" android:textSize="14sp" android:textColor="@color/on_primary"
         android:background="@drawable/bg_chip_active"/>
 </LinearLayout>

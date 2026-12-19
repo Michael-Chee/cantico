@@ -21,12 +21,13 @@
         android:visibility="gone">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical" android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp" android:layout_marginBottom="8dp">
+            android:layout_marginEnd="5dp">
             <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
                 android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink"
                 android:text="@string/shelf_discover_title"/>
             <TextView android:id="@+id/discovery_count" style="@style/Caption" android:textSize="12sp"/>
             <TextView android:id="@+id/discovery_more" style="@style/Caption" android:textSize="12sp"
+                android:minHeight="48dp" android:minWidth="48dp" android:gravity="center"
                 android:textColor="@color/primary" android:paddingStart="12dp"
                 android:text="@string/shelf_discover_more"/>
         </LinearLayout>

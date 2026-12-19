@@ -114,6 +114,8 @@ class ReaderActivity : AppCompatActivity() {
     private var dualPane = false
     private lateinit var topBar: View
     private lateinit var bottomBar: View
+    private val zoomIn by lazy { findViewById<View>(R.id.zoom_in) }
+    private val zoomOut by lazy { findViewById<View>(R.id.zoom_out) }
 
     /** 竖屏下轻点谱面中部后，上下栏滑出隐藏；再点恢复。 */
     private var chromeHidden = false
@@ -427,8 +429,8 @@ class ReaderActivity : AppCompatActivity() {
             toolsVisible = !toolsVisible
             applyChrome()
         }
-        findViewById<View>(R.id.zoom_in).setOnClickListener { zoomByStep(ZOOM_STEP) }
-        findViewById<View>(R.id.zoom_out).setOnClickListener { zoomByStep(-ZOOM_STEP) }
+        zoomIn.setOnClickListener { zoomByStep(ZOOM_STEP) }
+        zoomOut.setOnClickListener { zoomByStep(-ZOOM_STEP) }
 
         // 横屏双页切换：单页 ↔ 当前页+下一页并排。
         val dualBtn = findViewById<TextView>(R.id.dual_pane_toggle)
@@ -596,17 +598,30 @@ class ReaderActivity : AppCompatActivity() {
         findViewById<View>(R.id.undo).visibility = if (annotating) View.VISIBLE else View.GONE
         findViewById<View>(R.id.segment).visibility = if (annotating) View.GONE else View.VISIBLE
 
-        // 横屏把两行合并，给谱面留出更多高度。
         val screen = resources.configuration
-        val compact = screen.screenWidthDp < 360 || (!landscape && screen.fontScale > 1.15f)
-        for (id in listOf(R.id.back, R.id.search_page, R.id.star, R.id.note, R.id.save_page, R.id.tool_toggle)) {
-            val button = findViewById<View>(id)
-            val pad = Motion.dp(button, if (compact) 9f else 12f)
-            button.layoutParams = button.layoutParams.apply { width = Motion.dp(button, 24f) + 2 * pad }
-            button.setPadding(pad, 0, pad, 0)
+        // 六个图标各保留 48dp，标题不足四个字宽时让操作区另起一行。
+        val stacked = screen.screenWidthDp < 6 * 48 + 6 + 64 * screen.fontScale.coerceAtLeast(1f)
+        (topBar as LinearLayout).orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+        val heading = findViewById<View>(R.id.reader_heading_row)
+        heading.layoutParams = (heading.layoutParams as LinearLayout.LayoutParams).apply {
+            width = if (stacked) LinearLayout.LayoutParams.MATCH_PARENT else 0
+            weight = if (stacked) 0f else 1f
         }
-        val singleRow = landscape && screen.screenWidthDp >= 540
-        val narrow = singleRow && toolsVisible && screen.screenWidthDp < 680
+
+        // 窄屏先收紧两侧留白。横屏仅在七个工具和翻页区都放得下时合并。
+        val compact = screen.screenWidthDp < 340 || (landscape && screen.screenWidthDp < 620)
+        val margin = Motion.dp(bar, if (compact) 4f else 8f)
+        val padding = Motion.dp(bar, if (compact) 2f else 6f)
+        bar.layoutParams = (bar.layoutParams as FrameLayout.LayoutParams).apply {
+            marginStart = margin
+            marginEnd = margin
+        }
+        bar.setPadding(padding, bar.paddingTop, padding, bar.paddingBottom)
+        val toolsWidth = 7 * 52f // 每项 48dp 和间距
+        val pagingWidth = maxOf(198f, 150f * screen.fontScale)
+        val available = screen.screenWidthDp - (if (compact) 12 else 28) - 8
+        val singleRow = landscape && available >= toolsWidth + pagingWidth
+        val narrow = singleRow && toolsVisible && available - toolsWidth < 240 * screen.fontScale
         for (id in listOf(R.id.prev, R.id.next)) {
             findViewById<TextView>(id).textSize = if (narrow) 13f else 15f
         }
@@ -614,7 +629,11 @@ class ReaderActivity : AppCompatActivity() {
         val gap = (8 * resources.displayMetrics.density).toInt()
         for (row in listOf(tools, paging)) {
             val params = row.layoutParams as LinearLayout.LayoutParams
-            params.width = if (singleRow) 0 else LinearLayout.LayoutParams.MATCH_PARENT
+            params.width = when {
+                !singleRow -> LinearLayout.LayoutParams.MATCH_PARENT
+                !toolsVisible -> 0
+                else -> Motion.dp(row, if (row === tools) toolsWidth else pagingWidth)
+            }
             params.weight = if (!singleRow) 0f else if (row === tools) 1.2f else 1f
             params.bottomMargin = if (row === tools && !singleRow) gap else 0
             params.marginEnd = if (row === tools && singleRow) gap else 0
@@ -687,6 +706,8 @@ class ReaderActivity : AppCompatActivity() {
      */
     private fun applyTransform() {
         if (!::pager.isInitialized || !::annotation.isInitialized || !::holder.isInitialized) return
+        zoomIn.setZoomAvailable(scale < MAX_SCALE)
+        zoomOut.setZoomAvailable(scale > MIN_SCALE)
         clampPan()
         listOf<View>(pager, annotation).forEach { view ->
             view.pivotX = 0f
@@ -741,6 +762,12 @@ class ReaderActivity : AppCompatActivity() {
         panY = focusY - (focusY - panY) * ratio
         scale = next
         applyTransform()
+    }
+
+    private fun View.setZoomAvailable(available: Boolean) {
+        if (isEnabled == available) return
+        isEnabled = available
+        alpha = if (available) 1f else .42f
     }
 
     /** 按钮缩放：以页面可视区中心为焦点，步长与旧版一致。 */
