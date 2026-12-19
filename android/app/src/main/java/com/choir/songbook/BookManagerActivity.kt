@@ -63,11 +63,9 @@ class BookManagerActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val loaded = withContext(Dispatchers.IO) { BooksIndex.load(this@BookManagerActivity) }
             entries = loaded?.associateBy { it.id }.orEmpty()
-            status.text = when {
-                loaded == null -> getString(R.string.book_manager_index_failed)
-                loaded.isEmpty() -> getString(R.string.book_manager_index_empty)
-                else -> getString(R.string.book_manager_index_ready, loaded.size)
-            }
+            if (entries.isEmpty()) status.setText(
+                if (loaded == null) R.string.book_manager_index_failed else R.string.book_manager_index_empty
+            )
             render()
         }
     }
@@ -75,6 +73,8 @@ class BookManagerActivity : AppCompatActivity() {
     private fun render() {
         list.removeAllViews()
         val inflater = LayoutInflater.from(this)
+        var available = 0
+        var allInstalled = true
         for (book in SongRepository.books) {
             val row = inflater.inflate(R.layout.item_book_manager, list, false)
             val name = row.findViewById<TextView>(R.id.book_name)
@@ -86,6 +86,7 @@ class BookManagerActivity : AppCompatActivity() {
             val entry = entries[book.id]
             val task = BookDownloadService.current(book.id)
             val busy = task != null && task.active
+            if (!builtIn && installed == null) allInstalled = false
             row.tag = book.id
             row.findViewById<ProgressBar>(R.id.book_progress).apply {
                 visibility = if (busy) View.VISIBLE else View.GONE
@@ -120,6 +121,7 @@ class BookManagerActivity : AppCompatActivity() {
                     action.setOnClickListener { confirmUninstall(book) }
                 }
                 entry != null -> {
+                    available++
                     info.text = getString(R.string.book_manager_not_installed, formatMb(entry.bytes))
                     action.text = getString(R.string.book_manager_install)
                     action.setOnClickListener { confirmInstall(book, entry) }
@@ -132,6 +134,14 @@ class BookManagerActivity : AppCompatActivity() {
                 }
             }
             list.addView(row)
+        }
+        // 复用安装按钮的判断，加载中或失败时保留原有状态提示。
+        if (entries.isNotEmpty()) {
+            status.text = when {
+                available > 0 -> getString(R.string.book_manager_index_ready, available)
+                allInstalled -> getString(R.string.book_manager_all_installed)
+                else -> getString(R.string.book_manager_index_empty)
+            }
         }
     }
 
