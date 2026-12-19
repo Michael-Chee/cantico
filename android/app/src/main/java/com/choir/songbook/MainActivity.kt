@@ -291,10 +291,8 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
                 BooksIndex.load(requireContext())
             }
             discoveryEntries = loaded?.associateBy { it.id }.orEmpty()
-            if (view != null) showBooks(
-                requireView().findViewById(R.id.book_recycler),
-                requireView().findViewById(R.id.search_empty)
-            )
+            // 索引只影响发现区，保留用户输入期间的搜索结果和滚动位置。
+            renderDiscovery()
         }
     }
 
