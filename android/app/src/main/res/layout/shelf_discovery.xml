@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页底部的「发现新歌本」：放在书架列表末尾，随列表滚动，不再浮在书架上。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/discovery_section" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingStart="16dp" android:paddingEnd="16dp"
+    android:paddingTop="18dp" android:paddingBottom="8dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="5dp"
+        android:paddingEnd="5dp" android:paddingBottom="8dp">
+        <TextView style="@style/Caption" android:layout_width="0dp" android:layout_weight="1"
+            android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink"
+            android:text="@string/shelf_discover_title"/>
+        <TextView android:id="@+id/discovery_count" style="@style/Caption" android:textSize="12sp"/>
+        <TextView android:id="@+id/discovery_more" style="@style/Caption" android:textSize="12sp"
+            android:textColor="@color/primary" android:paddingStart="12dp" android:minHeight="48dp"
+            android:gravity="center" android:text="@string/shelf_discover_more"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/discovery_list" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>

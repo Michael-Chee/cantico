@@ -25,6 +25,7 @@ import androidx.core.view.ViewCompat
 import android.view.inputmethod.EditorInfo
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -232,6 +233,9 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
 
     private lateinit var adapter: BookListAdapter
     private lateinit var songAdapter: SongListAdapter
+    /** 「发现新歌本」作为列表末尾的一项，随列表滚动，不再浮在书架上方。 */
+    private lateinit var discoveryAdapter: DiscoveryAdapter
+    private lateinit var shelfAdapter: ConcatAdapter
     private var discoveryEntries: Map<String, BookInstaller.Entry> = emptyMap()
     private var discoveryVisible = false
     private val progressHandler = android.os.Handler(android.os.Looper.getMainLooper())
@@ -260,6 +264,8 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
             val index = SongRepository.allSongs.indexOf(song)
             Motion.push(requireActivity(), Intent(requireContext(), ReaderActivity::class.java).putExtra("song_index", index))
         })
+        discoveryAdapter = DiscoveryAdapter(layoutInflater) { v -> fillDiscovery(v) }
+        shelfAdapter = ConcatAdapter(adapter, discoveryAdapter)
 
         showBooks(recycler, empty)
         loadDiscoveryIndex()
@@ -323,18 +329,27 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
 
     /** 首页最多展示三本未下载书，避免新书增多后把书架推得过长。 */
     private fun renderDiscovery() {
+        if (!::discoveryAdapter.isInitialized) return
         val root = view ?: return
-        val section = root.findViewById<View>(R.id.discovery_section)
         val searching = root.findViewById<EditText>(R.id.search).text.isNotBlank()
         val books = undiscoveredBooks()
-        section.visibility = if (!searching && books.isNotEmpty()) View.VISIBLE else View.GONE
-        if (searching || books.isEmpty()) return
-        root.findViewById<TextView>(R.id.discovery_count).text =
+        val show = !searching && books.isNotEmpty()
+        discoveryVisible = show
+        discoveryAdapter.shown = show
+        discoveryAdapter.host?.let { fillDiscovery(it) }
+        if (show) refreshDiscoveryProgress()
+    }
+
+    /** 把未下载歌本填进「发现新歌本」那一项（位于书架列表末尾）。 */
+    private fun fillDiscovery(v: View) {
+        val books = undiscoveredBooks()
+        if (books.isEmpty()) return
+        v.findViewById<TextView>(R.id.discovery_count).text =
             getString(R.string.shelf_discover_count, books.size)
-        root.findViewById<View>(R.id.discovery_more).setOnClickListener {
+        v.findViewById<View>(R.id.discovery_more).setOnClickListener {
             Motion.push(requireActivity(), Intent(requireContext(), BookManagerActivity::class.java))
         }
-        val list = root.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
+        val list = v.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
         list.removeAllViews()
         for (book in books.take(3)) {
             val row = layoutInflater.inflate(R.layout.item_book_download, list, false)
@@ -343,12 +358,11 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
             row.findViewById<View>(R.id.book_preview).setOnClickListener { showBookPreview(book) }
             list.addView(row)
         }
-        refreshDiscoveryProgress()
     }
 
     private fun refreshDiscoveryProgress() {
-        val root = view ?: return
-        val list = root.findViewById<android.widget.LinearLayout>(R.id.discovery_list)
+        if (!::discoveryAdapter.isInitialized) return
+        val list = discoveryAdapter.host?.findViewById<android.widget.LinearLayout>(R.id.discovery_list) ?: return
         for (i in 0 until list.childCount) {
             val row = list.getChildAt(i)
             val id = row.tag as? String ?: continue
@@ -380,7 +394,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
                 list.getChildAt(it).findViewById<android.widget.ProgressBar>(R.id.book_progress).visibility == View.VISIBLE
             }
             if (hasActiveRow) showBooks(
-                root.findViewById(R.id.book_recycler), root.findViewById(R.id.search_empty)
+                requireView().findViewById(R.id.book_recycler), requireView().findViewById(R.id.search_empty)
             )
         }
     }
@@ -444,7 +458,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         requireView().findViewById<TextView>(R.id.shelf_label).text = "我的书架"
         requireView().findViewById<TextView>(R.id.shelf_count).text =
             getString(R.string.settings_books_sub, books.size, books.sumOf { it.songs.size })
-        if (recycler.adapter !== adapter) recycler.adapter = adapter
+        if (recycler.adapter !== shelfAdapter) recycler.adapter = shelfAdapter
         recycler.visibility = View.VISIBLE
         empty.visibility = View.GONE
         renderDiscovery()
@@ -460,7 +474,6 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         val none = list.isEmpty()
         recycler.visibility = if (none) View.GONE else View.VISIBLE
         empty.visibility = if (none) View.VISIBLE else View.GONE
-        view?.findViewById<View>(R.id.discovery_section)?.visibility = View.GONE
     }
     override fun onResume() {
         super.onResume()
@@ -470,7 +483,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         } else {
             showBooks(recycler, requireView().findViewById(R.id.search_empty))
         }
-        discoveryVisible = true
+        discoveryVisible = if (::discoveryAdapter.isInitialized) discoveryAdapter.shown else false
         progressHandler.removeCallbacks(progressPoller)
         progressHandler.post(progressPoller)
     }
@@ -513,6 +526,36 @@ class BookListAdapter(
     }
 
     override fun getItemCount() = items.size
+}
+
+/** 首页列表末尾的「发现新歌本」：只有一个 item，是否显示由 shown 控制。 */
+class DiscoveryAdapter(
+    private val inflater: LayoutInflater,
+    private val onBind: (View) -> Unit
+) : RecyclerView.Adapter<DiscoveryAdapter.VH>() {
+
+    /** 当前挂载的视图，供外部填内容与刷新下载进度。 */
+    var host: View? = null
+        private set
+
+    var shown: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyDataSetChanged()
+        }
+
+    class VH(view: View) : RecyclerView.ViewHolder(view)
+
+    override fun getItemCount() = if (shown) 1 else 0
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val v = inflater.inflate(R.layout.shelf_discovery, parent, false)
+        host = v
+        return VH(v)
+    }
+
+    override fun onBindViewHolder(holder: VH, position: Int) = onBind(holder.itemView)
 }
 
 /* ---------------- 收藏与标注 ---------------- */
