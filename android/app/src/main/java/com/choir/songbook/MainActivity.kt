@@ -264,7 +264,12 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
             val index = SongRepository.allSongs.indexOf(song)
             Motion.push(requireActivity(), Intent(requireContext(), ReaderActivity::class.java).putExtra("song_index", index))
         })
-        discoveryAdapter = DiscoveryAdapter(layoutInflater) { v -> fillDiscovery(v) }
+        // 首次绑定时 host 还没创建，renderDiscovery 里的刷新会被跳过，
+        // 所以绑定后必须再刷一次按钮文案与大小，否则刚进 App 看到的是空按钮。
+        discoveryAdapter = DiscoveryAdapter(layoutInflater) { v ->
+            fillDiscovery(v)
+            v.post { refreshDiscoveryProgress() }
+        }
         shelfAdapter = ConcatAdapter(adapter, discoveryAdapter)
 
         showBooks(recycler, empty)
