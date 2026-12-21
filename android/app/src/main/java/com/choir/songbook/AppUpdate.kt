@@ -1,6 +1,7 @@
 package com.choir.songbook
 
 import android.Manifest
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -25,9 +26,7 @@ import androidx.core.content.FileProvider
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -62,10 +61,14 @@ object AppUpdate {
     private const val KEY_VERSION_CODE = "version_code"
     private const val KEY_LAST_OFFERED = "last_offered"
     private const val KEY_WAIT_INSTALL = "wait_install"
+    /** 后台下载完成、等待用户回到 App 再拉起安装器。 */
+    private const val KEY_READY_INSTALL = "ready_install"
+    /** 是否已经提示过「允许后台运行」。 */
+    private const val KEY_BATTERY_ASKED = "battery_asked"
     private const val APK_FILE = "cantico-update.apk"
 
-    private const val NOTIF_ID = 1001
-    private const val CHANNEL = "cantico_update"
+    internal const val NOTIF_ID = 1001
+    internal const val CHANNEL = "cantico_update"
     private const val REQ_NOTIF = 1002
 
     // Gitee 附件 CDN 不支持 Range 断点续传，单段中断只能从头下，
@@ -80,7 +83,6 @@ object AppUpdate {
     private var offering = false
     private var bound: FragmentActivity? = null
     private val ui = Handler(Looper.getMainLooper())
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile
     private var downloading = false
@@ -153,12 +155,19 @@ object AppUpdate {
         }
     }
 
-    /** 从「允许安装未知应用」返回后继续下载。 */
+    /** 从「允许安装未知应用」返回后继续下载；后台下完回到前台则直接安装。 */
     fun onHostResume(activity: FragmentActivity) {
         val prefs = prefs(activity)
-        if (!prefs.getBoolean(KEY_WAIT_INSTALL, false) || !canInstall(activity)) return
-        prefs.edit().putBoolean(KEY_WAIT_INSTALL, false).apply()
-        startDownload(activity, 0, fresh = true)
+        if (prefs.getBoolean(KEY_WAIT_INSTALL, false)) {
+            if (!canInstall(activity)) return
+            prefs.edit().putBoolean(KEY_WAIT_INSTALL, false).apply()
+            startDownload(activity, 0, fresh = true)
+            return
+        }
+        if (prefs.getBoolean(KEY_READY_INSTALL, false) && !downloading) {
+            prefs.edit().putBoolean(KEY_READY_INSTALL, false).apply()
+            install(activity)
+        }
     }
 
     private fun showOffer(activity: FragmentActivity, remote: Release) {
@@ -200,7 +209,34 @@ object AppUpdate {
             })
             return
         }
+        maybeAskBattery(activity)
         startDownload(activity, 0, fresh = true)
+    }
+
+    /**
+     * 息屏下载需要豁免电池优化：MIUI 等系统会禁用唤醒锁并冻结后台进程，
+     * 前台服务也不一定够。这里只提示一次，下载照常开始，不阻塞流程。
+     */
+    private fun maybeAskBattery(activity: FragmentActivity) {
+        val pm = activity.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
+        if (pm.isIgnoringBatteryOptimizations(activity.packageName)) return
+        val prefs = prefs(activity)
+        if (prefs.getBoolean(KEY_BATTERY_ASKED, false)) return
+        prefs.edit().putBoolean(KEY_BATTERY_ASKED, true).apply()
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_battery_title))
+            .setMessage(activity.getString(R.string.update_battery_message))
+            .setPositiveButton(activity.getString(R.string.update_battery_go)) { _, _ ->
+                try {
+                    activity.startActivity(
+                        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                            .setData(Uri.parse("package:${activity.packageName}"))
+                    )
+                } catch (_: Exception) {
+                }
+            }
+            .setNegativeButton(activity.getString(R.string.update_later), null)
+            .show()
     }
 
     private fun startDownload(ctx: Context, index: Int, fresh: Boolean) {
@@ -223,51 +259,75 @@ object AppUpdate {
             }
             savePartSizes(ctx, emptyList())
         }
-        val totalSize = loadTotalSize(ctx)
         downloading = true
         ensureChannel(ctx)
-        acquireWakeLock(ctx)
-        scope.launch {
-            val ok = try {
-                downloadAll(ctx, parts, dir, totalSize, loadSha256(ctx))
-            } catch (e: Exception) {
-                Log.e("AppUpdate", "downloadAll crashed", e)
-                false
-            } finally {
-                releaseWakeLock()
-                downloading = false
-            }
-            ui.post {
-                if (!ok) {
-                    notifyFailed(ctx)
-                    toast(ctx, ctx.getString(R.string.update_download_failed))
-                    return@post
-                }
-                val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
-                when (val result = verifyApk(ctx, file, loadVersionCode(ctx))) {
-                    is VerifyResult.Ok -> install(ctx)
-                    is VerifyResult.NotNewer -> {
-                        notifyFailed(ctx)
-                        toastLong(ctx, ctx.getString(R.string.update_package_not_newer, result.actual))
-                    }
-                    is VerifyResult.VersionMismatch -> {
-                        notifyFailed(ctx)
-                        toastLong(
-                            ctx,
-                            ctx.getString(R.string.update_package_mismatch, result.expected, result.actual)
-                        )
-                    }
-                    is VerifyResult.SignatureMismatch -> {
-                        notifyFailed(ctx)
-                        notifySignatureMismatch(ctx)
-                    }
-                    is VerifyResult.Missing, is VerifyResult.Error -> {
-                        notifyFailed(ctx)
-                        toast(ctx, ctx.getString(R.string.update_download_failed))
-                    }
-                }
-            }
+        // 交给前台服务：退出页面、息屏都能继续下载。
+        if (!UpdateDownloadService.start(ctx)) {
+            downloading = false
+            toast(ctx, ctx.getString(R.string.update_download_failed))
         }
+    }
+
+    /** 前台服务调用：跑完全部分段并做整包校验。 */
+    internal fun runDownload(ctx: Context): Boolean {
+        val parts = loadParts(ctx)
+        if (parts.isEmpty() || parts.any { !isHttps(it) }) return false
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return false
+        dir.mkdirs()
+        val ok = downloadAll(ctx, parts, dir, loadTotalSize(ctx), loadSha256(ctx))
+        if (!ok) return false
+        val file = File(dir, APK_FILE)
+        return verifyApk(ctx, file, loadVersionCode(ctx)) is VerifyResult.Ok
+    }
+
+    /** 前台服务调用：下载结束后的安装或失败提示。 */
+    internal fun finishAfterDownload(ctx: Context, ok: Boolean) {
+        downloading = false
+        if (!ok) {
+            notifyFailed(ctx)
+            return
+        }
+        val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
+        when (val result = verifyApk(ctx, file, loadVersionCode(ctx))) {
+            is VerifyResult.Ok -> {
+                val activity = bound
+                if (activity != null && isAlive(activity)) {
+                    install(ctx)
+                } else {
+                    // 后台不能启动安装器：发一条可点的通知，用户回到 App 再装。
+                    notifyReadyToInstall(ctx)
+                }
+            }
+            is VerifyResult.NotNewer -> notifyFailed(ctx)
+            is VerifyResult.VersionMismatch -> notifyFailed(ctx)
+            is VerifyResult.SignatureMismatch -> notifySignatureMismatch(ctx)
+            else -> notifyFailed(ctx)
+        }
+    }
+
+    /** 前台服务的常驻通知：进前台前必须先有它，否则系统会抛异常。 */
+    internal fun foregroundNotification(ctx: Context): Notification =
+        NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(ctx.getString(R.string.update_notif_preparing))
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setProgress(0, 0, true)
+            .setContentIntent(openAppPendingIntent(ctx))
+            .build()
+
+    /** 后台下完的通知：点一下回到 App 就会拉起安装器。 */
+    private fun notifyReadyToInstall(ctx: Context) {
+        prefs(ctx).edit().putBoolean(KEY_READY_INSTALL, true).apply()
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val builder = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(ctx.getString(R.string.update_notification_title))
+            .setContentText(ctx.getString(R.string.update_notif_ready))
+            .setAutoCancel(true)
+            .setContentIntent(openAppPendingIntent(ctx))
+        nm.notify(NOTIF_ID, builder.build())
     }
 
     private fun downloadAll(
@@ -676,7 +736,7 @@ object AppUpdate {
 
     // ---------- 下载期间保活 ----------
 
-    private fun acquireWakeLock(ctx: Context) {
+    internal fun acquireWakeLock(ctx: Context) {
         try {
             if (wakeLock?.isHeld == true) return
             val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
@@ -689,7 +749,7 @@ object AppUpdate {
         }
     }
 
-    private fun releaseWakeLock() {
+    internal fun releaseWakeLock() {
         try {
             wakeLock?.takeIf { it.isHeld }?.release()
         } catch (_: Exception) {
@@ -699,7 +759,7 @@ object AppUpdate {
 
     // ---------- 通知 ----------
 
-    private fun ensureChannel(ctx: Context) {
+    internal fun ensureChannel(ctx: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
             val channel = NotificationChannel(

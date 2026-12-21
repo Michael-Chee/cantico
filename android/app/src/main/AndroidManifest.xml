@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- 下载大安装包时保持 CPU 运行，避免锁屏后下载被系统掐断 -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 息屏下载需要豁免电池优化，否则 MIUI 会禁用唤醒锁并冻结进程。 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <queries>
         <intent>
@@ -28,6 +30,11 @@
 
         <service
             android:name=".BookDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".UpdateDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 

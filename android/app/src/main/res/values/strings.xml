@@ -108,6 +108,9 @@
     <string name="update_downloading">开始下载，完成后会提示安装</string>
     <string name="update_download_failed">下载失败，请稍后再试</string>
     <string name="update_need_permission">请允许安装未知应用，返回后会继续下载</string>
+    <string name="update_battery_title">允许后台下载</string>
+    <string name="update_battery_message">更新包比较大，退到桌面或息屏时若想继续下载，需要允许本应用在后台运行。现在下载仍会开始，只是息屏时可能被系统暂停。</string>
+    <string name="update_battery_go">去设置</string>
     <string name="update_not_configured">还没有配置更新地址</string>
     <string name="update_already_downloading">正在下载更新</string>
     <string name="update_install_missing">安装包不在了，请重新检查更新</string>
@@ -123,6 +126,8 @@
     <string name="update_notif_retry">网络波动，%1$d 秒后自动重试（第 %2$d 次）</string>
     <string name="update_notif_stalled">网络较慢，正在等待数据…</string>
     <string name="update_notif_merging">下载完成，正在准备安装包…</string>
+    <string name="update_notif_preparing">准备下载安装包…</string>
+    <string name="update_notif_ready">下载完成，点按安装</string>
     <string name="settings_about">关于</string>
     <string name="settings_about_sub">同声 · Cantico</string>
     <string name="credit_dev">Michael Chee Battista、Nicholas Dong</string>
