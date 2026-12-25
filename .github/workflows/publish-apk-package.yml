@@ -1,0 +1,35 @@
+name: publish-apk-package
+
+# 把发在 GitHub Release 里的 APK 作为 OCI 制品发布到 GitHub Packages（ghcr.io）。
+# 仅手动触发；发布后仓库右侧「软件包」会出现 cantico 包。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ghcr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          gh release download v2.0.5 --repo "$GITHUB_REPOSITORY" --pattern 'Cantico-2.0.5.apk' --dir dist
+          ls -lh dist
+
+      - name: Install oras
+        run: |
+          curl -sSL https://github.com/oras-project/oras/releases/download/v1.2.0/oras_1.2.0_linux_amd64.tar.gz | tar -xz -C /usr/local/bin oras
+          oras version
+
+      - name: Push OCI artifact to ghcr.io
+        run: |
+          OWNER="$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          echo "${{ github.token }}" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          oras push "ghcr.io/${OWNER}/cantico:2.0.5" \
+            --artifact-type application/vnd.android.package-archive \
+            "dist/Cantico-2.0.5.apk:application/vnd.android.package-archive"
