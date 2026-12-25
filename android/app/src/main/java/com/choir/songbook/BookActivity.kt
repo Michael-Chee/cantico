@@ -32,6 +32,12 @@ class BookActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.book_title).text = book.title
         findViewById<TextView>(R.id.book_sub).text = "${book.songs.size} 首 · ${book.pages} 页 · 离线可用"
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
+        findViewById<View>(R.id.book_catalog).setOnClickListener {
+            CatalogSheet.show(this, book) { picked ->
+                val index = SongRepository.allSongs.indexOf(picked)
+                Motion.push(this, Intent(this, ReaderActivity::class.java).putExtra("song_index", index))
+            }
+        }
 
         // 未安装的歌本不该能直接读：提示去歌本管理安装，避免看到空白页。
         if (!BookStore.isBuiltIn(this, book.id) && BookStore.installed(this, book.id) == null) {

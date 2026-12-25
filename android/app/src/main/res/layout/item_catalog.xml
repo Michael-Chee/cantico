@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:minHeight="52dp" android:paddingStart="8dp" android:paddingEnd="8dp"
+    android:paddingTop="10dp" android:paddingBottom="10dp"
+    android:background="?attr/selectableItemBackground">
+
+    <TextView android:id="@+id/cat_no" style="@style/Caption" android:layout_width="56dp"
+        android:textSize="13sp" android:gravity="end" android:maxLines="1" android:ellipsize="end"/>
+
+    <TextView android:id="@+id/cat_name" style="@style/Caption" android:layout_width="0dp"
+        android:layout_weight="1" android:layout_marginStart="12dp" android:textSize="15sp"
+        android:textColor="@color/ink" android:maxLines="2" android:ellipsize="end"/>
+
+    <TextView android:id="@+id/cat_page" style="@style/Caption" android:layout_marginStart="8dp"
+        android:textSize="12sp" android:maxLines="1"/>
+</LinearLayout>

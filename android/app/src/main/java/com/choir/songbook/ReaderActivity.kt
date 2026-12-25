@@ -1,6 +1,7 @@
 package com.choir.songbook
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -448,6 +449,20 @@ class ReaderActivity : AppCompatActivity() {
         pager.setCurrentItem(safePos, false)
 
         findViewById<View>(R.id.back).setOnClickListener { Motion.pop(this) }
+        findViewById<View>(R.id.reader_catalog).setOnClickListener {
+            CatalogSheet.show(this, book) { target ->
+                val pos = positionOf(target.page)
+                if (pos in 0 until sheetCount) {
+                    pager.setCurrentItem(pos, false)
+                } else {
+                    // 歌单模式下这本书不在当前队列里，另开一个阅读页定位到该曲
+                    startActivity(
+                        Intent(this, ReaderActivity::class.java)
+                            .putExtra("song_index", SongRepository.allSongs.indexOf(target))
+                    )
+                }
+            }
+        }
         val prevBtn = findViewById<View>(R.id.prev)
         val nextBtn = findViewById<View>(R.id.next)
         prevBtn.setOnClickListener { requestTurn(-1) }

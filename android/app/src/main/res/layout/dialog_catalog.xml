@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/paper">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="20dp" android:paddingEnd="6dp" android:paddingTop="12dp" android:paddingBottom="6dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/cat_title" style="@style/PageHeading" android:textSize="18sp"
+                android:text="@string/catalog_title"/>
+            <TextView android:id="@+id/cat_sub" style="@style/Caption" android:textSize="12sp"
+                android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <TextView android:id="@+id/cat_close" style="@style/Caption" android:padding="12dp"
+            android:textSize="15sp" android:textColor="@color/primary" android:text="@string/catalog_close"/>
+    </LinearLayout>
+
+    <include layout="@layout/search_field"/>
+
+    <TextView android:id="@+id/cat_count" style="@style/Caption" android:layout_marginStart="21dp"
+        android:layout_marginTop="10dp" android:layout_marginBottom="6dp" android:textSize="13sp"/>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/cat_list"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="24dp"
+            android:clipToPadding="false" android:scrollbars="vertical"/>
+        <TextView android:id="@+id/cat_empty" style="@style/Caption"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp"
+            android:text="@string/catalog_empty" android:visibility="gone"/>
+    </FrameLayout>
+</LinearLayout>
