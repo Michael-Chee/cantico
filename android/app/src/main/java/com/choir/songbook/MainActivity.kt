@@ -144,6 +144,11 @@ class MainActivity : AppCompatActivity() {
         AppUpdate.onHostResume(this)
     }
 
+    override fun onPause() {
+        AppUpdate.onHostPause(this)
+        super.onPause()
+    }
+
     override fun onDestroy() {
         AppUpdate.unbind(this)
         super.onDestroy()

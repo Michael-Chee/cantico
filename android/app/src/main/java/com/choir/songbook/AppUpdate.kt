@@ -82,6 +82,9 @@ object AppUpdate {
     private var launchChecked = false
     private var offering = false
     private var bound: FragmentActivity? = null
+    /** 页面是否在前台（onResume 到 onPause 之间）。后台时不能直接拉起安装器，只能发通知。 */
+    @Volatile
+    private var hostResumed = false
     private val ui = Handler(Looper.getMainLooper())
 
     @Volatile
@@ -96,9 +99,15 @@ object AppUpdate {
     fun unbind(activity: FragmentActivity) {
         if (bound === activity) {
             bound = null
+            hostResumed = false
             // Activity 销毁时 dialog 可能没有走 dismiss，这里复位，避免以后永远不再提示。
             offering = false
         }
+    }
+
+    /** 页面进入后台（onPause）：此后下载完成不能直接拉起安装器，要改发通知。 */
+    fun onHostPause(activity: FragmentActivity) {
+        if (bound === activity) hostResumed = false
     }
 
     /** 每次进程冷启动检查一次。没有网或地址还没配置时安静跳过。 */
@@ -157,6 +166,7 @@ object AppUpdate {
 
     /** 从「允许安装未知应用」返回后继续下载；后台下完回到前台则直接安装。 */
     fun onHostResume(activity: FragmentActivity) {
+        hostResumed = true
         val prefs = prefs(activity)
         if (prefs.getBoolean(KEY_WAIT_INSTALL, false)) {
             if (!canInstall(activity)) return
@@ -307,10 +317,11 @@ object AppUpdate {
         when (val result = verifyApk(ctx, file, loadVersionCode(ctx))) {
             is VerifyResult.Ok -> {
                 val activity = bound
-                if (activity != null && isAlive(activity)) {
-                    install(ctx)
+                if (hostResumed && activity != null && isAlive(activity)) {
+                    install(activity)
                 } else {
-                    // 后台不能启动安装器：发一条可点的通知，用户回到 App 再装。
+                    // 退到后台/锁屏时系统禁止从后台拉起安装器（Android 10+ 直接拦截），
+                    // 这里发一条可点的通知，并记下待安装标记：用户回到 App 会自动拉起安装器。
                     notifyReadyToInstall(ctx)
                 }
             }
