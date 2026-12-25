@@ -199,18 +199,34 @@ object AppUpdate {
             toast(activity, activity.getString(R.string.update_failed))
             return
         }
-        saveJob(activity, remote.parts, remote.versionName, remote.versionCode, remote.sha256, 0, remote.totalSize)
-        requestNotificationPermission(activity)
-        if (!canInstall(activity)) {
-            prefs(activity).edit().putBoolean(KEY_WAIT_INSTALL, true).apply()
-            toast(activity, activity.getString(R.string.update_need_permission))
-            activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
-                data = Uri.parse("package:${activity.packageName}")
-            })
-            return
+        activity.lifecycleScope.launch {
+            // 已经下好并通过校验的同版本安装包：直接拉起安装器，不再重下 384MB。
+            val ready = withContext(Dispatchers.IO) { readyPackage(activity) }
+            if (!isAlive(activity)) return@launch
+            if (ready != null && ready.versionCode == remote.versionCode) {
+                Log.d("AppUpdate", "reuse verified package ${ready.versionCode}")
+                install(activity)
+                return@launch
+            }
+            requestNotificationPermission(activity)
+            if (!canInstall(activity)) {
+                prefs(activity).edit().putBoolean(KEY_WAIT_INSTALL, true).apply()
+                toast(activity, activity.getString(R.string.update_need_permission))
+                activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
+                    data = Uri.parse("package:${activity.packageName}")
+                })
+                return@launch
+            }
+            maybeAskBattery(activity)
+            // 同版本、同分段清单再点更新：保留已落盘的分段，从断点继续；只有换版本才清空重下。
+            val sameJob = loadVersionCode(activity) == remote.versionCode &&
+                loadParts(activity) == remote.parts
+            if (!sameJob) {
+                deleteReady(activity)
+                saveJob(activity, remote.parts, remote.versionName, remote.versionCode, remote.sha256, 0, remote.totalSize)
+            }
+            startDownload(activity, 0, fresh = !sameJob)
         }
-        maybeAskBattery(activity)
-        startDownload(activity, 0, fresh = true)
     }
 
     /**
@@ -689,6 +705,43 @@ object AppUpdate {
             .show()
     }
 
+    /** 已下载且校验通过的整包；设置页用它显示「点此安装」。 */
+    data class Ready(val versionCode: Int, val versionName: String, val sizeBytes: Long)
+
+    /**
+     * 磁盘上是否已有可用整包：版本号与已存任务一致、签名与已安装应用一致、高于当前版本。
+     * 会读 APK，调用方应放到 IO 线程。
+     */
+    fun readyPackage(ctx: Context): Ready? {
+        val code = loadVersionCode(ctx)
+        if (code < 1) return null
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return null
+        val file = File(dir, APK_FILE)
+        if (!file.exists() || file.length() < 1_000_000L) return null
+        if (verifyApk(ctx, file, code) !is VerifyResult.Ok) return null
+        return Ready(code, prefs(ctx).getString(KEY_VERSION, "").orEmpty(), file.length())
+    }
+
+    /** 设置页「点此安装」：复用已下好的包，不重新下载。 */
+    fun installReady(activity: FragmentActivity): Boolean {
+        if (readyPackage(activity) == null) {
+            toast(activity, activity.getString(R.string.update_install_missing))
+            return false
+        }
+        install(activity)
+        return true
+    }
+
+    /** 删除已下载的包与分段（用户主动清理，或换版本重下前）。 */
+    fun deleteReady(ctx: Context) {
+        val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
+        File(dir, APK_FILE).delete()
+        dir.listFiles()?.forEach { file ->
+            if (file.name.startsWith("cantico-update.part")) file.delete()
+        }
+        savePartSizes(ctx, emptyList())
+    }
+
     private fun install(ctx: Context) {
         val file = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_FILE)
         if (!file.exists()) {
@@ -730,6 +783,7 @@ object AppUpdate {
         }
         if (freed > 0L) {
             savePartSizes(ctx, emptyList())
+            prefs(ctx).edit().putBoolean(KEY_READY_INSTALL, false).apply()
             Log.d("AppUpdate", "cleaned $freed bytes for installed version $target")
         }
     }

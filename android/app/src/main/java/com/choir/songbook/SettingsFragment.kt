@@ -5,7 +5,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SettingsFragment : Fragment(R.layout.fragment_settings) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -24,9 +30,32 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         view.findViewById<View>(R.id.set_offline).setOnClickListener { detail(OfflineFragment()) }
         view.findViewById<View>(R.id.set_about).setOnClickListener { detail(AboutFragment()) }
         val status = view.findViewById<TextView>(R.id.set_update_status)
+        val updateRow = view.findViewById<View>(R.id.set_update)
         status.text = getString(R.string.settings_update_sub, BuildConfig.VERSION_NAME)
-        view.findViewById<View>(R.id.set_update).setOnClickListener {
+        updateRow.setOnClickListener {
             AppUpdate.checkManual(requireActivity()) { status.text = it }
+        }
+        // 已经下好安装包时直接显示「点此安装」，避免用户再点一次更新又从 0 下载 384MB。
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ready = withContext(Dispatchers.IO) { AppUpdate.readyPackage(requireContext()) }
+            if (!isAdded) return@launch
+            if (ready == null) return@launch
+            val mb = String.format("%.1f", ready.sizeBytes / 1048576.0)
+            status.text = getString(R.string.update_ready_sub, mb)
+            updateRow.setOnClickListener { AppUpdate.installReady(requireActivity()) }
+            updateRow.setOnLongClickListener {
+                AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.update_ready_delete_title)
+                    .setMessage(getString(R.string.update_ready_delete_message, mb))
+                    .setPositiveButton(R.string.update_ready_delete_ok) { _, _ ->
+                        AppUpdate.deleteReady(requireContext())
+                        status.text = getString(R.string.settings_update_sub, BuildConfig.VERSION_NAME)
+                        Toast.makeText(requireContext(), R.string.update_ready_deleted, Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton(R.string.update_later, null)
+                    .show()
+                true
+            }
         }
     }
 
