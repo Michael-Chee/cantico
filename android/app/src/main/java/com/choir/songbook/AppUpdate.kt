@@ -66,6 +66,12 @@ object AppUpdate {
     /** 是否已经提示过「允许后台运行」。 */
     private const val KEY_BATTERY_ASKED = "battery_asked"
     private const val APK_FILE = "cantico-update.apk"
+    private const val PATCH_FILE = "cantico-update.patch"
+    private const val KEY_PATCH_FROM = "patch_from"
+    private const val KEY_PATCH_URL = "patch_url"
+    private const val KEY_PATCH_SIZE = "patch_size"
+    private const val KEY_PATCH_SHA = "patch_sha"
+    private const val KEY_PATCH_FROM_SHA = "patch_from_sha"
 
     internal const val NOTIF_ID = 1001
     internal const val CHANNEL = "cantico_update"
@@ -235,6 +241,7 @@ object AppUpdate {
                 deleteReady(activity)
                 saveJob(activity, remote.parts, remote.versionName, remote.versionCode, remote.sha256, 0, remote.totalSize)
             }
+            savePatch(activity, remote.patch)
             startDownload(activity, 0, fresh = !sameJob)
         }
     }
@@ -281,7 +288,7 @@ object AppUpdate {
         if (fresh) {
             File(dir, APK_FILE).delete()
             dir.listFiles()?.forEach { file ->
-                if (file.name.startsWith("cantico-update.part")) file.delete()
+                if (file.name.startsWith("cantico-update.part") || file.name == PATCH_FILE) file.delete()
             }
             savePartSizes(ctx, emptyList())
         }
@@ -294,16 +301,68 @@ object AppUpdate {
         }
     }
 
-    /** 前台服务调用：跑完全部分段并做整包校验。 */
+    /** 前台服务调用：优先差分补丁，失败再走全量分段并做整包校验。 */
     internal fun runDownload(ctx: Context): Boolean {
         val parts = loadParts(ctx)
         if (parts.isEmpty() || parts.any { !isHttps(it) }) return false
         val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return false
         dir.mkdirs()
+        // 差分：仅当本机安装版本 == 补丁的 from 版本；任何一步失败自动回退全量。
+        if (tryPatch(ctx, dir)) return true
         val ok = downloadAll(ctx, parts, dir, loadTotalSize(ctx), loadSha256(ctx))
         if (!ok) return false
         val file = File(dir, APK_FILE)
         return verifyApk(ctx, file, loadVersionCode(ctx)) is VerifyResult.Ok
+    }
+
+    /**
+     * 差分更新：下载几 MB 补丁 → 校验补丁与旧包 → 用旧 APK 还原新 APK →
+     * 校验新包 sha256 / 版本 / 签名。任何一步失败返回 false，由调用方回退全量分段下载。
+     */
+    private fun tryPatch(ctx: Context, dir: File): Boolean {
+        val patch = loadPatch(ctx) ?: return false
+        if (patch.from != BuildConfig.VERSION_CODE) {
+            Log.d("AppUpdate", "patch skip: from=${patch.from} installed=${BuildConfig.VERSION_CODE}")
+            return false
+        }
+        val src = File(ctx.applicationInfo.sourceDir)
+        if (!src.isFile || src.length() < 1_000_000L) return false
+        if (patch.fromSha256.isNotEmpty() && !sha256(src).equals(patch.fromSha256, ignoreCase = true)) {
+            Log.w("AppUpdate", "patch skip: source apk sha mismatch")
+            return false
+        }
+        val patchFile = File(dir, PATCH_FILE)
+        patchFile.delete()
+        val ok = downloadOne(ctx, patch.url, patchFile, 0L, patch.size)
+        if (!ok || patchFile.length() != patch.size ||
+            !sha256(patchFile).equals(patch.sha256, ignoreCase = true)
+        ) {
+            Log.w("AppUpdate", "patch download/verify failed")
+            patchFile.delete()
+            return false
+        }
+        val out = File(dir, APK_FILE)
+        out.delete()
+        notifyMerging(ctx)
+        return try {
+            ApkPatch.apply(src, patchFile, out)
+            patchFile.delete()
+            val shaOk = loadSha256(ctx).isEmpty() || sha256(out).equals(loadSha256(ctx), ignoreCase = true)
+            val verified = shaOk && verifyApk(ctx, out, loadVersionCode(ctx)) is VerifyResult.Ok
+            if (!verified) {
+                Log.e("AppUpdate", "patched apk verify failed (sha=$shaOk)")
+                out.delete()
+            } else {
+                savePartSizes(ctx, emptyList())
+                Log.d("AppUpdate", "patch applied, size=${out.length()}")
+            }
+            verified
+        } catch (e: Exception) {
+            Log.e("AppUpdate", "patch apply failed", e)
+            out.delete()
+            patchFile.delete()
+            false
+        }
     }
 
     /** 前台服务调用：下载结束后的安装或失败提示。 */
@@ -748,7 +807,7 @@ object AppUpdate {
         val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
         File(dir, APK_FILE).delete()
         dir.listFiles()?.forEach { file ->
-            if (file.name.startsWith("cantico-update.part")) file.delete()
+            if (file.name.startsWith("cantico-update.part") || file.name == PATCH_FILE) file.delete()
         }
         savePartSizes(ctx, emptyList())
     }
@@ -787,7 +846,7 @@ object AppUpdate {
             it.delete()
         }
         dir.listFiles()?.forEach { file ->
-            if (file.name.startsWith("cantico-update.part")) {
+            if (file.name.startsWith("cantico-update.part") || file.name == PATCH_FILE) {
                 freed += file.length()
                 file.delete()
             }
@@ -947,6 +1006,23 @@ object AppUpdate {
             if (sha.isNotEmpty() && validSha.isEmpty()) {
                 Log.w("AppUpdate", "ignore malformed apkSha256: $sha")
             }
+            val patchObj = json.optJSONObject("patch")
+            var patch: Patch? = null
+            if (patchObj != null) {
+                val from = patchObj.optInt("from", 0)
+                val url = patchObj.optString("url", "").trim()
+                val psha = patchObj.optString("sha256", "").trim().lowercase()
+                val fsha = patchObj.optString("fromSha256", "").trim().lowercase()
+                val psize = patchObj.optLong("size", 0L)
+                if (from > 0 && url.isNotEmpty() && isHttps(url) && psize > 0 &&
+                    psha.matches(Regex("^[0-9a-f]{64}$")) &&
+                    (fsha.isEmpty() || fsha.matches(Regex("^[0-9a-f]{64}$")))
+                ) {
+                    patch = Patch(from, url, psize, psha, fsha)
+                } else {
+                    Log.w("AppUpdate", "ignore invalid patch field")
+                }
+            }
             return Release(
                 versionCode = code,
                 versionName = json.optString("versionName", code.toString()),
@@ -954,7 +1030,8 @@ object AppUpdate {
                 parts = parts,
                 force = json.optBoolean("force", false),
                 totalSize = json.optLong("apkSize", 0L),
-                sha256 = validSha
+                sha256 = validSha,
+                patch = patch
             )
         } finally {
             conn.disconnect()
@@ -1007,6 +1084,32 @@ object AppUpdate {
             .apply()
     }
 
+    private fun savePatch(ctx: Context, patch: Patch?) {
+        val e = prefs(ctx).edit()
+        if (patch == null) {
+            e.remove(KEY_PATCH_FROM).remove(KEY_PATCH_URL).remove(KEY_PATCH_SIZE)
+                .remove(KEY_PATCH_SHA).remove(KEY_PATCH_FROM_SHA)
+        } else {
+            e.putInt(KEY_PATCH_FROM, patch.from)
+                .putString(KEY_PATCH_URL, patch.url)
+                .putLong(KEY_PATCH_SIZE, patch.size)
+                .putString(KEY_PATCH_SHA, patch.sha256)
+                .putString(KEY_PATCH_FROM_SHA, patch.fromSha256)
+        }
+        e.apply()
+    }
+
+    private fun loadPatch(ctx: Context): Patch? {
+        val from = prefs(ctx).getInt(KEY_PATCH_FROM, 0)
+        val url = prefs(ctx).getString(KEY_PATCH_URL, "").orEmpty()
+        if (from <= 0 || url.isEmpty()) return null
+        return Patch(
+            from, url, prefs(ctx).getLong(KEY_PATCH_SIZE, 0L),
+            prefs(ctx).getString(KEY_PATCH_SHA, "").orEmpty(),
+            prefs(ctx).getString(KEY_PATCH_FROM_SHA, "").orEmpty()
+        )
+    }
+
     private fun loadVersionCode(ctx: Context): Int = prefs(ctx).getInt(KEY_VERSION_CODE, 0)
 
     private fun loadSha256(ctx: Context): String = prefs(ctx).getString(KEY_SHA256, "").orEmpty()
@@ -1039,6 +1142,14 @@ object AppUpdate {
         Toast.makeText(ctx, text, Toast.LENGTH_LONG).show()
     }
 
+    private data class Patch(
+        val from: Int,
+        val url: String,
+        val size: Long,
+        val sha256: String,
+        val fromSha256: String = ""
+    )
+
     private data class Release(
         val versionCode: Int,
         val versionName: String,
@@ -1046,6 +1157,7 @@ object AppUpdate {
         val parts: List<String>,
         val force: Boolean,
         val totalSize: Long,
-        val sha256: String = ""
+        val sha256: String = "",
+        val patch: Patch? = null
     )
 }
