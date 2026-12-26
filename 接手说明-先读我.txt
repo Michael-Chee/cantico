@@ -100,8 +100,11 @@ Gitee 侧（国内更新源，不能停）：
     与 GitHub master 保持同步（同一份提交）。国内取代码的备用地址。
     作用：App 读它 master 根目录的 update.json 来判断有没有新版本。
 
-  安装包附件仓：https://gitee.com/michael-chee-battista/cantico-apk
-    作用：放每次发布的 APK 分段（part1…partN）。不放源码。
+  安装包附件仓：https://gitee.com/michael-chee-battista/cantico-apk2  （2.0.7 起）
+                https://gitee.com/michael-chee-battista/cantico-apk   （v2.0.5、v2.0.6 旧附件，保留）
+    作用：放每次发布的 APK 分段（part1…partN）与差分补丁。不放源码。
+    同一账号下每个仓库各有 1GB 附件配额（单文件 ≤100MB）；满了可以在同账号再开一个仓库，
+    App 的 update.json 里 apkParts / patch.url 写完整直链，不校验仓库名。
 
   歌本资源：挂在 choir-songbook 的 books-v1 发行版下，b11-v1.zip … b16-v1.zip。
 
@@ -215,12 +218,12 @@ android/app/build.gradle
    脚本会：versionCode+1 → 编译 → 整包复制到 安装包\ → 切成
    安装包\分段-<版本>\cantico-<版本>.part1…N（每段 20 MiB）→ 回写 apkSize 与 SHA256。
 
-2. 在 Gitee 的 cantico-apk 建一个 Release，标签 v<版本名>，记下 release id。
+2. 在 Gitee 的 cantico-apk2（2.0.7 起）建一个 Release，标签 v<版本名>，记下 release id。
 
 3. 上传分段
      powershell -ExecutionPolicy Bypass -File .\脚本\publish_gitee_parts.ps1 ^
        -Version 2.0.3 -ReleaseId <RELEASE_ID> ^
-       -SegDir "安装包\分段-2.0.3" -Repo cantico-apk
+       -SegDir "安装包\分段-2.0.3" -Repo cantico-apk2
    支持断点续传（检查点 .ckpt.json），中断重跑会跳过已完成段。
 
 4. 验证：对 part1、中间某段、最后一段发匿名 HEAD 请求，

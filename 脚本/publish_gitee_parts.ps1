@@ -6,11 +6,11 @@
 #   $env:GITEE_TOKEN = "xxxx"
 #   powershell -ExecutionPolicy Bypass -File .\publish_gitee_parts.ps1 `
 #     -Version 1.22 -ReleaseId 12345678 `
-#     -SegDir "..\安装包\分段-1.22" -Repo cantico-apk
+#     -SegDir "..\安装包\分段-1.22" -Repo cantico-apk2
 param(
   [string]$TokenFile = "",
   [string]$Owner = "michael-chee-battista",
-  [string]$Repo = "cantico-apk",
+  [string]$Repo = "cantico-apk2",
   [Parameter(Mandatory = $true)][string]$ReleaseId,
   [Parameter(Mandatory = $true)][string]$SegDir,
   [Parameter(Mandatory = $true)][string]$Version,
